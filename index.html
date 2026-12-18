@@ -73,10 +73,10 @@ input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:1
 <script>
 const KEY = 'study-yt-player-v1';
 const CATS = ['일본어 회화', '일본어 기본'];
+const REMOVED = ['B9vHnYYYP7Q'];
 const seed = {
   '일본어 회화': [
-    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' },
-    { id: 'B9vHnYYYP7Q', title: '여행에서 바로 사용하는 일본어 회화 #1 · 식당 대화 10문장' }
+    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' }
   ],
   '일본어 기본': []
 };
@@ -86,8 +86,8 @@ try {
   if (s && typeof s === 'object') {
     CATS.forEach(c => {
       if (!Array.isArray(s[c])) return;
-      // 예전에 저장된 빈 플레이스홀더(id 없음)는 자동으로 걸러내요
-      const cleaned = s[c].filter(x => x && x.id);
+      // 예전에 저장된 빈 플레이스홀더(id 없음)와 제거된 영상은 자동으로 걸러내요
+      const cleaned = s[c].filter(x => x && x.id && !REMOVED.includes(x.id));
       if (cleaned.length !== s[c].length) {
         s[c] = cleaned;
         localStorage.setItem(KEY, JSON.stringify(s));
