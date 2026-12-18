@@ -234,7 +234,7 @@ function copyFallback(text) {
   } catch (e) { return false; }
 }
 document.getElementById('share').onclick = async () => {
-  const url = location.href;
+  const url = new URL('share.html', location.href).href;
   if (navigator.share) {
     try {
       await navigator.share({ title: '여행에서 바로 사용하는 일본어 회화', url });
