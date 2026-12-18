@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-ap
 main{max-width:860px;margin:auto;padding:16px}
 h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
 .now{margin:10px 0 4px;font-weight:700}
@@ -62,26 +62,26 @@ input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:1
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const KEY = 'study-yt-player-v1';
-const CATS = ['일본어 기본', '일본어 회화', '중국어'];
+const CATS = ['일본어 회화', '일본어 기본'];
 const seed = {
-  '일본어 기본': [
-    { id: '', title: '12/18 편의점·쇼핑 기본 단어 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
-    { id: '', title: '12/17 카페·식당 표현 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
-  ],
   '일본어 회화': [
     { id: 'B9vHnYYYP7Q', title: '여행에서 바로 사용하는 일본어 회화 #1 · 식당 대화 10문장' },
     { id: '', title: '12/18 호텔 체크인·짐 보관 6문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
     { id: '', title: '12/17 식당 실전 회화 10문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
   ],
-  '중국어': [
-    { id: '', title: '12/18 《조춘청랑》 대사 5문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
-    { id: '', title: '12/18 택시 타기 5문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
+  '일본어 기본': [
+    { id: '', title: '12/18 편의점·쇼핑 기본 단어 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
+    { id: '', title: '12/17 카페·식당 표현 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
   ]
 };
 let data = JSON.parse(JSON.stringify(seed));
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s && typeof s === 'object') CATS.forEach(c => { if (Array.isArray(s[c])) data[c] = s[c]; });
+  if (s && typeof s === 'object') {
+    CATS.forEach(c => { if (Array.isArray(s[c])) data[c] = s[c]; });
+    const stale = Object.keys(s).filter(k => !CATS.includes(k));
+    if (stale.length) { stale.forEach(k => delete s[k]); localStorage.setItem(KEY, JSON.stringify(s)); }
+  }
 } catch (e) {}
 
 let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false;
