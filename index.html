@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행에서 바로 사용하는 일본어 회화</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0f1a16);--card:light-dark(#fff,#18261f);--ink:light-dark(#13201a,#e8f0ec);--mute:light-dark(#5b6b63,#9fb1a8);--acc:#2f8f62;--line:light-dark(#dbe4df,#2a3a32)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
+.now{margin:10px 0 4px;font-weight:700}
+.ctr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+button{font:inherit;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
+li .t{flex:1}
+li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
+.tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<h1>여행에서 바로 사용하는 일본어 회화</h1>
+<p class="sub">유튜브 영상을 한 화면에 모아 골라 보는 플레이어</p>
+
+<div class="tabs" id="tabs"></div>
+<div class="vid"><div id="player"></div></div>
+<div class="now" id="now">아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요</div>
+
+<div class="ctr">
+  <button id="prev">⏮ 이전</button>
+  <button id="play">▶ 재생</button>
+  <button id="next">다음 ⏭</button>
+  <button id="shuf">셔플</button>
+  <button id="rep">반복: 끔</button>
+</div>
+
+<div class="add">
+  <input id="inTitle" placeholder="제목 (예: 12/18 일본어 편의점)">
+  <input id="inUrl" placeholder="유튜브 링크 붙여넣기">
+  <button id="addBtn" class="on">목록에 추가</button>
+</div>
+
+<ol id="list"></ol>
+
+<p class="tip">
+  사용법: 유튜브 채널에 아침 영상을 '일부공개' 또는 '공개'로 올린 뒤, 링크를 위 칸에 붙여넣고 '목록에 추가'를 누르면 바로 재생돼요.
+  링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
+</p>
+</main>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const KEY = 'study-yt-player-v1';
+const CATS = ['일본어 기본', '일본어 회화', '중국어'];
+const seed = {
+  '일본어 기본': [
+    { id: '', title: '12/18 편의점·쇼핑 기본 단어 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
+    { id: '', title: '12/17 카페·식당 표현 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
+  ],
+  '일본어 회화': [
+    { id: 'B9vHnYYYP7Q', title: '여행에서 바로 사용하는 일본어 회화 #1 · 식당 대화 10문장' },
+    { id: '', title: '12/18 호텔 체크인·짐 보관 6문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
+    { id: '', title: '12/17 식당 실전 회화 10문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
+  ],
+  '중국어': [
+    { id: '', title: '12/18 《조춘청랑》 대사 5문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
+    { id: '', title: '12/18 택시 타기 5문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
+  ]
+};
+let data = JSON.parse(JSON.stringify(seed));
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && typeof s === 'object') CATS.forEach(c => { if (Array.isArray(s[c])) data[c] = s[c]; });
+} catch (e) {}
+
+let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false;
+
+function parseYtId(url) {
+  const m = String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : '');
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    playerVars: { playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => { ready = true; },
+      onStateChange: (e) => {
+        document.getElementById('play').textContent = e.data === 1 ? '⏸ 정지' : '▶ 재생';
+        if (e.data === 0) {
+          if (rep === 'one') player.playVideo();
+          else if (rep === 'all' || shuf) go(1);
+        }
+      }
+    }
+  });
+};
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = c === cat ? 'on' : '';
+    b.textContent = c;
+    b.onclick = () => { cat = c; cur = -1; renderTabs(); renderList(); };
+    el.appendChild(b);
+  });
+}
+
+function renderList() {
+  const ol = document.getElementById('list');
+  ol.innerHTML = '';
+  data[cat].forEach((item, i) => {
+    const li = document.createElement('li');
+    li.className = i === cur ? 'cur' : '';
+    li.innerHTML = `<div class="t">${item.title}<small>${item.id ? '유튜브 연결됨' : (item.note || '링크 없음')}</small></div>`;
+    li.onclick = () => pick(i);
+    ol.appendChild(li);
+  });
+}
+
+function pick(i) {
+  const item = data[cat][i];
+  if (!item) return;
+  cur = i;
+  document.getElementById('now').textContent = item.title;
+  renderList();
+  if (ready && item.id) player.loadVideoById(item.id);
+}
+
+function go(step) {
+  const arr = data[cat].map((x, i) => x.id ? i : -1).filter(i => i >= 0);
+  if (!arr.length) return;
+  if (shuf && arr.length > 1) {
+    const pool = arr.filter(i => i !== cur);
+    pick(pool[Math.floor(Math.random() * pool.length)]);
+    return;
+  }
+  const pos = arr.indexOf(cur);
+  pick(arr[(pos + step + arr.length) % arr.length]);
+}
+
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+document.getElementById('play').onclick = () => {
+  if (!ready) return;
+  if (player.getPlayerState() === 1) player.pauseVideo();
+  else player.playVideo();
+};
+document.getElementById('shuf').onclick = (e) => {
+  shuf = !shuf;
+  e.target.classList.toggle('on', shuf);
+};
+document.getElementById('rep').onclick = (e) => {
+  rep = rep === 'off' ? 'all' : rep === 'all' ? 'one' : 'off';
+  e.target.textContent = '반복: ' + (rep === 'off' ? '끔' : rep === 'all' ? '전체' : '1편');
+  e.target.classList.toggle('on', rep !== 'off');
+};
+document.getElementById('addBtn').onclick = () => {
+  const t = document.getElementById('inTitle').value.trim();
+  const id = parseYtId(document.getElementById('inUrl').value);
+  if (!id) { alert('올바른 유튜브 링크를 넣어 주세요!'); return; }
+  data[cat].unshift({ id, title: t || '새 학습 영상' });
+  save();
+  document.getElementById('inTitle').value = '';
+  document.getElementById('inUrl').value = '';
+  renderList();
+  pick(0);
+};
+
+renderTabs();
+renderList();
+</script>
+</body>
+</html>
