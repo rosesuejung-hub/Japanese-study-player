@@ -28,6 +28,7 @@ li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px s
 li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
 li .t{flex:1}
 li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
@@ -75,14 +76,9 @@ const CATS = ['일본어 회화', '일본어 기본'];
 const seed = {
   '일본어 회화': [
     { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' },
-    { id: 'B9vHnYYYP7Q', title: '여행에서 바로 사용하는 일본어 회화 #1 · 식당 대화 10문장' },
-    { id: '', title: '12/18 호텔 체크인·짐 보관 6문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
-    { id: '', title: '12/17 식당 실전 회화 10문장', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
+    { id: 'B9vHnYYYP7Q', title: '여행에서 바로 사용하는 일본어 회화 #1 · 식당 대화 10문장' }
   ],
-  '일본어 기본': [
-    { id: '', title: '12/18 편의점·쇼핑 기본 단어 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' },
-    { id: '', title: '12/17 카페·식당 표현 8개', note: '유튜브에 올린 뒤 링크를 추가해 주세요' }
-  ]
+  '일본어 기본': []
 };
 let data = JSON.parse(JSON.stringify(seed));
 try {
@@ -90,12 +86,18 @@ try {
   if (s && typeof s === 'object') {
     CATS.forEach(c => {
       if (!Array.isArray(s[c])) return;
-      data[c] = s[c];
+      // 예전에 저장된 빈 플레이스홀더(id 없음)는 자동으로 걸러내요
+      const cleaned = s[c].filter(x => x && x.id);
+      if (cleaned.length !== s[c].length) {
+        s[c] = cleaned;
+        localStorage.setItem(KEY, JSON.stringify(s));
+      }
+      data[c] = cleaned;
       // seed에 새로 추가된 영상(id 있음) 중 저장된 목록에 없는 것은 자동으로 합쳐요
-      const have = new Set(s[c].map(x => x && x.id).filter(Boolean));
+      const have = new Set(cleaned.map(x => x.id));
       const add = seed[c].filter(x => x.id && !have.has(x.id));
       if (add.length) {
-        data[c] = [...add, ...s[c]];
+        data[c] = [...add, ...cleaned];
         s[c] = data[c];
         localStorage.setItem(KEY, JSON.stringify(s));
       }
@@ -145,6 +147,13 @@ function renderTabs() {
 function renderList() {
   const ol = document.getElementById('list');
   ol.innerHTML = '';
+  if (!data[cat].length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = '아직 이 탭에 등록된 영상이 없어요. 아래에 유튜브 링크를 추가해 보세요.';
+    ol.appendChild(li);
+    return;
+  }
   data[cat].forEach((item, i) => {
     const li = document.createElement('li');
     li.className = i === cur ? 'cur' : '';
@@ -164,7 +173,7 @@ function pick(i) {
 }
 
 function go(step) {
-  const arr = data[cat].map((x, i) => x.id ? i : -1).filter(i => i >= 0);
+  const arr = data[cat].map((x, i) => x && x.id ? i : -1).filter(i => i >= 0);
   if (!arr.length) return;
   if (shuf && arr.length > 1) {
     const pool = arr.filter(i => i !== cur);
