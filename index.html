@@ -26,9 +26,21 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
 li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
 li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
-li .t{flex:1}
+li .t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+li .acts{display:flex;gap:6px;flex:0 0 auto}
+li .acts button{min-height:34px;padding:0 10px;font-size:12.5px;border-radius:8px;white-space:nowrap;line-height:1}
+li .acts button.del{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
+li.editing{cursor:default;gap:6px}
+li.editing input{flex:1 1 120px;min-width:0;min-height:38px;padding:0 10px;font-size:15px}
 li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
+@media (max-width:430px){
+  li{gap:8px;padding:11px 2px}
+  li .acts{gap:4px}
+  li .acts button{min-height:32px;padding:0 8px;font-size:12px}
+  li.editing{gap:4px}
+  li.editing input{flex-basis:80px;min-height:36px;padding:0 8px;font-size:14px}
+}
 .add{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
@@ -64,6 +76,7 @@ input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:1
 
 <p class="tip">
   사용법: 유튜브 채널에 아침 영상을 '일부공개' 또는 '공개'로 올린 뒤, 링크를 위 칸에 붙여넣고 '목록에 추가'를 누르면 바로 재생돼요.
+  제목을 바꾸려면 각 줄의 '수정'을, 필요 없는 영상은 '삭제'를 누르세요.
   링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
 </p>
 </main>
@@ -81,33 +94,35 @@ const seed = {
   '일본어 기본': []
 };
 let data = JSON.parse(JSON.stringify(seed));
+let deletedIds = []; // 사용자가 '삭제'한 영상 id — 새로고침해도 seed에서 다시 살아나지 않게 기록
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && typeof s === 'object') {
+    if (Array.isArray(s.deletedIds)) deletedIds = s.deletedIds.filter(x => typeof x === 'string');
     CATS.forEach(c => {
       if (!Array.isArray(s[c])) return;
-      // 예전에 저장된 빈 플레이스홀더(id 없음)와 제거된 영상은 자동으로 걸러내요
-      const cleaned = s[c].filter(x => x && x.id && !REMOVED.includes(x.id));
+      // 예전에 저장된 빈 플레이스홀더(id 없음), 제거된 영상, 사용자가 삭제한 영상은 자동으로 걸러내요
+      const cleaned = s[c].filter(x => x && x.id && !REMOVED.includes(x.id) && !deletedIds.includes(x.id));
       if (cleaned.length !== s[c].length) {
         s[c] = cleaned;
         localStorage.setItem(KEY, JSON.stringify(s));
       }
       data[c] = cleaned;
-      // seed에 새로 추가된 영상(id 있음) 중 저장된 목록에 없는 것은 자동으로 합쳐요
+      // seed에 새로 추가된 영상(id 있음) 중 저장된 목록에 없고 삭제되지 않은 것은 자동으로 합쳐요
       const have = new Set(cleaned.map(x => x.id));
-      const add = seed[c].filter(x => x.id && !have.has(x.id));
+      const add = seed[c].filter(x => x.id && !have.has(x.id) && !deletedIds.includes(x.id));
       if (add.length) {
         data[c] = [...add, ...cleaned];
         s[c] = data[c];
         localStorage.setItem(KEY, JSON.stringify(s));
       }
     });
-    const stale = Object.keys(s).filter(k => !CATS.includes(k));
+    const stale = Object.keys(s).filter(k => !CATS.includes(k) && k !== 'deletedIds');
     if (stale.length) { stale.forEach(k => delete s[k]); localStorage.setItem(KEY, JSON.stringify(s)); }
   }
 } catch (e) {}
 
-let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '';
+let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '', editing = -1;
 
 function parseYtId(url) {
   const m = String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
@@ -138,7 +153,13 @@ window.onYouTubeIframeAPIReady = () => {
   });
 };
 
-function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+function save() {
+  try {
+    const out = { deletedIds };
+    CATS.forEach(c => { out[c] = data[c]; });
+    localStorage.setItem(KEY, JSON.stringify(out));
+  } catch (e) {}
+}
 
 function renderTabs() {
   const el = document.getElementById('tabs');
@@ -147,7 +168,7 @@ function renderTabs() {
     const b = document.createElement('button');
     b.className = c === cat ? 'on' : '';
     b.textContent = c;
-    b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
+    b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; editing = -1; renderTabs(); renderList(); cueFirst(); };
     el.appendChild(b);
   });
 }
@@ -165,10 +186,113 @@ function renderList() {
   data[cat].forEach((item, i) => {
     const li = document.createElement('li');
     li.className = i === cur ? 'cur' : '';
-    li.innerHTML = `<div class="t">${item.title}<small>${item.id ? '유튜브 연결됨' : (item.note || '링크 없음')}</small></div>`;
+    if (i === editing) {
+      // 인라인 제목 편집: 입력창 + 저장/취소
+      li.className = (li.className ? li.className + ' ' : '') + 'editing';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'edit';
+      inp.value = item.title || '';
+      inp.placeholder = '새 제목';
+      inp.setAttribute('aria-label', '제목 수정');
+      inp.onclick = (e) => e.stopPropagation();
+      inp.onkeydown = (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') { e.preventDefault(); commitEdit(i, inp.value); }
+        else if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+      };
+      li.append(
+        inp,
+        makeBtn('저장', 'on', () => commitEdit(i, inp.value)),
+        makeBtn('취소', '', cancelEdit)
+      );
+      ol.appendChild(li);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
+      return;
+    }
+    const t = document.createElement('div');
+    t.className = 't';
+    t.textContent = item.title;
+    const sm = document.createElement('small');
+    sm.textContent = item.id ? '유튜브 연결됨' : (item.note || '링크 없음');
+    t.appendChild(sm);
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+    acts.append(
+      makeBtn('수정', '', () => startEdit(i)),
+      makeBtn('삭제', 'del', () => delItem(i))
+    );
+    li.append(t, acts);
     li.onclick = () => pick(i);
     ol.appendChild(li);
   });
+}
+
+function makeBtn(label, cls, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'mini' + (cls ? ' ' + cls : '');
+  b.textContent = label;
+  b.onclick = (e) => { e.stopPropagation(); onClick(); };
+  return b;
+}
+
+function startEdit(i) {
+  if (!data[cat][i]) return;
+  editing = i;
+  renderList();
+}
+
+function cancelEdit() {
+  editing = -1;
+  renderList();
+}
+
+function commitEdit(i, value) {
+  const item = data[cat][i];
+  if (!item) { editing = -1; renderList(); return; }
+  const v = String(value || '').replace(/\s+/g, ' ').trim();
+  if (!v) { showToast('제목을 입력해 주세요'); return; }
+  item.title = v;
+  editing = -1;
+  save();
+  if (i === cur) document.getElementById('now').textContent = v;
+  renderList();
+  showToast('제목을 저장했어요');
+}
+
+function delItem(i) {
+  const item = data[cat][i];
+  if (!item) return;
+  if (item.id && !deletedIds.includes(item.id)) deletedIds.push(item.id);
+  data[cat].splice(i, 1);
+  if (editing === i) editing = -1;
+  else if (editing > i) editing--;
+  const wasCur = cur === i;
+  if (wasCur) cur = -1;
+  else if (cur > i) cur--;
+  save();
+  if (wasCur) {
+    const arr = validIdxs();
+    if (arr.length) {
+      let ni = arr.find(x => x >= i);
+      if (ni === undefined) ni = arr[arr.length - 1];
+      cur = ni;
+      const next = data[cat][ni];
+      document.getElementById('now').textContent = next.title;
+      if (next.id) {
+        if (ready && player) { loadedId = next.id; player.cueVideoById(next.id); document.getElementById('play').textContent = '▶ 재생'; }
+        else pendingIdx = ni;
+      }
+    } else {
+      document.getElementById('now').textContent = '아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요';
+      if (ready && player) { try { player.stopVideo(); } catch (e) {} }
+      loadedId = '';
+      document.getElementById('play').textContent = '▶ 재생';
+    }
+  }
+  renderList();
+  showToast('목록에서 삭제했어요');
 }
 
 function validIdxs() {
@@ -244,6 +368,7 @@ document.getElementById('addBtn').onclick = () => {
   const t = document.getElementById('inTitle').value.trim();
   const id = parseYtId(document.getElementById('inUrl').value);
   if (!id) { alert('올바른 유튜브 링크를 넣어 주세요!'); return; }
+  deletedIds = deletedIds.filter(x => x !== id);
   data[cat].unshift({ id, title: t || '새 학습 영상' });
   save();
   document.getElementById('inTitle').value = '';
