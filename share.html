@@ -70,13 +70,21 @@ const seed = {
 };
 const data = JSON.parse(JSON.stringify(seed));
 
-let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false;
+let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '';
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player('player', {
     playerVars: { playsinline: 1, rel: 0 },
     events: {
-      onReady: () => { ready = true; },
+      onReady: () => {
+        ready = true;
+        if (pendingIdx >= 0) {
+          const i = pendingIdx;
+          pendingIdx = -1;
+          if (data[cat][i]) { pick(i); return; }
+        }
+        cueFirst();
+      },
       onStateChange: (e) => {
         document.getElementById('play').textContent = e.data === 1 ? '⏸ 정지' : '▶ 재생';
         if (e.data === 0) {
@@ -95,7 +103,7 @@ function renderTabs() {
     const b = document.createElement('button');
     b.className = c === cat ? 'on' : '';
     b.textContent = c;
-    b.onclick = () => { cat = c; cur = -1; renderTabs(); renderList(); };
+    b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
     el.appendChild(b);
   });
 }
@@ -119,17 +127,41 @@ function renderList() {
   });
 }
 
+function validIdxs() {
+  return data[cat].map((x, i) => x && x.id ? i : -1).filter(i => i >= 0);
+}
+
+function cueFirst() {
+  const arr = validIdxs();
+  if (!arr.length) return;
+  const i = arr[0];
+  const item = data[cat][i];
+  cur = i;
+  document.getElementById('now').textContent = item.title;
+  renderList();
+  if (ready) {
+    loadedId = item.id;
+    player.cueVideoById(item.id);
+  }
+}
+
 function pick(i) {
   const item = data[cat][i];
   if (!item) return;
   cur = i;
   document.getElementById('now').textContent = item.title;
   renderList();
-  if (ready && item.id) player.loadVideoById(item.id);
+  if (!item.id) return;
+  if (ready) {
+    loadedId = item.id;
+    player.loadVideoById(item.id);
+  } else {
+    pendingIdx = i;
+  }
 }
 
 function go(step) {
-  const arr = data[cat].map((x, i) => x && x.id ? i : -1).filter(i => i >= 0);
+  const arr = validIdxs();
   if (!arr.length) return;
   if (shuf && arr.length > 1) {
     const pool = arr.filter(i => i !== cur);
@@ -143,6 +175,14 @@ function go(step) {
 document.getElementById('prev').onclick = () => go(-1);
 document.getElementById('next').onclick = () => go(1);
 document.getElementById('play').onclick = () => {
+  const item = cur >= 0 ? data[cat][cur] : null;
+  if (!item || !item.id || loadedId !== item.id) {
+    if (item && item.id) { pick(cur); return; }
+    const arr = validIdxs();
+    if (!arr.length) return;
+    pick(arr[0]);
+    return;
+  }
   if (!ready) return;
   if (player.getPlayerState() === 1) player.pauseVideo();
   else player.playVideo();
