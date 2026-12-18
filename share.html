@@ -26,9 +26,15 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
 li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
 li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
-li .t{flex:1}
+li .num{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+li.cur .num{background:var(--acc);color:#fff}
+li .t{flex:1;min-width:0;overflow-wrap:anywhere}
 li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
+@media (max-width:430px){
+  li{gap:8px;padding:11px 2px}
+  li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
+}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -64,9 +70,15 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 const CATS = ['일본어 회화', '일본어 기본'];
 const seed = {
   '일본어 회화': [
-    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' }
+    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' },
+    { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
+    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
   ],
-  '일본어 기본': []
+  '일본어 기본': [
+    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
+    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
+    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' }
+  ]
 };
 const data = JSON.parse(JSON.stringify(seed));
 
@@ -121,7 +133,17 @@ function renderList() {
   data[cat].forEach((item, i) => {
     const li = document.createElement('li');
     li.className = i === cur ? 'cur' : '';
-    li.innerHTML = `<div class="t">${item.title}<small>${item.id ? '유튜브 연결됨' : (item.note || '링크 없음')}</small></div>`;
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+    num.setAttribute('aria-hidden', 'true');
+    const t = document.createElement('div');
+    t.className = 't';
+    t.textContent = item.title;
+    const sm = document.createElement('small');
+    sm.textContent = item.id ? '유튜브 연결됨' : (item.note || '링크 없음');
+    t.appendChild(sm);
+    li.append(num, t);
     li.onclick = () => pick(i);
     ol.appendChild(li);
   });

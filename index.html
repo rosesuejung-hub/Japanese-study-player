@@ -26,9 +26,13 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
 li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
 li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
+li .num{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+li.cur .num{background:var(--acc);color:#fff}
 li .t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-li .acts{display:flex;gap:6px;flex:0 0 auto}
+li .acts{display:flex;gap:6px;flex:0 0 auto;align-items:center}
 li .acts button{min-height:34px;padding:0 10px;font-size:12.5px;border-radius:8px;white-space:nowrap;line-height:1}
+li .acts button.mv{width:30px;min-width:30px;padding:0;font-size:11px}
+li .acts button.mv.off{opacity:.32;cursor:default}
 li .acts button.del{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
 li.editing{cursor:default;gap:6px}
 li.editing input{flex:1 1 120px;min-width:0;min-height:38px;padding:0 10px;font-size:15px}
@@ -36,8 +40,10 @@ li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
 @media (max-width:430px){
   li{gap:8px;padding:11px 2px}
+  li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
   li .acts{gap:4px}
-  li .acts button{min-height:32px;padding:0 8px;font-size:12px}
+  li .acts button{min-height:32px;padding:0 7px;font-size:12px}
+  li .acts button.mv{width:26px;min-width:26px;padding:0;font-size:10px}
   li.editing{gap:4px}
   li.editing input{flex-basis:80px;min-height:36px;padding:0 8px;font-size:14px}
 }
@@ -76,7 +82,7 @@ input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:1
 
 <p class="tip">
   사용법: 유튜브 채널에 아침 영상을 '일부공개' 또는 '공개'로 올린 뒤, 링크를 위 칸에 붙여넣고 '목록에 추가'를 누르면 바로 재생돼요.
-  제목을 바꾸려면 각 줄의 '수정'을, 필요 없는 영상은 '삭제'를 누르세요.
+  제목을 바꾸려면 각 줄의 '수정'을, 순서는 '▲·▼'로, 필요 없는 영상은 '삭제'를 누르세요.
   링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
 </p>
 </main>
@@ -89,36 +95,76 @@ const CATS = ['일본어 회화', '일본어 기본'];
 const REMOVED = ['B9vHnYYYP7Q'];
 const seed = {
   '일본어 회화': [
-    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' }
+    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' },
+    { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
+    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
   ],
-  '일본어 기본': []
+  '일본어 기본': [
+    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
+    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
+    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' }
+  ]
 };
+const SEED_IDS = new Set(CATS.flatMap(c => seed[c].map(x => x.id)));
+// 예전 버전 seed에 있던 제목 (사용자가 '수정'한 제목과 seed 자체가 바뀐 것을 구분하려고)
+const OLD_SEED_TITLES = { Z6tPRkG1Ooo: '여행시 바로 사용하는 일본어회화#1/편의점. 쇼핑 8문장' };
 let data = JSON.parse(JSON.stringify(seed));
 let deletedIds = []; // 사용자가 '삭제'한 영상 id — 새로고침해도 seed에서 다시 살아나지 않게 기록
+let customTitles = {}; // 사용자가 '수정'으로 바꾼 제목 (id → 제목)
+let customOrder = {}; // 사용자가 '▲·▼'로 바꾼 탭별 순서 (탭 → [id,...])
+
+// 저장된 목록 정리: seed 영상은 항상 공식 순서(#1→#2→#3)대로 앞쪽에, seed에 없는 사용자 추가 영상만 뒤에.
+// 같은 id가 같은 탭·다른 탭에 중복돼 있으면 하나만(제자리 탭에) 남기고, 삭제한 영상은 다시 넣지 않아요.
+function normalizeSaved(s) {
+  CATS.forEach(c => {
+    if (!Array.isArray(s[c])) return;
+    s[c].forEach(x => {
+      if (!x || typeof x.id !== 'string' || typeof x.title !== 'string') return;
+      if (OLD_SEED_TITLES[x.id] && x.title !== OLD_SEED_TITLES[x.id] && !customTitles[x.id]) customTitles[x.id] = x.title;
+    });
+  });
+  const seen = new Set();
+  const out = {};
+  CATS.forEach(c => {
+    const arr = [];
+    const seedList = seed[c].filter(it => !seen.has(it.id) && !deletedIds.includes(it.id));
+    const ordered = [];
+    (Array.isArray(customOrder[c]) ? customOrder[c] : []).forEach(id => {
+      const it = seedList.find(x => x.id === id);
+      if (it && !ordered.includes(it)) ordered.push(it);
+    });
+    seedList.forEach(it => { if (!ordered.includes(it)) ordered.push(it); });
+    ordered.forEach(it => {
+      seen.add(it.id);
+      arr.push({ id: it.id, title: customTitles[it.id] || it.title });
+    });
+    (Array.isArray(s[c]) ? s[c] : []).forEach(x => {
+      if (!x || typeof x.id !== 'string' || !x.id) return; // 빈 플레이스홀더·형식 깨진 항목 제거
+      if (REMOVED.includes(x.id) || deletedIds.includes(x.id) || seen.has(x.id) || SEED_IDS.has(x.id)) return;
+      seen.add(x.id);
+      arr.push({ id: x.id, title: typeof x.title === 'string' && x.title.trim() ? x.title : '새 학습 영상' });
+    });
+    out[c] = arr;
+  });
+  return out;
+}
+
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && typeof s === 'object') {
     if (Array.isArray(s.deletedIds)) deletedIds = s.deletedIds.filter(x => typeof x === 'string');
-    CATS.forEach(c => {
-      if (!Array.isArray(s[c])) return;
-      // 예전에 저장된 빈 플레이스홀더(id 없음), 제거된 영상, 사용자가 삭제한 영상은 자동으로 걸러내요
-      const cleaned = s[c].filter(x => x && x.id && !REMOVED.includes(x.id) && !deletedIds.includes(x.id));
-      if (cleaned.length !== s[c].length) {
-        s[c] = cleaned;
-        localStorage.setItem(KEY, JSON.stringify(s));
-      }
-      data[c] = cleaned;
-      // seed에 새로 추가된 영상(id 있음) 중 저장된 목록에 없고 삭제되지 않은 것은 자동으로 합쳐요
-      const have = new Set(cleaned.map(x => x.id));
-      const add = seed[c].filter(x => x.id && !have.has(x.id) && !deletedIds.includes(x.id));
-      if (add.length) {
-        data[c] = [...add, ...cleaned];
-        s[c] = data[c];
-        localStorage.setItem(KEY, JSON.stringify(s));
-      }
-    });
-    const stale = Object.keys(s).filter(k => !CATS.includes(k) && k !== 'deletedIds');
-    if (stale.length) { stale.forEach(k => delete s[k]); localStorage.setItem(KEY, JSON.stringify(s)); }
+    if (s.customTitles && typeof s.customTitles === 'object') {
+      Object.keys(s.customTitles).forEach(id => {
+        if (typeof s.customTitles[id] === 'string' && s.customTitles[id].trim()) customTitles[id] = s.customTitles[id];
+      });
+    }
+    if (s.customOrder && typeof s.customOrder === 'object') {
+      CATS.forEach(c => {
+        if (Array.isArray(s.customOrder[c])) customOrder[c] = s.customOrder[c].filter(x => typeof x === 'string');
+      });
+    }
+    data = normalizeSaved(s);
+    save();
   }
 } catch (e) {}
 
@@ -155,7 +201,7 @@ window.onYouTubeIframeAPIReady = () => {
 
 function save() {
   try {
-    const out = { deletedIds };
+    const out = { deletedIds, customTitles, customOrder };
     CATS.forEach(c => { out[c] = data[c]; });
     localStorage.setItem(KEY, JSON.stringify(out));
   } catch (e) {}
@@ -186,6 +232,10 @@ function renderList() {
   data[cat].forEach((item, i) => {
     const li = document.createElement('li');
     li.className = i === cur ? 'cur' : '';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+    num.setAttribute('aria-hidden', 'true');
     if (i === editing) {
       // 인라인 제목 편집: 입력창 + 저장/취소
       li.className = (li.className ? li.className + ' ' : '') + 'editing';
@@ -202,6 +252,7 @@ function renderList() {
         else if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
       };
       li.append(
+        num,
         inp,
         makeBtn('저장', 'on', () => commitEdit(i, inp.value)),
         makeBtn('취소', '', cancelEdit)
@@ -218,11 +269,19 @@ function renderList() {
     t.appendChild(sm);
     const acts = document.createElement('div');
     acts.className = 'acts';
+    const up = makeBtn('▲', 'mv', () => moveItem(i, -1));
+    up.setAttribute('aria-label', '위로 이동');
+    if (i === 0) { up.classList.add('off'); up.setAttribute('aria-disabled', 'true'); }
+    const down = makeBtn('▼', 'mv', () => moveItem(i, 1));
+    down.setAttribute('aria-label', '아래로 이동');
+    if (i === data[cat].length - 1) { down.classList.add('off'); down.setAttribute('aria-disabled', 'true'); }
     acts.append(
+      up,
+      down,
       makeBtn('수정', '', () => startEdit(i)),
       makeBtn('삭제', 'del', () => delItem(i))
     );
-    li.append(t, acts);
+    li.append(num, t, acts);
     li.onclick = () => pick(i);
     ol.appendChild(li);
   });
@@ -235,6 +294,17 @@ function makeBtn(label, cls, onClick) {
   b.textContent = label;
   b.onclick = (e) => { e.stopPropagation(); onClick(); };
   return b;
+}
+
+function moveItem(i, dir) {
+  const arr = data[cat], j = i + dir;
+  if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  if (cur === i) cur = j; else if (cur === j) cur = i;
+  if (editing === i) editing = j; else if (editing === j) editing = i;
+  customOrder[cat] = arr.map(x => x.id);
+  save();
+  renderList();
 }
 
 function startEdit(i) {
@@ -254,6 +324,10 @@ function commitEdit(i, value) {
   const v = String(value || '').replace(/\s+/g, ' ').trim();
   if (!v) { showToast('제목을 입력해 주세요'); return; }
   item.title = v;
+  if (item.id) {
+    const seedTitle = (seed[cat].find(x => x.id === item.id) || {}).title;
+    if (seedTitle) { if (seedTitle === v) delete customTitles[item.id]; else customTitles[item.id] = v; }
+  }
   editing = -1;
   save();
   if (i === cur) document.getElementById('now').textContent = v;
@@ -265,6 +339,8 @@ function delItem(i) {
   const item = data[cat][i];
   if (!item) return;
   if (item.id && !deletedIds.includes(item.id)) deletedIds.push(item.id);
+  if (item.id) delete customTitles[item.id];
+  if (Array.isArray(customOrder[cat])) { customOrder[cat] = customOrder[cat].filter(x => x !== item.id); if (!customOrder[cat].length) delete customOrder[cat]; }
   data[cat].splice(i, 1);
   if (editing === i) editing = -1;
   else if (editing > i) editing--;
@@ -368,8 +444,18 @@ document.getElementById('addBtn').onclick = () => {
   const t = document.getElementById('inTitle').value.trim();
   const id = parseYtId(document.getElementById('inUrl').value);
   if (!id) { alert('올바른 유튜브 링크를 넣어 주세요!'); return; }
+  const dupTab = CATS.find(c => data[c].some(x => x.id === id));
+  if (dupTab) {
+    if (dupTab !== cat) { cat = dupTab; renderTabs(); }
+    document.getElementById('inTitle').value = '';
+    document.getElementById('inUrl').value = '';
+    showToast('이미 목록에 있는 영상이에요');
+    pick(data[cat].findIndex(x => x.id === id));
+    return;
+  }
   deletedIds = deletedIds.filter(x => x !== id);
   data[cat].unshift({ id, title: t || '새 학습 영상' });
+  if (SEED_IDS.has(id)) { if (t) customTitles[id] = t; else delete customTitles[id]; }
   save();
   document.getElementById('inTitle').value = '';
   document.getElementById('inUrl').value = '';
