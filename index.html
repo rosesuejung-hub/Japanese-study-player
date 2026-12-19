@@ -47,8 +47,17 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
   li.editing{gap:4px}
   li.editing input{flex-basis:80px;min-height:36px;padding:0 8px;font-size:14px}
 }
-.add{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
+.addbar{margin:16px 0 4px}
+#addToggle{display:block;width:100%;min-height:46px;font-size:15px;border-style:dashed;color:var(--acc);border-color:var(--acc)}
+#addToggle[aria-expanded="true"]{background:var(--acc);color:#fff;border-style:solid}
+.addform{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.addform[hidden]{display:none}
+.addform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.addform input,.addform select{flex:none;width:100%;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.addform .row{display:flex;gap:8px}
+.addform .row button{flex:1 1 0}
+.addnote{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute);font-weight:400}
+.addnote code{font-size:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);padding:1px 5px;border-radius:5px}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -72,16 +81,33 @@ input{font:inherit;font-size:15px;min-height:42px;padding:0 12px;border-radius:1
   <button id="rep">반복: 끔</button>
 </div>
 
-<div class="add">
-  <input id="inTitle" placeholder="제목 (예: 12/18 일본어 편의점)">
-  <input id="inUrl" placeholder="유튜브 링크 붙여넣기">
-  <button id="addBtn" class="on">목록에 추가</button>
+<div class="addbar">
+  <button id="addToggle" type="button" aria-expanded="false" aria-controls="addForm">+ 영상 추가</button>
+  <form id="addForm" hidden>
+    <label>유튜브 링크 또는 영상 ID
+      <input id="inUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="youtu.be/… , youtube.com/watch?v=… , shorts/… 또는 11자리 ID">
+    </label>
+    <label>제목 (필수)
+      <input id="inTitle" type="text" autocomplete="off" placeholder="예: 일본어 기본 #6/인사말">
+    </label>
+    <label>구분
+      <select id="inCat">
+        <option value="일본어 회화">일본어 회화</option>
+        <option value="일본어 기본">일본어 기본(기초편)</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="addBtn" type="submit" class="on">추가</button>
+      <button id="addCancel" type="button">닫기</button>
+    </div>
+    <p class="addnote">여기에 추가한 영상은 내 폰에만 저장돼요. 친구용 공유 페이지(<code>share.html</code>)에도 넣으려면 피클에게 말씀해 주세요!</p>
+  </form>
 </div>
 
 <ol id="list"></ol>
 
 <p class="tip">
-  사용법: 유튜브 채널에 아침 영상을 '일부공개' 또는 '공개'로 올린 뒤, 링크를 위 칸에 붙여넣고 '목록에 추가'를 누르면 바로 재생돼요.
+  사용법: 위의 '+ 영상 추가' 버튼을 눌러 유튜브 링크와 제목을 넣고 구분을 고른 뒤 '추가'를 누르면 목록에 바로 들어가고 재생돼요.
   제목을 바꾸려면 각 줄의 '수정'을, 순서는 '▲·▼'로, 필요 없는 영상은 '삭제'를 누르세요.
   링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
 </p>
@@ -172,9 +198,12 @@ try {
 
 let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '', editing = -1;
 
-function parseYtId(url) {
-  const m = String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : '');
+function parseYtId(input) {
+  const s = String(input == null ? '' : input).trim();
+  if (!s) return '';
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:[?&]v=|youtu\.be\/|shorts\/|embed\/|live\/|\/v\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/);
+  return m ? m[1] : '';
 }
 
 window.onYouTubeIframeAPIReady = () => {
@@ -442,27 +471,78 @@ document.getElementById('rep').onclick = (e) => {
   e.target.textContent = '반복: ' + (rep === 'off' ? '끔' : rep === 'all' ? '전체' : '1편');
   e.target.classList.toggle('on', rep !== 'off');
 };
-document.getElementById('addBtn').onclick = () => {
-  const t = document.getElementById('inTitle').value.trim();
-  const id = parseYtId(document.getElementById('inUrl').value);
-  if (!id) { alert('올바른 유튜브 링크를 넣어 주세요!'); return; }
+const addForm = document.getElementById('addForm');
+const addToggle = document.getElementById('addToggle');
+function openAddForm(open) {
+  const on = open !== false;
+  addForm.hidden = !on;
+  addToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (on) {
+    document.getElementById('inCat').value = cat;
+    const tEl = document.getElementById('inTitle');
+    const uEl = document.getElementById('inUrl');
+    setTimeout(() => { (uEl.value.trim() ? tEl : uEl).focus(); }, 0);
+  }
+}
+addToggle.onclick = () => openAddForm(addForm.hidden);
+document.getElementById('addCancel').onclick = () => openAddForm(false);
+
+// 저장 목록을 항상 공식 형식(seed 영상은 정해진 순서대로 앞쪽, 직접 추가한 영상은 뒤쪽)으로 정리
+function renormalize() {
+  const snap = {};
+  CATS.forEach(c => { snap[c] = data[c]; });
+  const norm = normalizeSaved(snap);
+  CATS.forEach(c => { data[c] = norm[c]; });
+}
+
+addForm.onsubmit = (e) => {
+  e.preventDefault();
+  const urlEl = document.getElementById('inUrl');
+  const titleEl = document.getElementById('inTitle');
+  const target = document.getElementById('inCat').value;
+  const id = parseYtId(urlEl.value);
+  if (!id) { showToast('올바른 유튜브 링크(또는 11자리 영상 ID)를 넣어 주세요'); urlEl.focus(); return; }
   const dupTab = CATS.find(c => data[c].some(x => x.id === id));
   if (dupTab) {
-    if (dupTab !== cat) { cat = dupTab; renderTabs(); }
-    document.getElementById('inTitle').value = '';
-    document.getElementById('inUrl').value = '';
+    if (dupTab !== cat) { cat = dupTab; editing = -1; cur = -1; pendingIdx = -1; renderTabs(); }
+    urlEl.value = '';
+    titleEl.value = '';
+    openAddForm(false);
     showToast('이미 목록에 있는 영상이에요');
     pick(data[cat].findIndex(x => x.id === id));
     return;
   }
+  const title = String(titleEl.value || '').replace(/\s+/g, ' ').trim();
+  if (!title) { showToast('제목을 입력해 주세요'); titleEl.focus(); return; }
+  const tcat = CATS.includes(target) ? target : cat;
   deletedIds = deletedIds.filter(x => x !== id);
-  data[cat].unshift({ id, title: t || '새 학습 영상' });
-  if (SEED_IDS.has(id)) { if (t) customTitles[id] = t; else delete customTitles[id]; }
+  data[tcat].push({ id, title });
+  if (SEED_IDS.has(id)) {
+    const seedTitle = (seed[tcat].find(x => x.id === id) || {}).title;
+    if (seedTitle && seedTitle !== title) customTitles[id] = title; else delete customTitles[id];
+    // 사용자가 순서를 바꿔 둔 탭에 지웠던 기본 영상을 다시 넣으면, 기본 순서 자리에 들어가게 해요
+    if (Array.isArray(customOrder[tcat])) {
+      const ord = seed[tcat].map(x => x.id);
+      const rest = customOrder[tcat].filter(x => x !== id);
+      const pos = ord.indexOf(id);
+      let at = rest.length;
+      for (let k = 0; k < rest.length; k++) {
+        const oi = ord.indexOf(rest[k]);
+        if (oi > pos) { at = k; break; }
+      }
+      customOrder[tcat] = rest.slice(0, at).concat([id], rest.slice(at));
+    }
+  }
+  renormalize();
+  if (tcat !== cat) { cat = tcat; editing = -1; cur = -1; pendingIdx = -1; renderTabs(); }
+  else editing = -1;
   save();
-  document.getElementById('inTitle').value = '';
-  document.getElementById('inUrl').value = '';
+  urlEl.value = '';
+  titleEl.value = '';
+  openAddForm(false);
   renderList();
-  pick(0);
+  pick(data[cat].findIndex(x => x.id === id));
+  showToast('목록에 추가했어요');
 };
 
 let toastTimer;
