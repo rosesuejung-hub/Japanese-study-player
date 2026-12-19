@@ -60,21 +60,21 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 
 <ol id="list"></ol>
 
-<p class="tip">목록에서 영상을 누르면 바로 재생돼요. 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
+<p class="tip">탭에서 일본어 회화와 일본어 기초편을 골라 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // 공유 전용 페이지: 편집·저장 없이 항상 최신 목록(seed)을 그대로 보여 줍니다.
-const CATS = ['일본어 회화', '일본어 기본'];
+const CATS = ['일본어 회화', '일본어 기초편'];
 const seed = {
   '일본어 회화': [
     { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' },
     { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
     { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
   ],
-  '일본어 기본': [
+  '일본어 기초편': [
     { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
     { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
     { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
@@ -116,7 +116,7 @@ function renderTabs() {
   CATS.forEach(c => {
     const b = document.createElement('button');
     b.className = c === cat ? 'on' : '';
-    b.textContent = c;
+    b.textContent = c + ' (' + data[c].length + '편)';
     b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
     el.appendChild(b);
   });

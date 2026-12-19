@@ -88,12 +88,12 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
       <input id="inUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="youtu.be/… , youtube.com/watch?v=… , shorts/… 또는 11자리 ID">
     </label>
     <label>제목 (필수)
-      <input id="inTitle" type="text" autocomplete="off" placeholder="예: 일본어 기본 #6/인사말">
+      <input id="inTitle" type="text" autocomplete="off" placeholder="예: 일본어 기초편 #6/인사말">
     </label>
     <label>구분
       <select id="inCat">
         <option value="일본어 회화">일본어 회화</option>
-        <option value="일본어 기본">일본어 기본(기초편)</option>
+        <option value="일본어 기초편">일본어 기초편</option>
       </select>
     </label>
     <div class="row">
@@ -117,7 +117,8 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const KEY = 'study-yt-player-v1';
-const CATS = ['일본어 회화', '일본어 기본'];
+const CATS = ['일본어 회화', '일본어 기초편'];
+const OLD_CAT = { '일본어 기본': '일본어 기초편' }; // 예전 이름으로 저장된 폰 목록을 새 이름으로 옮길 때 씀
 const REMOVED = ['B9vHnYYYP7Q'];
 const seed = {
   '일본어 회화': [
@@ -125,7 +126,7 @@ const seed = {
     { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
     { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
   ],
-  '일본어 기본': [
+  '일본어 기초편': [
     { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
     { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
     { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
@@ -180,6 +181,12 @@ function normalizeSaved(s) {
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && typeof s === 'object') {
+    // 예전 카테고리 이름('일본어 기본')으로 저장된 목록·순서를 '일본어 기초편'으로 옮겨요
+    Object.keys(OLD_CAT).forEach(oldName => {
+      const newName = OLD_CAT[oldName];
+      if (s[newName] === undefined && Array.isArray(s[oldName])) s[newName] = s[oldName];
+      if (s.customOrder && typeof s.customOrder === 'object' && s.customOrder[newName] === undefined && Array.isArray(s.customOrder[oldName])) s.customOrder[newName] = s.customOrder[oldName];
+    });
     if (Array.isArray(s.deletedIds)) deletedIds = s.deletedIds.filter(x => typeof x === 'string');
     if (s.customTitles && typeof s.customTitles === 'object') {
       Object.keys(s.customTitles).forEach(id => {
