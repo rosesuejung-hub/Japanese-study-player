@@ -775,7 +775,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17.5 19H7a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.3 9.2 4 4 0 0 1 17.5 19Z"/></svg>
           날씨
         </div>
-        <span style="font-size:11.5px;opacity:.9;font-weight:600">16:52 기준</span>
+        <span style="font-size:11.5px;opacity:.9;font-weight:600">실시간</span>
       </div>
       <div class="weather-main">
         <div class="weather-temp">--°</div>
@@ -787,8 +787,8 @@
       <div class="weather-meta">
         <span>지역별 날씨</span>
         <span>오늘도 좋은 하루</span>
-        <span><i class="dot-good"></i>미세먼지 좋음 (12)</span>
-        <span><i class="dot-good"></i>초미세 좋음 (8)</span>
+        <span><i class="dot-good"></i>미세먼지 · 지역 설정</span>
+        <span><i class="dot-good"></i>초미세 · 지역 설정</span>
       </div>
       <div class="weather-attr">
         <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a>
@@ -881,24 +881,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>
             오늘의 메모 · 루틴
           </div>
-          <span style="font-size:12px;color:var(--ink-muted);font-weight:600">자유롭게 편집</span>
+          <button class="ghost-btn blue" id="btnToggleRoutineForm" type="button">+ 추가</button>
         </div>
-        <div class="drama-list">
-          <div class="drama-item">
-            <div>
-              <div class="drama-name">오늘 챙길 것</div>
-              <div class="drama-sub">할 일과 메모는 내 브라우저에 자동 저장돼요</div>
-            </div>
-            <span class="drama-badge">기록</span>
-          </div>
-          <div class="drama-item">
-            <div>
-              <div class="drama-name">나만의 학습 · 취미</div>
-              <div class="drama-sub">책·드라마·운동을 자유롭게 적어 보세요</div>
-            </div>
-            <span class="drama-badge">진행</span>
-          </div>
-        </div>
+        <ul class="item-list" id="routineList"></ul>
+        <form class="inline-form" id="routineForm" style="display:none">
+          <input id="routineInput" type="text" placeholder="루틴·학습·메모 입력">
+          <button type="submit">추가</button>
+        </form>
         <div class="routine-strip">
           <span class="routine-chip">독서</span>
           <span class="routine-chip">외국어</span>
@@ -1388,16 +1377,98 @@
     renderTodos();
   });
 
-  document.getElementById('memoForm').addEventListener('submit', e => {
-    e.preventDefault();
+  function addMemo() {
     const inp = document.getElementById('memoInput');
     const text = inp.value.trim();
-    if (!text) return;
+    if (!text) { inp.focus(); return; }
     const id = 'u-' + Date.now();
-    localStorage.setItem('pub_memo:' + id, JSON.stringify({ id, date: selectedDate, text, ts: Date.now() }));
+    try {
+      localStorage.setItem('pub_memo:' + id, JSON.stringify({ id, date: selectedDate, text, ts: Date.now() }));
+    } catch (err) {}
     inp.value = '';
     renderMemos();
+  }
+
+  document.getElementById('memoForm').addEventListener('submit', e => {
+    e.preventDefault();
+    addMemo();
   });
+  document.querySelector('#memoForm .memo-add-btn').addEventListener('click', e => {
+    e.preventDefault();
+    addMemo();
+  });
+
+  // Editable 오늘의 메모 · 루틴 card
+  const DEFAULT_ROUTINES = [
+    { id: 'rt-1', text: '오늘 챙길 것 적어 보기', sub: '할 일과 메모는 내 브라우저에 자동 저장돼요' },
+    { id: 'rt-2', text: '나만의 학습 · 취미', sub: '책·드라마·운동을 자유롭게 추가하세요' }
+  ];
+  function getRoutines() {
+    const map = new Map();
+    for (const r of DEFAULT_ROUTINES) {
+      if (!isDeleted('pub_routine:' + r.id)) map.set(r.id, r);
+    }
+    for (const r of readAll('pub_routine:')) map.set(r.id, r);
+    return Array.from(map.values());
+  }
+  function renderRoutines() {
+    const list = document.getElementById('routineList');
+    if (!list) return;
+    list.innerHTML = '';
+    const items = getRoutines();
+    if (!items.length) {
+      list.innerHTML = '<li class="empty-state">위 + 추가 버튼으로 항목을 넣어 보세요.</li>';
+      return;
+    }
+    items.forEach(r => {
+      const li = document.createElement('li');
+      li.className = 'drama-item';
+      const info = document.createElement('div');
+      info.style.flex = '1';
+      info.style.minWidth = '0';
+      const name = document.createElement('div');
+      name.className = 'drama-name';
+      name.textContent = r.text;
+      info.appendChild(name);
+      if (r.sub) {
+        const sub = document.createElement('div');
+        sub.className = 'drama-sub';
+        sub.textContent = r.sub;
+        info.appendChild(sub);
+      }
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-btn';
+      del.textContent = '삭제';
+      del.addEventListener('click', () => confirmDelete('pub_routine:' + r.id, del, renderRoutines));
+      li.appendChild(info);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+  const btnRT = document.getElementById('btnToggleRoutineForm');
+  if (btnRT) {
+    btnRT.addEventListener('click', () => {
+      const f = document.getElementById('routineForm');
+      f.style.display = f.style.display === 'none' ? 'flex' : 'none';
+      if (f.style.display === 'flex') document.getElementById('routineInput').focus();
+    });
+  }
+  const rtForm = document.getElementById('routineForm');
+  if (rtForm) {
+    rtForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('routineInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      const id = 'u-' + Date.now();
+      localStorage.setItem('pub_routine:' + id, JSON.stringify({ id, text, sub: '' }));
+      inp.value = '';
+      e.target.style.display = 'none';
+      renderRoutines();
+    });
+  }
+  renderRoutines();
 
   document.getElementById('btnToggleDdayForm').addEventListener('click', () => {
     const f = document.getElementById('ddayForm');
