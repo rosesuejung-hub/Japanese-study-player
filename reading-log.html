@@ -161,6 +161,7 @@
     letter-spacing: -0.01em;
   }
   .goal-pill:active { transform: scale(0.96); }
+  .goal-pill .edit-ic { font-size: 12px; opacity: 0.8; margin-left: 1px; }
 
   .progress {
     height: 11px;
@@ -270,7 +271,7 @@
     gap: 10px;
     padding: 0 2px;
   }
-  .hint { font-size: 13px; color: #5d6671; font-weight: 500; letter-spacing: -0.01em; }
+  .hint { font-size: 13px; color: #5d6671; font-weight: 500; letter-spacing: -0.01em; flex: 1; min-width: 0; line-height: 1.35; }
   .viewtoggle {
     display: inline-flex;
     background: #e8eaed;
@@ -513,7 +514,7 @@
     color: #0e6f52;
   }
   .badge.wish { background: #fff3e6; color: #b25e00; }
-  .row-chev { color: #b3bac2; font-size: 20px; line-height: 1; flex: none; padding-right: 2px; }
+  .row-chev { color: #a9b1ba; font-size: 15px; line-height: 1; flex: none; padding-right: 2px; }
 
   /* ---------- Empty ---------- */
   .empty {
@@ -912,7 +913,7 @@
     </div>
     <div class="hero-mid">
       <div class="hero-count"><span id="heroCount">0</span><span class="unit">권</span></div>
-      <button class="goal-pill" id="goalBtn" type="button" aria-label="연간 독서 목표 바꾸기"><span aria-hidden="true">🎯</span> 목표 <span id="goalNum">12</span>권</button>
+      <button class="goal-pill" id="goalBtn" type="button" aria-label="연간 독서 목표 바꾸기" title="눌러서 목표를 바꿔요"><span aria-hidden="true">🎯</span> 목표 <span id="goalNum">12</span>권 <span class="edit-ic" aria-hidden="true">✎</span></button>
     </div>
     <div class="progress" id="progressTrack" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="progress-fill" id="progressFill"></div>
@@ -936,7 +937,7 @@
       <input id="searchInput" type="search" placeholder="제목, 저자, 감상평, 문구 검색" autocomplete="off" aria-label="책 검색">
     </div>
     <div class="listbar">
-      <div class="hint" id="listHint">책을 누르면 기록을 볼 수 있어요</div>
+      <div class="hint" id="listHint">책을 누르면 기록을 보고 고칠 수 있어요</div>
       <div class="viewtoggle" role="group" aria-label="보기 방식">
         <button type="button" data-view="shelf" id="viewShelfBtn" class="active" aria-pressed="true">책장</button>
         <button type="button" data-view="list" id="viewListBtn" aria-pressed="false">목록</button>
@@ -1111,54 +1112,54 @@
         {
           id: 'sb01', status: 'done', title: '다정소감', author: '김혼비', date: '2026-12-18', color: 'yellow',
           review: '사소한 마음을 다정하게 적어 내려가는 문장들이 오래 마음에 남았다.',
-          quote: '다정함은 오래 곁에 두고 싶은 마음이다.', photo: null
+          quote: '다정함은 오래 곁에 두고 싶은 마음이다.', photo: null, addedAt: 1766100000000, updatedAt: 1766100000000
         },
         {
           id: 'sb02', status: 'done', title: '마음의 어휘력', author: '조아란, 권희, 이정윤', date: '2026-11-29', color: 'navy',
           review: '내 마음에 이름을 붙이는 일이 이렇게 위로가 되는 줄 몰랐다. 하루에 한 단어씩 천천히 읽기 좋다.',
-          quote: '같은 슬픔도, 같은 불안도 이름을 알면 다르게 안아줄 수 있다.', photo: null
+          quote: '같은 슬픔도, 같은 불안도 이름을 알면 다르게 안아줄 수 있다.', photo: null, addedAt: 1766013600000, updatedAt: 1766013600000
         },
         {
           id: 'sb03', status: 'done', title: '악보가 말하지 않는 것들', author: '김보람', date: '2026-10-12', color: 'sky',
           review: '무대 뒤에서 악보를 준비하는 사람들의 이야기. 클래식 공연을 보는 눈이 달라졌다.',
-          quote: '보이지 않는 곳의 정성까지 들리게 하는 것이 연주다.', photo: null
+          quote: '보이지 않는 곳의 정성까지 들리게 하는 것이 연주다.', photo: null, addedAt: 1765927200000, updatedAt: 1765927200000
         },
         {
           id: 'sb04', status: 'done', title: '물고기는 존재하지 않는다', author: '룰루 밀러', date: '2026-08-03', color: 'forest',
           review: '과학 이야기인 줄 알았는데 삶의 태도에 대한 책이었다. 모르는 세계를 바라보는 시선이 넓어졌다.',
-          quote: '우리는 이해하지 못한 세계 앞에서 조금씩 더 너그러워진다.', photo: null
+          quote: '우리는 이해하지 못한 세계 앞에서 조금씩 더 너그러워진다.', photo: null, addedAt: 1765840800000, updatedAt: 1765840800000
         },
         {
           id: 'sb05', status: 'done', title: '아주 작은 습관의 힘', author: '제임스 클리어', date: '2026-05-21', color: 'coral',
           review: '작게 시작해서 꾸준히 이어 가는 법. 읽고 나서 매일 한 줄 기록을 시작했다.',
-          quote: '우리는 목표만큼 높이 오르지 않는다. 시스템만큼 오른다.', photo: null
+          quote: '우리는 목표만큼 높이 오르지 않는다. 시스템만큼 오른다.', photo: null, addedAt: 1765754400000, updatedAt: 1765754400000
         },
         {
           id: 'sb06', status: 'done', title: '어른의 어휘력', author: '유선경', date: '2026-02-14', color: 'cream',
           review: '말의 결이 곧 사람의 결이라는 걸 배웠다. 천천히 다시 읽고 싶은 책.',
-          quote: '', photo: null
+          quote: '', photo: null, addedAt: 1765668000000, updatedAt: 1765668000000
         },
         {
           id: 'sb07', status: 'done', title: '불편한 편의점', author: '김호연', date: '2025-11-08', color: 'plum',
           review: '골목 끝 편의점에 모인 사람들의 사연이 따뜻했다.',
-          quote: '', photo: null
+          quote: '', photo: null, addedAt: 1765581600000, updatedAt: 1765581600000
         },
         {
           id: 'sb08', status: 'done', title: '작별인사', author: '김영하', date: '2025-07-19', color: 'charcoal',
-          review: '', quote: '', photo: null
+          review: '', quote: '', photo: null, addedAt: 1765495200000, updatedAt: 1765495200000
         },
         {
           id: 'sb09', status: 'done', title: '지구 끝의 온실', author: '김초엽', date: '2025-02-16', color: 'navy',
           review: '먼 미래의 온실에서도 사람은 서로를 기다린다. 오래 기억에 남는 장면이 많았다.',
-          quote: '', photo: null
+          quote: '', photo: null, addedAt: 1765408800000, updatedAt: 1765408800000
         },
         {
           id: 'sb10', status: 'wish', title: '모순', author: '양귀자', date: '', color: 'plum',
-          review: '', quote: '', photo: null
+          review: '', quote: '', photo: null, addedAt: 1765322400000, updatedAt: 1765322400000
         },
         {
           id: 'sb11', status: 'wish', title: '여행의 이유', author: '김영하', date: '', color: 'sky',
-          review: '다음 여행 전에 읽어 보고 싶어서 담아 두었다.', quote: '', photo: null
+          review: '다음 여행 전에 읽어 보고 싶어서 담아 두었다.', quote: '', photo: null, addedAt: 1765236000000, updatedAt: 1765236000000
         }
       ]
     };
@@ -1168,6 +1169,9 @@
   function normalizeBook(b, i) {
     var status = b.status === 'wish' ? 'wish' : 'done';
     var color = themeOf(b.color).id;
+    var baseTs = Date.parse(String(b.date || '')) || 0;
+    var addedAt = (typeof b.addedAt === 'number' && isFinite(b.addedAt)) ? b.addedAt : baseTs;
+    var updatedAt = (typeof b.updatedAt === 'number' && isFinite(b.updatedAt)) ? b.updatedAt : addedAt;
     return {
       id: (typeof b.id === 'string' && b.id) ? b.id : ('b' + i + '_' + Math.random().toString(36).slice(2, 6)),
       status: status,
@@ -1177,7 +1181,9 @@
       review: String(b.review || ''),
       quote: String(b.quote || ''),
       color: color,
-      photo: (typeof b.photo === 'string' && b.photo.indexOf('data:') === 0) ? b.photo : null
+      photo: (typeof b.photo === 'string' && b.photo.indexOf('data:') === 0) ? b.photo : null,
+      addedAt: addedAt,
+      updatedAt: updatedAt
     };
   }
 
@@ -1288,6 +1294,34 @@
     return null;
   }
 
+  function tsOf(b, key) {
+    return (typeof b[key] === 'number' && isFinite(b[key])) ? b[key] : 0;
+  }
+
+  /* 최신작이 위로: 날짜 내림차순 → 최근에 고친/담은 순 → id 내림차순 */
+  function sortDone(items) {
+    return items.slice().sort(function (a, b) {
+      var c = (b.date || '').localeCompare(a.date || '');
+      if (c !== 0) return c;
+      var t = tsOf(b, 'updatedAt') - tsOf(a, 'updatedAt');
+      if (t !== 0) return t;
+      var t2 = tsOf(b, 'addedAt') - tsOf(a, 'addedAt');
+      if (t2 !== 0) return t2;
+      return String(b.id).localeCompare(String(a.id));
+    });
+  }
+
+  /* 읽고 싶은 책: 최근에 담은/고친 순 */
+  function sortWish(items) {
+    return items.slice().sort(function (a, b) {
+      var t = tsOf(b, 'updatedAt') - tsOf(a, 'updatedAt');
+      if (t !== 0) return t;
+      var t2 = tsOf(b, 'addedAt') - tsOf(a, 'addedAt');
+      if (t2 !== 0) return t2;
+      return String(b.id).localeCompare(String(a.id));
+    });
+  }
+
   /* ================= DOM refs ================= */
   var $ = function (id) { return document.getElementById(id); };
   var els = {
@@ -1379,8 +1413,8 @@
     var showFilter = tab !== 'stats';
     els.filterBar.hidden = !showFilter;
     els.listHint.textContent = tab === 'wish'
-      ? '읽고 싶은 책을 누르면 기록을 볼 수 있어요'
-      : '책을 누르면 기록을 볼 수 있어요';
+      ? '읽고 싶은 책을 누르면 기록을 고칠 수 있어요'
+      : '책을 누르면 기록을 보고 고칠 수 있어요';
 
     els.viewShelfBtn.classList.toggle('active', view === 'shelf');
     els.viewListBtn.classList.toggle('active', view === 'list');
@@ -1401,7 +1435,7 @@
       out += '<div class="shelf-row">';
       out += '<div class="shelf-books" style="grid-template-columns:repeat(' + cols + ',1fr)">';
       out += row.map(function (b) {
-        return '<button class="book" type="button" data-id="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 기록 보기">' +
+        return '<button class="book" type="button" data-id="' + esc(b.id) + '" title="눌러서 기록 보기·수정" aria-label="' + esc(b.title) + ' 기록 보기·수정">' +
           coverHTML(b) +
           '<span class="book-title">' + esc(b.title) + '</span>' +
           '</button>';
@@ -1420,7 +1454,7 @@
       var badges = '';
       if (b.quote) badges += '<span class="badge">❝ 문구</span>';
       if (b.status === 'wish') badges += '<span class="badge wish">읽고 싶은 책</span>';
-      return '<button class="row" type="button" data-id="' + esc(b.id) + '">' +
+      return '<button class="row" type="button" data-id="' + esc(b.id) + '" title="눌러서 기록 보기·수정" aria-label="' + esc(b.title) + ' 기록 보기·수정">' +
         '<span class="row-cover">' + coverHTML(b, 'mini') + '</span>' +
         '<span class="row-main">' +
           '<span class="row-title">' + esc(b.title) + '</span>' +
@@ -1428,7 +1462,7 @@
           (b.review ? '<span class="row-review">' + esc(b.review) + '</span>' : '') +
           (badges ? '<span class="row-badges">' + badges + '</span>' : '') +
         '</span>' +
-        '<span class="row-chev" aria-hidden="true">›</span>' +
+        '<span class="row-chev" aria-hidden="true">✎</span>' +
         '</button>';
     }).join('') + '</div>';
   }
@@ -1456,10 +1490,7 @@
     var years = Object.keys(map).sort(function (a, b) { return Number(b) - Number(a); });
 
     return years.map(function (y) {
-      var items = map[y].slice().sort(function (a, b) {
-        var c = (b.date || '').localeCompare(a.date || '');
-        return c !== 0 ? c : a.title.localeCompare(b.title, 'ko');
-      });
+      var items = sortDone(map[y]);
       return '<section class="year-block"><div class="shelf-card">' +
         '<div class="year-head"><h3>' + esc(y) + '년</h3><span>' + items.length + '권</span></div>' +
         (view === 'shelf' ? shelfHTML(items) : listHTML(items)) +
@@ -1469,8 +1500,8 @@
 
   function renderWish() {
     var q = query.trim().toLowerCase();
-    var list = state.books.filter(function (b) { return b.status === 'wish'; })
-      .filter(function (b) { return matches(b, q); });
+    var list = sortWish(state.books.filter(function (b) { return b.status === 'wish'; })
+      .filter(function (b) { return matches(b, q); }));
 
     if (!list.length) {
       if (q) {
@@ -1762,6 +1793,7 @@
     var snapshot = JSON.stringify(state);
     var status = formStatus;
     var date = (status === 'done') ? (els.fDate.value || todayISO()) : '';
+    var now = Date.now();
     var payload = {
       status: status,
       title: title,
@@ -1770,15 +1802,19 @@
       review: els.fReview.value.trim(),
       quote: els.fQuote.value.trim(),
       color: formColor,
-      photo: formPhoto || null
+      photo: formPhoto || null,
+      updatedAt: now
     };
+    var prevStatus = null;
 
     if (editingId) {
       var b = getBook(editingId);
       if (!b) { closeOverlay(); render(); return; }
+      prevStatus = b.status;
       Object.keys(payload).forEach(function (k) { b[k] = payload[k]; });
     } else {
       payload.id = makeId();
+      payload.addedAt = now;
       state.books.unshift(payload);
     }
 
@@ -1793,6 +1829,7 @@
 
     var wasEdit = !!editingId;
     closeOverlay();
+    restoreAsk = false;
     if (!wasEdit) {
       /* 새로 담은 책이 바로 보이도록 그 해 · 그 탭으로 옮겨 준다 */
       if (status === 'done' && date) {
@@ -1801,10 +1838,19 @@
       } else if (status === 'wish') {
         tab = 'wish';
       }
-      restoreAsk = false;
+    } else if (status === 'done' && date && tab === 'done' && selectedYear !== 'all' && selectedYear !== date.slice(0, 4)) {
+      /* 해를 바꿔 고쳤으면 그 해의 책장으로 옮겨 보여 준다 */
+      selectedYear = date.slice(0, 4);
     }
     render();
-    toast(wasEdit ? '기록을 고쳤어요' : (status === 'wish' ? '읽고 싶은 책에 담았어요' : '완독 기록을 저장했어요'));
+    var msg;
+    if (wasEdit) {
+      if (prevStatus !== status) msg = (status === 'wish') ? '읽고 싶은 책으로 옮겼어요' : '완독으로 옮겼어요';
+      else msg = '기록을 고쳤어요';
+    } else {
+      msg = (status === 'wish') ? '읽고 싶은 책에 담았어요' : '완독 기록을 저장했어요';
+    }
+    toast(msg);
   }
 
   function confirmDeleteBook() {
