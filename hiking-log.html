@@ -1564,9 +1564,9 @@
     return (typeof h[key] === 'number' && isFinite(h[key])) ? h[key] : 0;
   }
 
-  /* 표시 순서: 최신순(기본) ↔ 오래된순 토글 */
+  /* 표시 순서: 최신순(기본) ↔ 오래된순 토글 (b - a 기준: 최신순 +1, 오래된순 -1) */
   function sortDone(items) {
-    var m = (sortDir === 'asc') ? 1 : -1;
+    var m = (sortDir === 'asc') ? -1 : 1;
     return items.slice().sort(function (a, b) {
       var c = (b.date || '').localeCompare(a.date || '');
       if (c !== 0) return c * m;
@@ -1579,7 +1579,7 @@
   }
 
   function sortWish(items) {
-    var m = (sortDir === 'asc') ? 1 : -1;
+    var m = (sortDir === 'asc') ? -1 : 1;
     return items.slice().sort(function (a, b) {
       var t = tsOf(b, 'updatedAt') - tsOf(a, 'updatedAt');
       if (t !== 0) return t * m;
