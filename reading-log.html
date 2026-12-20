@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e6f52">
+<title>독서 기록장</title>
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --ink: #14181d;
+    --ink-2: #4b5560;
+    --ink-3: #7b8590;
+    --line: rgba(20, 24, 29, 0.08);
+    --emerald: #0e6f52;
+    --danger: #c53030;
+    --shadow: 0 8px 24px rgba(15, 23, 32, 0.07), 0 1px 2px rgba(15, 23, 32, 0.04);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body.no-scroll { overflow: hidden; }
+  button { font-family: inherit; }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 14px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---------- Top line ---------- */
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .brand {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1a2026;
+  }
+  .sample-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6d7783;
+    background: #ffffff;
+    border: 1px solid rgba(20, 24, 29, 0.06);
+    padding: 6px 12px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 18px 18px 18px;
+    color: #ffffff;
+    background:
+      radial-gradient(120% 95% at 100% 0%, rgba(72, 196, 158, 0.40), transparent 56%),
+      radial-gradient(90% 70% at 0% 100%, rgba(20, 130, 100, 0.30), transparent 60%),
+      linear-gradient(155deg, #0e6f52 0%, #0a5a43 36%, #063c2d 72%, #042e23 100%);
+    box-shadow: 0 16px 30px -12px rgba(4, 46, 35, 0.55), 0 2px 6px rgba(4, 46, 35, 0.25);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: -0.01em;
+  }
+  .hero-label .ic { font-size: 18px; line-height: 1; }
+  .year-wrap { position: relative; flex: none; }
+  .year-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 30px 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+  }
+  .year-select option { color: #14181d; background: #ffffff; }
+  .year-wrap::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+  .year-select:focus-visible { box-shadow: 0 0 0 2px #ffffff; }
+
+  .hero-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .hero-count {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .hero-count .unit { font-size: 19px; font-weight: 700; opacity: 0.92; letter-spacing: 0; }
+  .goal-pill {
+    appearance: none;
+    border: 0;
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .goal-pill:active { transform: scale(0.96); }
+
+  .progress {
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: #ffffff;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.84);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .add-btn {
+    margin-top: 16px;
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0b1f18;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 15px 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    letter-spacing: -0.01em;
+  }
+  .add-btn:active { transform: scale(0.985); background: #f2f5f4; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 5px;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .tabs button {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #3c444d;
+    padding: 11px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    letter-spacing: -0.02em;
+    transition: background 0.18s, color 0.18s;
+    min-height: 42px;
+  }
+  .tabs button .n { font-weight: 600; opacity: 0.55; font-size: 13.5px; }
+  .tabs button.active { background: #111111; color: #ffffff; }
+  .tabs button.active .n { opacity: 0.78; }
+
+  /* ---------- Filter bar ---------- */
+  .filter-bar { display: flex; flex-direction: column; gap: 12px; }
+  .search-box { position: relative; }
+  .search-box svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #8a939e;
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 15px 16px 15px 44px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    outline: none;
+  }
+  .search-box input::placeholder { color: #9aa3ad; }
+  .search-box input:focus { box-shadow: 0 0 0 2px rgba(14, 111, 82, 0.35), var(--shadow); }
+
+  .listbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .hint { font-size: 13px; color: #5d6671; font-weight: 500; letter-spacing: -0.01em; }
+  .viewtoggle {
+    display: inline-flex;
+    background: #e8eaed;
+    border-radius: 12px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .viewtoggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7480;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .viewtoggle button.active {
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ---------- Content / shelf ---------- */
+  .content { display: flex; flex-direction: column; gap: 14px; }
+  .year-block { display: flex; flex-direction: column; gap: 10px; }
+  .shelf-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 16px 14px 12px;
+    box-shadow: var(--shadow);
+  }
+  .year-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 4px;
+    margin-bottom: 14px;
+  }
+  .year-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .year-head span { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+
+  .shelf-row { margin-bottom: 16px; }
+  .shelf-row:last-child { margin-bottom: 0; }
+  .shelf-books {
+    display: grid;
+    column-gap: 12px;
+    align-items: end;
+    padding: 0 2px;
+  }
+  button.book {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    text-align: center;
+    min-width: 0;
+    color: inherit;
+  }
+  .book-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2a3138;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .book .cover { transition: transform 0.18s ease; }
+  .book:active .cover { transform: translateY(1px) scale(0.985); }
+  @media (hover: hover) {
+    .book:hover .cover { transform: translateY(-3px); }
+  }
+  .shelf-plank {
+    height: 12px;
+    margin: 8px -6px 0;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #e3b680 0%, #cd9659 48%, #ab713a 100%);
+    box-shadow: 0 6px 10px -4px rgba(110, 70, 25, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    position: relative;
+  }
+  .shelf-plank::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 4px;
+    background: linear-gradient(180deg, rgba(90, 55, 20, 0.25), transparent);
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* ---------- Book covers ---------- */
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px 7px 7px 4px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+    color: var(--ink);
+    padding: 11% 10% 9%;
+    container-type: inline-size;
+    box-shadow:
+      4px 6px 12px -5px rgba(20, 25, 30, 0.38),
+      0 1px 3px rgba(0, 0, 0, 0.16),
+      inset 8px 0 12px -9px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    user-select: none;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.10) 55%, transparent);
+    pointer-events: none;
+  }
+  .cover .orn {
+    width: 9cqw;
+    height: 9cqw;
+    border: 1.5px solid currentColor;
+    opacity: 0.5;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    margin: 6% 0 14%;
+    flex: none;
+  }
+  .cover .ct {
+    font-family: Georgia, "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", serif;
+    font-weight: 700;
+    font-size: 15px;
+    font-size: 13cqw;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cover.long .ct { font-size: 12px; font-size: 11cqw; }
+  .cover.xlong .ct { font-size: 10px; font-size: 9.5cqw; }
+  .cover .ca {
+    margin-top: auto;
+    padding-top: 8%;
+    font-size: 8px;
+    font-size: 7.6cqw;
+    opacity: 0.72;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .cover.photo { padding: 0; }
+  .cover.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover.photo .ct, .cover.photo .ca, .cover.photo .orn { display: none; }
+  .cover.mini .ct,
+  .cover.mini .ca,
+  .cover.mini .orn { display: none; }
+  .cover.mini::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 44%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.35;
+    box-shadow: 0 6px 0 currentColor;
+  }
+  .cover.photo.mini::after { display: none; }
+
+  /* ---------- List rows ---------- */
+  .list-group { display: flex; flex-direction: column; margin: 0 -4px; }
+  .row {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 4px;
+    cursor: pointer;
+    border-top: 1px solid rgba(20, 24, 29, 0.06);
+    width: 100%;
+  }
+  .row:first-child { border-top: 0; }
+  .row:active { background: #f6f7f8; border-radius: 12px; }
+  .row-cover { width: 46px; flex: none; display: block; }
+  .row-cover .cover { border-radius: 3px 5px 5px 3px; }
+  .row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .row-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-sub { font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+  .row-review {
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-badges { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef7f3;
+    color: #0e6f52;
+  }
+  .badge.wish { background: #fff3e6; color: #b25e00; }
+  .row-chev { color: #b3bac2; font-size: 20px; line-height: 1; flex: none; padding-right: 2px; }
+
+  /* ---------- Empty ---------- */
+  .empty {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    color: var(--ink-3);
+  }
+  .empty .big { font-size: 34px; margin-bottom: 10px; line-height: 1; }
+  .empty h4 { margin: 0 0 5px; font-size: 15.5px; color: #1d232a; font-weight: 700; }
+  .empty p { margin: 0; font-size: 13px; line-height: 1.5; }
+
+  /* ---------- Stats ---------- */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px 16px 15px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .stat-label { font-size: 13px; color: #6d7783; font-weight: 600; letter-spacing: -0.01em; }
+  .stat-value {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #14181d;
+  }
+  .stat-value .u { font-size: 15px; font-weight: 700; margin-left: 3px; letter-spacing: 0; color: #14181d; }
+
+  .chart-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 16px 12px 12px;
+    box-shadow: var(--shadow);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 4px 12px;
+  }
+  .chart-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .chart-head span { font-size: 12px; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    align-items: end;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .bar-val { font-size: 10.5px; font-weight: 700; color: #3c444d; height: 14px; line-height: 14px; }
+  .bar-track { width: 100%; height: 118px; display: flex; align-items: flex-end; justify-content: center; }
+  .bar {
+    width: 72%;
+    max-width: 18px;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(180deg, #1a8f6c, #0e6f52);
+    transition: height 0.4s ease;
+  }
+  .bar.now { background: linear-gradient(180deg, #343a42, #111111); }
+  .bar-m {
+    font-size: 9.5px;
+    color: #8a939e;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .chart-note { margin: 10px 4px 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+  .restore-zone {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .restore-btn {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.12);
+    background: #ffffff;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .restore-btn:active { background: #f1f2f4; }
+  .restore-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 360px;
+  }
+  .restore-confirm p { margin: 0; font-size: 13.5px; font-weight: 600; color: #3c444d; text-align: center; line-height: 1.45; }
+  .restore-confirm .acts { display: flex; gap: 8px; width: 100%; }
+  .foot-note {
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #8a939e;
+    font-weight: 500;
+  }
+
+  /* ---------- Overlay & sheets ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 20, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+    animation: sheetUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overscroll-behavior: contain;
+  }
+  .sheet.sheet-sm { max-width: 420px; }
+  @keyframes sheetUp { from { transform: translateY(28px); opacity: 0.5; } to { transform: none; opacity: 1; } }
+  @keyframes sheetPop { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .x-btn {
+    appearance: none;
+    border: 0;
+    background: #f1f2f4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2a3138;
+    font-size: 17px;
+    line-height: 1;
+    flex: none;
+    font-weight: 600;
+  }
+  .x-btn:active { background: #e4e6e9; }
+
+  .seg { display: flex; background: #f1f2f4; border-radius: 16px; padding: 4px; gap: 2px; }
+  .seg button {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4b5560;
+    padding: 12px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: -0.02em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg button.active { background: #111111; color: #ffffff; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+  .field-label { font-size: 13.5px; font-weight: 700; color: #2a3138; letter-spacing: -0.01em; }
+  .input {
+    width: 100%;
+    border: 1.5px solid transparent;
+    background: #f3f4f6;
+    border-radius: 14px;
+    padding: 14px 15px;
+    font-family: inherit;
+    font-size: 15.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.4;
+    min-height: 50px;
+  }
+  .input::placeholder { color: #a0a8b1; font-weight: 500; }
+  .input:focus { border-color: #111111; background: #ffffff; }
+  .input.textarea { min-height: 96px; resize: vertical; }
+  .input.err { border-color: #d64545; background: #fff5f5; }
+  .field-err { font-size: 12px; color: var(--danger); font-weight: 600; }
+  .form-err {
+    margin-top: 14px;
+    background: #fdecec;
+    color: #9b2323;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 12px;
+    line-height: 1.45;
+  }
+
+  .color-wrap { display: flex; gap: 14px; align-items: center; }
+  .color-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: 1; min-width: 0; }
+  .swatch {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    height: 34px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(160deg, var(--c1), var(--c2));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  .swatch.selected { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111111, inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .swatch.selected::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .preview-box { width: 72px; flex: none; }
+
+  .upload-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f2f4;
+    border-radius: 999px;
+    padding: 11px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2a3138;
+    cursor: pointer;
+  }
+  .upload-btn:active { background: #e4e6e9; }
+  .upload-name { font-size: 12.5px; color: var(--ink-3); font-weight: 500; flex: 1; min-width: 130px; line-height: 1.35; }
+  .upload-del {
+    appearance: none;
+    border: 0;
+    background: #fdecec;
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .sheet-foot { display: flex; gap: 10px; margin-top: 22px; }
+  .btn {
+    appearance: none;
+    border: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 15px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary { flex: 1; background: #111111; color: #ffffff; }
+  .btn-ghost { flex: 1; background: #f1f2f4; color: #3c444d; }
+  .btn-danger { background: #fdecec; color: var(--danger); padding: 15px 18px; }
+  .btn-danger-solid { flex: 1; background: #d64545; color: #ffffff; }
+  .btn.sm { padding: 12px 14px; font-size: 14px; border-radius: 13px; }
+
+  .confirm-box {
+    margin-top: 16px;
+    background: #fdecec;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .confirm-text { font-size: 13.5px; font-weight: 700; color: #8f2222; text-align: center; }
+  .confirm-acts { display: flex; gap: 8px; }
+
+  /* ---------- Goal sheet ---------- */
+  .goal-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+  .goal-stepper button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 0;
+    background: #f1f2f4;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #111111;
+    line-height: 1;
+    flex: none;
+  }
+  .goal-stepper button:active { background: #e4e6e9; }
+  .goal-num { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; min-width: 116px; text-align: center; }
+  .goal-num .u { font-size: 17px; font-weight: 700; margin-left: 3px; letter-spacing: 0; }
+  .goal-presets { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .goal-presets button {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.12);
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3c444d;
+    cursor: pointer;
+  }
+  .goal-presets button.active { background: #111111; color: #ffffff; border-color: #111111; }
+  .goal-note { margin: 14px 2px 0; font-size: 12.5px; color: var(--ink-3); text-align: center; line-height: 1.45; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: rgba(17, 20, 24, 0.92);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: 86vw;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 640px) {
+    .wrap { padding: 26px 20px 60px; gap: 16px; }
+    .hero { padding: 22px 22px 22px; border-radius: 28px; }
+    .hero-count { font-size: 52px; }
+    .shelf-card { padding: 18px 18px 14px; }
+    .stat-value { font-size: 34px; }
+    .overlay { align-items: center; padding: 24px; }
+    .sheet { border-radius: 26px; padding: 22px 24px; animation: sheetPop 0.2s ease; max-height: 88vh; }
+    .sheet.sheet-sm { max-width: 420px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">📚 독서 기록장</div>
+    <div class="sample-chip">친구 공유용 샘플 · 내 기록은 이 브라우저에만 저장돼요</div>
+  </header>
+
+  <section class="hero" aria-label="독서 현황">
+    <div class="hero-top">
+      <div class="hero-label"><span class="ic" aria-hidden="true">📚</span><span id="heroLabel">올해 완독</span></div>
+      <div class="year-wrap">
+        <select id="yearSelect" class="year-select" aria-label="연도 선택"></select>
+      </div>
+    </div>
+    <div class="hero-mid">
+      <div class="hero-count"><span id="heroCount">0</span><span class="unit">권</span></div>
+      <button class="goal-pill" id="goalBtn" type="button" aria-label="연간 독서 목표 바꾸기"><span aria-hidden="true">🎯</span> 목표 <span id="goalNum">12</span>권</button>
+    </div>
+    <div class="progress" id="progressTrack" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="hero-meta">
+      <span id="heroPct">목표의 0%</span>
+      <span id="heroWish">읽고 싶은 책 0권</span>
+    </div>
+    <button class="add-btn" id="addBtn" type="button">＋ 책 추가하기</button>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="독서 기록장 메뉴">
+    <button type="button" role="tab" data-tab="done" id="tabBtnDone" aria-selected="true">완독 <span class="n" id="cntDone">0</span></button>
+    <button type="button" role="tab" data-tab="wish" id="tabBtnWish" aria-selected="false">읽고 싶은 책 <span class="n" id="cntWish">0</span></button>
+    <button type="button" role="tab" data-tab="stats" id="tabBtnStats" aria-selected="false">통계</button>
+  </nav>
+
+  <div class="filter-bar" id="filterBar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="searchInput" type="search" placeholder="제목, 저자, 감상평, 문구 검색" autocomplete="off" aria-label="책 검색">
+    </div>
+    <div class="listbar">
+      <div class="hint" id="listHint">책을 누르면 기록을 볼 수 있어요</div>
+      <div class="viewtoggle" role="group" aria-label="보기 방식">
+        <button type="button" data-view="shelf" id="viewShelfBtn" class="active" aria-pressed="true">책장</button>
+        <button type="button" data-view="list" id="viewListBtn" aria-pressed="false">목록</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="content" id="content" aria-live="polite"></main>
+
+</div>
+
+<!-- ============ Overlay + Sheets ============ -->
+<div class="overlay" id="overlay" hidden>
+
+  <!-- Book add / edit -->
+  <section class="sheet" id="bookSheet" role="dialog" aria-modal="true" aria-labelledby="bookSheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="bookSheetTitle">책 추가하기</h2>
+      <button type="button" class="x-btn" id="bookClose" aria-label="닫기">✕</button>
+    </div>
+    <form id="bookForm" novalidate autocomplete="off">
+      <div class="seg" id="statusSeg" role="group" aria-label="읽기 상태">
+        <button type="button" data-status="done" class="active">완독</button>
+        <button type="button" data-status="wish">읽고 싶은 책</button>
+      </div>
+
+      <label class="field" for="fTitle">
+        <span class="field-label">책 제목</span>
+        <input id="fTitle" class="input" type="text" maxlength="80" required>
+        <span class="field-err" id="fTitleErr" hidden>책 제목을 적어 주세요</span>
+      </label>
+
+      <label class="field" for="fAuthor">
+        <span class="field-label">저자 (선택)</span>
+        <input id="fAuthor" class="input" type="text" maxlength="60">
+      </label>
+
+      <label class="field" id="dateField" for="fDate">
+        <span class="field-label">읽은 날짜</span>
+        <input id="fDate" class="input" type="date">
+      </label>
+
+      <label class="field" for="fReview">
+        <span class="field-label">한 줄 감상평</span>
+        <input id="fReview" class="input" type="text" maxlength="120" placeholder="읽고 난 느낌을 짧게 남겨 보세요">
+      </label>
+
+      <label class="field" for="fQuote">
+        <span class="field-label">인상 깊은 문구</span>
+        <textarea id="fQuote" class="input textarea" rows="3" maxlength="400" placeholder="기억해 두고 싶은 문장을 적어 주세요"></textarea>
+      </label>
+
+      <div class="field">
+        <span class="field-label">표지 색상</span>
+        <div class="color-wrap">
+          <div class="color-swatches" id="colorSwatches" role="group" aria-label="표지 색상 선택"></div>
+          <div class="preview-box" id="coverPreview" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">표지 사진 (선택)</span>
+        <div class="upload-row">
+          <label class="upload-btn" for="fPhoto">📷 사진 올리기</label>
+          <input type="file" id="fPhoto" accept="image/*" hidden>
+          <span class="upload-name" id="photoName">사진을 올리면 책장에 실제 표지로 보여요</span>
+          <button type="button" class="upload-del" id="photoDel" hidden>빼기</button>
+        </div>
+        <span class="field-err" id="photoErr" hidden></span>
+      </div>
+
+      <div class="form-err" id="formErr" hidden></div>
+
+      <div class="sheet-foot" id="bookFoot">
+        <button type="button" class="btn btn-danger" id="deleteBtn" hidden>삭제</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">저장</button>
+      </div>
+      <div class="confirm-box" id="deleteConfirm" hidden>
+        <div class="confirm-text">이 책을 기록에서 지울까요?</div>
+        <div class="confirm-acts">
+          <button type="button" class="btn btn-ghost sm" id="deleteCancel">취소</button>
+          <button type="button" class="btn btn-danger-solid sm" id="deleteYes">삭제</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Goal edit -->
+  <section class="sheet sheet-sm" id="goalSheet" role="dialog" aria-modal="true" aria-labelledby="goalSheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="goalSheetTitle">독서 목표 설정</h2>
+      <button type="button" class="x-btn" id="goalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="field-label">목표 연도</div>
+    <div class="seg" id="goalYears" role="group" aria-label="목표 연도 선택" style="margin-top:7px"></div>
+    <div class="field-label" style="margin-top:20px">한 해 동안 읽을 책</div>
+    <div class="goal-stepper">
+      <button type="button" id="goalMinus" aria-label="목표 줄이기">−</button>
+      <div class="goal-num"><span id="goalValue">12</span><span class="u">권</span></div>
+      <button type="button" id="goalPlus" aria-label="목표 늘리기">+</button>
+    </div>
+    <div class="goal-presets" id="goalPresets" role="group" aria-label="빠른 선택"></div>
+    <p class="goal-note">연도마다 따로 목표를 정할 수 있어요.</p>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" id="goalCancel">취소</button>
+      <button type="button" class="btn btn-primary" id="goalSave">저장</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Storage & constants ================= */
+  var KEY = 'pub_reading_log_v1_state';
+
+  var THEMES = [
+    { id: 'yellow',   name: '노랑',   c1: '#f9d94a', c2: '#efbb1a', ink: '#2a2206', accent: '#8a6d00' },
+    { id: 'navy',     name: '남색',   c1: '#3b5fae', c2: '#1b3468', ink: '#f3f6ff', accent: '#9dc0ff' },
+    { id: 'sky',      name: '하늘',   c1: '#f6f8fc', c2: '#cfdef2', ink: '#1d2a44', accent: '#4f86d6' },
+    { id: 'forest',   name: '초록',   c1: '#2a7d6b', c2: '#0f4438', ink: '#eefaf4', accent: '#8fe0c4' },
+    { id: 'coral',    name: '주황',   c1: '#ef7d63', c2: '#c9482e', ink: '#fff6f2', accent: '#ffc9b8' },
+    { id: 'cream',    name: '크림',   c1: '#f7efe0', c2: '#e5d5b4', ink: '#3a2f1e', accent: '#b58e4e' },
+    { id: 'plum',     name: '보라',   c1: '#7b5a91', c2: '#4a2f60', ink: '#f8efff', accent: '#d3b3ea' },
+    { id: 'charcoal', name: '먹색',   c1: '#3a3f46', c2: '#15181c', ink: '#f1f3f5', accent: '#9aa5b1' }
+  ];
+
+  var storageOK = true;
+  try {
+    var probeKey = '__rl_probe__';
+    localStorage.setItem(probeKey, '1');
+    localStorage.removeItem(probeKey);
+  } catch (e) {
+    storageOK = false;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function currentYear() { return String(new Date().getFullYear()); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function themeOf(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
+  }
+
+  function makeId() {
+    return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  /* ================= Sample data ================= */
+  function sampleState() {
+    return {
+      v: 1,
+      goals: { '2026': 12, '2025': 12 },
+      books: [
+        {
+          id: 'sb01', status: 'done', title: '다정소감', author: '김혼비', date: '2026-12-18', color: 'yellow',
+          review: '사소한 마음을 다정하게 적어 내려가는 문장들이 오래 마음에 남았다.',
+          quote: '다정함은 오래 곁에 두고 싶은 마음이다.', photo: null
+        },
+        {
+          id: 'sb02', status: 'done', title: '마음의 어휘력', author: '조아란, 권희, 이정윤', date: '2026-11-29', color: 'navy',
+          review: '내 마음에 이름을 붙이는 일이 이렇게 위로가 되는 줄 몰랐다. 하루에 한 단어씩 천천히 읽기 좋다.',
+          quote: '같은 슬픔도, 같은 불안도 이름을 알면 다르게 안아줄 수 있다.', photo: null
+        },
+        {
+          id: 'sb03', status: 'done', title: '악보가 말하지 않는 것들', author: '김보람', date: '2026-10-12', color: 'sky',
+          review: '무대 뒤에서 악보를 준비하는 사람들의 이야기. 클래식 공연을 보는 눈이 달라졌다.',
+          quote: '보이지 않는 곳의 정성까지 들리게 하는 것이 연주다.', photo: null
+        },
+        {
+          id: 'sb04', status: 'done', title: '물고기는 존재하지 않는다', author: '룰루 밀러', date: '2026-08-03', color: 'forest',
+          review: '과학 이야기인 줄 알았는데 삶의 태도에 대한 책이었다. 모르는 세계를 바라보는 시선이 넓어졌다.',
+          quote: '우리는 이해하지 못한 세계 앞에서 조금씩 더 너그러워진다.', photo: null
+        },
+        {
+          id: 'sb05', status: 'done', title: '아주 작은 습관의 힘', author: '제임스 클리어', date: '2026-05-21', color: 'coral',
+          review: '작게 시작해서 꾸준히 이어 가는 법. 읽고 나서 매일 한 줄 기록을 시작했다.',
+          quote: '우리는 목표만큼 높이 오르지 않는다. 시스템만큼 오른다.', photo: null
+        },
+        {
+          id: 'sb06', status: 'done', title: '어른의 어휘력', author: '유선경', date: '2026-02-14', color: 'cream',
+          review: '말의 결이 곧 사람의 결이라는 걸 배웠다. 천천히 다시 읽고 싶은 책.',
+          quote: '', photo: null
+        },
+        {
+          id: 'sb07', status: 'done', title: '불편한 편의점', author: '김호연', date: '2025-11-08', color: 'plum',
+          review: '골목 끝 편의점에 모인 사람들의 사연이 따뜻했다.',
+          quote: '', photo: null
+        },
+        {
+          id: 'sb08', status: 'done', title: '작별인사', author: '김영하', date: '2025-07-19', color: 'charcoal',
+          review: '', quote: '', photo: null
+        },
+        {
+          id: 'sb09', status: 'done', title: '지구 끝의 온실', author: '김초엽', date: '2025-02-16', color: 'navy',
+          review: '먼 미래의 온실에서도 사람은 서로를 기다린다. 오래 기억에 남는 장면이 많았다.',
+          quote: '', photo: null
+        },
+        {
+          id: 'sb10', status: 'wish', title: '모순', author: '양귀자', date: '', color: 'plum',
+          review: '', quote: '', photo: null
+        },
+        {
+          id: 'sb11', status: 'wish', title: '여행의 이유', author: '김영하', date: '', color: 'sky',
+          review: '다음 여행 전에 읽어 보고 싶어서 담아 두었다.', quote: '', photo: null
+        }
+      ]
+    };
+  }
+
+  /* ================= Load / save ================= */
+  function normalizeBook(b, i) {
+    var status = b.status === 'wish' ? 'wish' : 'done';
+    var color = themeOf(b.color).id;
+    return {
+      id: (typeof b.id === 'string' && b.id) ? b.id : ('b' + i + '_' + Math.random().toString(36).slice(2, 6)),
+      status: status,
+      title: String(b.title || ''),
+      author: String(b.author || ''),
+      date: String(b.date || ''),
+      review: String(b.review || ''),
+      quote: String(b.quote || ''),
+      color: color,
+      photo: (typeof b.photo === 'string' && b.photo.indexOf('data:') === 0) ? b.photo : null
+    };
+  }
+
+  function loadState() {
+    if (!storageOK) return sampleState();
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return sampleState();
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.books)) return sampleState();
+      var goals = {};
+      if (parsed.goals && typeof parsed.goals === 'object') {
+        Object.keys(parsed.goals).forEach(function (y) {
+          var n = parseInt(parsed.goals[y], 10);
+          if (isFinite(n) && n >= 0) goals[y] = n;
+        });
+      }
+      var books = parsed.books
+        .filter(function (b) { return b && typeof b === 'object' && typeof b.title === 'string'; })
+        .map(normalizeBook);
+      return { v: 1, goals: goals, books: books };
+    } catch (e) {
+      return sampleState();
+    }
+  }
+
+  function saveState() {
+    if (!storageOK) return true; /* 메모리에만 유지 */
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ================= App state ================= */
+  var state = loadState();
+  var tab = 'done';          /* done | wish | stats */
+  var view = 'shelf';        /* shelf | list */
+  var query = '';
+  var restoreAsk = false;
+  var cols = 3;
+
+  var mq = window.matchMedia ? window.matchMedia('(min-width: 640px)') : null;
+  function calcCols() { cols = (mq && mq.matches) ? 4 : 3; }
+  calcCols();
+
+  var yearsWithData = yearList();
+  var selectedYear = yearsWithData.length ? yearsWithData[0] : currentYear();
+
+  /* ================= Helpers ================= */
+  function yearOf(b) {
+    var y = (b.date || '').slice(0, 4);
+    return /^\d{4}$/.test(y) ? y : currentYear();
+  }
+
+  function goalOf(year) {
+    var g = state.goals[year];
+    return (typeof g === 'number' && isFinite(g) && g >= 0) ? g : 12;
+  }
+
+  function yearList() {
+    var set = {};
+    set[currentYear()] = true;
+    state.books.forEach(function (b) { if (b.status === 'done') set[yearOf(b)] = true; });
+    Object.keys(state.goals || {}).forEach(function (y) { if (/^\d{4}$/.test(y)) set[y] = true; });
+    return Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+  }
+
+  function latestYear() { return yearList()[0] || currentYear(); }
+
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+  }
+
+  function coverClass(title) {
+    var n = (title || '').length;
+    if (n > 16) return 'xlong';
+    if (n > 9) return 'long';
+    return '';
+  }
+
+  function coverHTML(book, extra) {
+    var t = themeOf(book.color);
+    var style = '--c1:' + t.c1 + ';--c2:' + t.c2 + ';--ink:' + t.ink + ';--accent:' + t.accent;
+    var cls = 'cover ' + (coverClass(book.title) ? coverClass(book.title) + ' ' : '') + (extra || '');
+    if (book.photo) {
+      return '<div class="' + cls + ' photo" style="' + style + '"><img src="' + esc(book.photo) + '" alt=""></div>';
+    }
+    return '<div class="' + cls + '" style="' + style + '">' +
+      '<span class="orn"></span>' +
+      '<span class="ct">' + esc(book.title) + '</span>' +
+      '<span class="ca">' + esc(book.author || '') + '</span>' +
+      '</div>';
+  }
+
+  function matches(b, q) {
+    if (!q) return true;
+    var s = [b.title, b.author, b.review, b.quote].join(' ').toLowerCase();
+    return s.indexOf(q) !== -1;
+  }
+
+  function getBook(id) {
+    for (var i = 0; i < state.books.length; i++) if (state.books[i].id === id) return state.books[i];
+    return null;
+  }
+
+  /* ================= DOM refs ================= */
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    heroLabel: $('heroLabel'), heroCount: $('heroCount'), heroPct: $('heroPct'), heroWish: $('heroWish'),
+    goalNum: $('goalNum'), goalBtn: $('goalBtn'), yearSelect: $('yearSelect'),
+    progressTrack: $('progressTrack'), progressFill: $('progressFill'), addBtn: $('addBtn'),
+    tabs: document.querySelector('.tabs'),
+    tabBtnDone: $('tabBtnDone'), tabBtnWish: $('tabBtnWish'), tabBtnStats: $('tabBtnStats'),
+    cntDone: $('cntDone'), cntWish: $('cntWish'),
+    filterBar: $('filterBar'), searchInput: $('searchInput'), listHint: $('listHint'),
+    viewShelfBtn: $('viewShelfBtn'), viewListBtn: $('viewListBtn'),
+    content: $('content'),
+    overlay: $('overlay'), bookSheet: $('bookSheet'), goalSheet: $('goalSheet'),
+    bookSheetTitle: $('bookSheetTitle'), bookClose: $('bookClose'), bookForm: $('bookForm'),
+    statusSeg: $('statusSeg'), fTitle: $('fTitle'), fTitleErr: $('fTitleErr'), fAuthor: $('fAuthor'),
+    dateField: $('dateField'), fDate: $('fDate'), fReview: $('fReview'), fQuote: $('fQuote'),
+    colorSwatches: $('colorSwatches'), coverPreview: $('coverPreview'),
+    fPhoto: $('fPhoto'), photoName: $('photoName'), photoDel: $('photoDel'), photoErr: $('photoErr'),
+    formErr: $('formErr'), bookFoot: $('bookFoot'), deleteBtn: $('deleteBtn'), saveBtn: $('saveBtn'),
+    deleteConfirm: $('deleteConfirm'), deleteCancel: $('deleteCancel'), deleteYes: $('deleteYes'),
+    goalClose: $('goalClose'), goalYears: $('goalYears'), goalMinus: $('goalMinus'), goalPlus: $('goalPlus'),
+    goalValue: $('goalValue'), goalPresets: $('goalPresets'), goalCancel: $('goalCancel'), goalSave: $('goalSave'),
+    toast: $('toast')
+  };
+
+  /* ================= Toast ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    /* 다음 프레임에 show를 붙여 전환 효과 */
+    requestAnimationFrame(function () { els.toast.classList.add('show'); });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.classList.remove('show');
+      setTimeout(function () { els.toast.hidden = true; }, 220);
+    }, 1800);
+  }
+
+  /* ================= Render: hero ================= */
+  function renderHero() {
+    var done = state.books.filter(function (b) { return b.status === 'done'; });
+    var wishCount = state.books.filter(function (b) { return b.status === 'wish'; }).length;
+    var years = yearList();
+
+    els.yearSelect.innerHTML = '<option value="all">전체</option>' +
+      years.map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '년</option>'; }).join('');
+    if (selectedYear !== 'all' && years.indexOf(selectedYear) === -1) {
+      selectedYear = years.length ? years[0] : 'all';
+    }
+    els.yearSelect.value = selectedYear;
+
+    var count, goal, label;
+    if (selectedYear === 'all') {
+      count = done.length;
+      goal = years.reduce(function (s, y) { return s + goalOf(y); }, 0);
+      label = '전체 완독';
+    } else {
+      count = done.filter(function (b) { return yearOf(b) === selectedYear; }).length;
+      goal = goalOf(selectedYear);
+      label = (selectedYear === currentYear()) ? '올해 완독' : (selectedYear + '년 완독');
+    }
+
+    var pct = goal > 0 ? Math.round(count / goal * 100) : (count > 0 ? 100 : 0);
+    var shown = Math.max(0, Math.min(100, pct));
+
+    els.heroLabel.textContent = label;
+    els.heroCount.textContent = String(count);
+    els.goalNum.textContent = String(goal);
+    els.progressFill.style.width = shown + '%';
+    els.progressTrack.setAttribute('aria-valuenow', String(shown));
+    els.heroPct.textContent = '목표의 ' + shown + '%';
+    els.heroWish.textContent = '읽고 싶은 책 ' + wishCount + '권';
+  }
+
+  /* ================= Render: tabs ================= */
+  function renderTabs() {
+    var doneCount = state.books.filter(function (b) { return b.status === 'done'; }).length;
+    var wishCount = state.books.filter(function (b) { return b.status === 'wish'; }).length;
+    els.cntDone.textContent = String(doneCount);
+    els.cntWish.textContent = String(wishCount);
+
+    [['done', els.tabBtnDone], ['wish', els.tabBtnWish], ['stats', els.tabBtnStats]].forEach(function (pair) {
+      var active = tab === pair[0];
+      pair[1].classList.toggle('active', active);
+      pair[1].setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    var showFilter = tab !== 'stats';
+    els.filterBar.hidden = !showFilter;
+    els.listHint.textContent = tab === 'wish'
+      ? '읽고 싶은 책을 누르면 기록을 볼 수 있어요'
+      : '책을 누르면 기록을 볼 수 있어요';
+
+    els.viewShelfBtn.classList.toggle('active', view === 'shelf');
+    els.viewListBtn.classList.toggle('active', view === 'list');
+    els.viewShelfBtn.setAttribute('aria-pressed', view === 'shelf' ? 'true' : 'false');
+    els.viewListBtn.setAttribute('aria-pressed', view === 'list' ? 'true' : 'false');
+  }
+
+  /* ================= Render: content ================= */
+  function emptyHTML(icon, title, desc) {
+    return '<div class="empty"><div class="big" aria-hidden="true">' + icon + '</div>' +
+      '<h4>' + title + '</h4><p>' + desc + '</p></div>';
+  }
+
+  function shelfHTML(items) {
+    var out = '';
+    for (var i = 0; i < items.length; i += cols) {
+      var row = items.slice(i, i + cols);
+      out += '<div class="shelf-row">';
+      out += '<div class="shelf-books" style="grid-template-columns:repeat(' + cols + ',1fr)">';
+      out += row.map(function (b) {
+        return '<button class="book" type="button" data-id="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 기록 보기">' +
+          coverHTML(b) +
+          '<span class="book-title">' + esc(b.title) + '</span>' +
+          '</button>';
+      }).join('');
+      out += '</div><div class="shelf-plank" aria-hidden="true"></div></div>';
+    }
+    return out;
+  }
+
+  function listHTML(items) {
+    return '<div class="list-group">' + items.map(function (b) {
+      var subParts = [];
+      if (b.author) subParts.push(b.author);
+      if (b.status === 'done') subParts.push(fmtDate(b.date));
+      var sub = subParts.join(' · ');
+      var badges = '';
+      if (b.quote) badges += '<span class="badge">❝ 문구</span>';
+      if (b.status === 'wish') badges += '<span class="badge wish">읽고 싶은 책</span>';
+      return '<button class="row" type="button" data-id="' + esc(b.id) + '">' +
+        '<span class="row-cover">' + coverHTML(b, 'mini') + '</span>' +
+        '<span class="row-main">' +
+          '<span class="row-title">' + esc(b.title) + '</span>' +
+          (sub ? '<span class="row-sub">' + esc(sub) + '</span>' : '') +
+          (b.review ? '<span class="row-review">' + esc(b.review) + '</span>' : '') +
+          (badges ? '<span class="row-badges">' + badges + '</span>' : '') +
+        '</span>' +
+        '<span class="row-chev" aria-hidden="true">›</span>' +
+        '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderDone() {
+    var q = query.trim().toLowerCase();
+    var done = state.books.filter(function (b) { return b.status === 'done'; });
+    var list = done.filter(function (b) {
+      return (selectedYear === 'all' || yearOf(b) === selectedYear) && matches(b, q);
+    });
+
+    if (!list.length) {
+      if (q) {
+        return emptyHTML('🔍', '찾는 책이 없어요', '‘' + esc(query.trim()) + '’에 맞는 책을 찾지 못했어요.');
+      }
+      return emptyHTML('📖', '아직 완독한 책이 없어요', '＋ 책 추가하기로 첫 책을 기록해 보세요.');
+    }
+
+    var map = {};
+    list.forEach(function (b) {
+      var y = yearOf(b);
+      if (!map[y]) map[y] = [];
+      map[y].push(b);
+    });
+    var years = Object.keys(map).sort(function (a, b) { return Number(b) - Number(a); });
+
+    return years.map(function (y) {
+      var items = map[y].slice().sort(function (a, b) {
+        var c = (b.date || '').localeCompare(a.date || '');
+        return c !== 0 ? c : a.title.localeCompare(b.title, 'ko');
+      });
+      return '<section class="year-block"><div class="shelf-card">' +
+        '<div class="year-head"><h3>' + esc(y) + '년</h3><span>' + items.length + '권</span></div>' +
+        (view === 'shelf' ? shelfHTML(items) : listHTML(items)) +
+        '</div></section>';
+    }).join('');
+  }
+
+  function renderWish() {
+    var q = query.trim().toLowerCase();
+    var list = state.books.filter(function (b) { return b.status === 'wish'; })
+      .filter(function (b) { return matches(b, q); });
+
+    if (!list.length) {
+      if (q) {
+        return emptyHTML('🔍', '찾는 책이 없어요', '‘' + esc(query.trim()) + '’에 맞는 책을 찾지 못했어요.');
+      }
+      return emptyHTML('🛒', '읽고 싶은 책이 없어요', '＋ 책 추가하기에서 ‘읽고 싶은 책’을 골라 담아 보세요.');
+    }
+
+    return '<section class="year-block"><div class="shelf-card">' +
+      '<div class="year-head"><h3>읽고 싶은 책</h3><span>' + list.length + '권</span></div>' +
+      (view === 'shelf' ? shelfHTML(list) : listHTML(list)) +
+      '</div></section>';
+  }
+
+  function renderStats() {
+    var done = state.books.filter(function (b) { return b.status === 'done'; });
+    var wishCount = state.books.filter(function (b) { return b.status === 'wish'; }).length;
+    var scopeYear = (selectedYear === 'all') ? latestYear() : selectedYear;
+    var yearDone = done.filter(function (b) { return yearOf(b) === scopeYear; }).length;
+
+    var scopeBooks = (selectedYear === 'all')
+      ? state.books
+      : done.filter(function (b) { return yearOf(b) === scopeYear; });
+    var written = scopeBooks.reduce(function (n, b) {
+      return n + (b.review ? 1 : 0) + (b.quote ? 1 : 0);
+    }, 0);
+
+    var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var chartBooks = (selectedYear === 'all')
+      ? done
+      : done.filter(function (b) { return yearOf(b) === selectedYear; });
+    chartBooks.forEach(function (b) {
+      var m = Number((b.date || '').slice(5, 7));
+      if (m >= 1 && m <= 12) counts[m - 1]++;
+    });
+    var maxCount = Math.max.apply(null, counts);
+    var scaleMax = Math.max(1, maxCount);
+    var thisMonth = new Date().getMonth();
+    var highlightNow = (selectedYear === 'all' || selectedYear === currentYear());
+
+    var bars = counts.map(function (c, i) {
+      var h = c === 0 ? 0 : Math.max(8, Math.round(c / scaleMax * 100));
+      var isNow = highlightNow && i === thisMonth;
+      return '<div class="bar-col">' +
+        '<div class="bar-val">' + (c > 0 ? c : '') + '</div>' +
+        '<div class="bar-track"><div class="bar' + (isNow ? ' now' : '') + '" style="height:' + h + '%"></div></div>' +
+        '<div class="bar-m">' + (i + 1) + '월</div>' +
+        '</div>';
+    }).join('');
+
+    var chartTitle = (selectedYear === 'all') ? '전체 월별 완독' : (esc(selectedYear) + '년 월별 완독');
+    var chartNote = maxCount === 0 ? '<div class="chart-note">이 기간에 기록된 완독 책이 없어요.</div>' : '';
+
+    var restoreArea = restoreAsk
+      ? '<div class="restore-confirm"><p>샘플 데이터로 되돌릴까요?<br>지금 이 브라우저에 저장된 내 기록은 사라져요.</p>' +
+        '<div class="acts"><button type="button" class="btn btn-ghost sm" data-act="restore-no">취소</button>' +
+        '<button type="button" class="btn btn-danger-solid sm" data-act="restore-yes">복원</button></div></div>'
+      : '<button type="button" class="restore-btn" data-act="restore-ask">샘플 데이터 복원</button>';
+
+    return '<section class="year-block"><div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">전체 누적 완독</div><div class="stat-value">' + done.length + '<span class="u">권</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">' + esc(scopeYear) + '년 완독</div><div class="stat-value">' + yearDone + '<span class="u">권</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">읽고 싶은 책</div><div class="stat-value">' + wishCount + '<span class="u">권</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">남긴 문구·감상</div><div class="stat-value">' + written + '<span class="u">건</span></div></div>' +
+      '</div></section>' +
+      '<section class="year-block"><div class="chart-card">' +
+        '<div class="chart-head"><h3>' + chartTitle + '</h3><span>최대 ' + maxCount + '권</span></div>' +
+        '<div class="chart" role="img" aria-label="' + esc((selectedYear === 'all' ? '전체' : selectedYear + '년') + ' 월별 완독 권수 막대그래프') + '">' + bars + '</div>' +
+        chartNote +
+      '</div></section>' +
+      '<div class="restore-zone">' + restoreArea +
+        '<p class="foot-note">친구 공유용 샘플 · 내 기록은 이 브라우저에만 저장돼요</p>' +
+      '</div>';
+  }
+
+  function renderContent() {
+    if (tab === 'stats') {
+      els.content.innerHTML = renderStats();
+    } else if (tab === 'wish') {
+      els.content.innerHTML = renderWish();
+    } else {
+      els.content.innerHTML = renderDone();
+    }
+  }
+
+  function render() {
+    renderHero();
+    renderTabs();
+    renderContent();
+  }
+
+  /* ================= Book sheet ================= */
+  var editingId = null;
+  var formStatus = 'done';
+  var formColor = 'yellow';
+  var formPhoto = null;
+
+  function buildSwatches() {
+    els.colorSwatches.innerHTML = THEMES.map(function (t) {
+      return '<button type="button" class="swatch" data-color="' + t.id + '" title="' + esc(t.name) + '" aria-label="' + esc(t.name) + ' 표지" ' +
+        'style="--c1:' + t.c1 + ';--c2:' + t.c2 + ';--ink:' + t.ink + '"></button>';
+    }).join('');
+  }
+
+  function updatePreview() {
+    var fake = {
+      title: els.fTitle.value.trim() || '책 제목',
+      author: els.fAuthor.value.trim(),
+      color: formColor,
+      photo: formPhoto
+    };
+    els.coverPreview.innerHTML = coverHTML(fake, 'mini');
+  }
+
+  function syncForm() {
+    /* status segmented */
+    Array.prototype.forEach.call(els.statusSeg.querySelectorAll('button'), function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-status') === formStatus);
+    });
+    /* date visibility */
+    els.dateField.hidden = (formStatus !== 'done');
+
+    /* swatches */
+    Array.prototype.forEach.call(els.colorSwatches.querySelectorAll('.swatch'), function (sw) {
+      var on = sw.getAttribute('data-color') === formColor;
+      sw.classList.toggle('selected', on);
+      sw.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    /* photo row */
+    if (formPhoto) {
+      els.photoName.textContent = '표지 사진이 책장에 표지로 보여요';
+      els.photoDel.hidden = false;
+      els.photoName.hidden = true;
+    } else {
+      els.photoName.textContent = '사진을 올리면 책장에 실제 표지로 보여요';
+      els.photoDel.hidden = true;
+      els.photoName.hidden = false;
+    }
+    updatePreview();
+  }
+
+  function clearFormErrors() {
+    els.formErr.hidden = true;
+    els.formErr.textContent = '';
+    els.fTitleErr.hidden = true;
+    els.fTitle.classList.remove('err');
+    els.photoErr.hidden = true;
+    els.photoErr.textContent = '';
+  }
+
+  function openBookSheet(id) {
+    editingId = id || null;
+    clearFormErrors();
+    pendingDeleteUI(false);
+
+    if (editingId) {
+      var b = getBook(editingId);
+      if (!b) { editingId = null; openBookSheet(null); return; }
+      formStatus = b.status;
+      formColor = b.color || 'yellow';
+      formPhoto = b.photo || null;
+      els.fTitle.value = b.title || '';
+      els.fAuthor.value = b.author || '';
+      els.fDate.value = b.date || todayISO();
+      els.fReview.value = b.review || '';
+      els.fQuote.value = b.quote || '';
+      els.bookSheetTitle.textContent = '책 정보 수정';
+      els.deleteBtn.hidden = false;
+    } else {
+      formStatus = 'done';
+      formColor = 'yellow';
+      formPhoto = null;
+      els.fTitle.value = '';
+      els.fAuthor.value = '';
+      els.fDate.value = todayISO();
+      els.fReview.value = '';
+      els.fQuote.value = '';
+      els.bookSheetTitle.textContent = '책 추가하기';
+      els.deleteBtn.hidden = true;
+    }
+
+    syncForm();
+    showOverlay(els.bookSheet);
+    setTimeout(function () {
+      try { els.fTitle.focus({ preventScroll: true }); } catch (e) { els.fTitle.focus(); }
+    }, 60);
+  }
+
+  function showOverlay(sheet) {
+    els.bookSheet.hidden = true;
+    els.goalSheet.hidden = true;
+    sheet.hidden = false;
+    els.overlay.hidden = false;
+    document.body.classList.add('no-scroll');
+    sheet.scrollTop = 0;
+  }
+
+  function closeOverlay() {
+    els.overlay.hidden = true;
+    els.bookSheet.hidden = true;
+    els.goalSheet.hidden = true;
+    document.body.classList.remove('no-scroll');
+    editingId = null;
+    pendingDeleteUI(false);
+  }
+
+  function pendingDeleteUI(on) {
+    if (on) {
+      els.bookFoot.hidden = true;
+      els.deleteConfirm.hidden = false;
+    } else {
+      els.bookFoot.hidden = false;
+      els.deleteConfirm.hidden = true;
+    }
+  }
+
+  /* ----- photo handling ----- */
+  function handlePhotoFile(file) {
+    els.photoErr.hidden = true;
+    els.photoErr.textContent = '';
+    els.formErr.hidden = true;
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) {
+      els.photoErr.textContent = '사진 파일(이미지)만 올릴 수 있어요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      els.photoErr.textContent = '사진이 너무 커요. 30MB 이하 사진을 올려 주세요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    var url;
+    try { url = URL.createObjectURL(file); } catch (e) { url = null; }
+    if (!url) {
+      els.photoErr.textContent = '사진을 불러오지 못했어요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var maxW = 300;
+        var maxH = 480;
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error('bad size');
+        var scale = Math.min(1, maxW / w, maxH / h);
+        var outW = Math.max(1, Math.round(w * scale));
+        var outH = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('no ctx');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.drawImage(img, 0, 0, outW, outH);
+        var data = canvas.toDataURL('image/jpeg', 0.82);
+        if (!data || data.length > 420000) throw new Error('too big');
+        formPhoto = data;
+        syncForm();
+      } catch (err) {
+        els.photoErr.textContent = '사진을 줄이지 못했어요. 다른 사진으로 올려 주세요.';
+        els.photoErr.hidden = false;
+      }
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+    };
+    img.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+      els.photoErr.textContent = '이 사진은 읽을 수 없어요. 다른 사진으로 올려 주세요.';
+      els.photoErr.hidden = false;
+    };
+    img.src = url;
+  }
+
+  /* ----- save / delete ----- */
+  function saveBook() {
+    clearFormErrors();
+    var title = els.fTitle.value.trim();
+    if (!title) {
+      els.fTitle.classList.add('err');
+      els.fTitleErr.hidden = false;
+      try { els.fTitle.focus(); } catch (e) {}
+      return;
+    }
+
+    var snapshot = JSON.stringify(state);
+    var status = formStatus;
+    var date = (status === 'done') ? (els.fDate.value || todayISO()) : '';
+    var payload = {
+      status: status,
+      title: title,
+      author: els.fAuthor.value.trim(),
+      date: date,
+      review: els.fReview.value.trim(),
+      quote: els.fQuote.value.trim(),
+      color: formColor,
+      photo: formPhoto || null
+    };
+
+    if (editingId) {
+      var b = getBook(editingId);
+      if (!b) { closeOverlay(); render(); return; }
+      Object.keys(payload).forEach(function (k) { b[k] = payload[k]; });
+    } else {
+      payload.id = makeId();
+      state.books.unshift(payload);
+    }
+
+    if (!saveState()) {
+      state = JSON.parse(snapshot);
+      els.formErr.textContent = storageOK
+        ? '브라우저 저장 공간이 부족해 저장하지 못했어요. 표지 사진을 빼거나 다른 사진으로 바꿔 다시 시도해 주세요.'
+        : '';
+      els.formErr.hidden = false;
+      return;
+    }
+
+    var wasEdit = !!editingId;
+    closeOverlay();
+    if (!wasEdit) {
+      /* 새로 담은 책이 바로 보이도록 그 해 · 그 탭으로 옮겨 준다 */
+      if (status === 'done' && date) {
+        selectedYear = date.slice(0, 4);
+        tab = 'done';
+      } else if (status === 'wish') {
+        tab = 'wish';
+      }
+      restoreAsk = false;
+    }
+    render();
+    toast(wasEdit ? '기록을 고쳤어요' : (status === 'wish' ? '읽고 싶은 책에 담았어요' : '완독 기록을 저장했어요'));
+  }
+
+  function confirmDeleteBook() {
+    if (!editingId) return;
+    var snapshot = JSON.stringify(state);
+    state.books = state.books.filter(function (b) { return b.id !== editingId; });
+    if (!saveState()) {
+      state = JSON.parse(snapshot);
+      pendingDeleteUI(false);
+      els.formErr.textContent = '저장하지 못해 지우지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+      els.formErr.hidden = false;
+      return;
+    }
+    closeOverlay();
+    render();
+    toast('기록에서 지웠어요');
+  }
+
+  /* ================= Goal sheet ================= */
+  var goalYear = currentYear();
+  var goalDraft = 12;
+  var GOAL_PRESETS = [6, 12, 24, 52];
+
+  function renderGoalSheet() {
+    var years = yearList();
+    if (years.indexOf(goalYear) === -1) goalYear = years[0] || currentYear();
+
+    els.goalYears.innerHTML = years.map(function (y) {
+      return '<button type="button" data-goal-year="' + esc(y) + '" class="' + (y === goalYear ? 'active' : '') + '">' + esc(y) + '년</button>';
+    }).join('');
+
+    els.goalValue.textContent = String(goalDraft);
+
+    els.goalPresets.innerHTML = GOAL_PRESETS.map(function (n) {
+      return '<button type="button" data-preset="' + n + '" class="' + (n === goalDraft ? 'active' : '') + '">' + n + '권</button>';
+    }).join('');
+  }
+
+  function openGoalSheet() {
+    goalYear = (selectedYear === 'all') ? latestYear() : selectedYear;
+    goalDraft = goalOf(goalYear);
+    renderGoalSheet();
+    showOverlay(els.goalSheet);
+  }
+
+  function setGoalDraft(n) {
+    n = Math.max(0, Math.min(999, Math.round(n)));
+    goalDraft = n;
+    renderGoalSheet();
+  }
+
+  function saveGoal() {
+    state.goals[goalYear] = goalDraft;
+    if (!saveState()) {
+      toast('저장하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+    closeOverlay();
+    render();
+    toast(goalYear + '년 목표를 ' + goalDraft + '권으로 정했어요');
+  }
+
+  /* ================= Events ================= */
+  els.yearSelect.addEventListener('change', function () {
+    selectedYear = els.yearSelect.value;
+    restoreAsk = false;
+    render();
+  });
+
+  els.goalBtn.addEventListener('click', openGoalSheet);
+  els.addBtn.addEventListener('click', function () { openBookSheet(null); });
+
+  els.tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-tab]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-tab');
+    if (next === tab) return;
+    tab = next;
+    restoreAsk = false;
+    render();
+  });
+
+  els.searchInput.addEventListener('input', function () {
+    query = els.searchInput.value || '';
+    renderContent();
+  });
+
+  document.querySelector('.viewtoggle').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-view]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-view');
+    if (next === view) return;
+    view = next;
+    renderTabs();
+    renderContent();
+  });
+
+  /* content delegation: book tiles/rows + restore buttons */
+  els.content.addEventListener('click', function (e) {
+    var actEl = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (actEl) {
+      var act = actEl.getAttribute('data-act');
+      if (act === 'restore-ask') {
+        restoreAsk = true;
+        renderContent();
+      } else if (act === 'restore-no') {
+        restoreAsk = false;
+        renderContent();
+      } else if (act === 'restore-yes') {
+        state = sampleState();
+        restoreAsk = false;
+        if (!saveState()) {
+          toast('저장하지 못했어요. 다시 시도해 주세요.');
+        } else {
+          var ys = yearList();
+          if (selectedYear !== 'all' && ys.indexOf(selectedYear) === -1) selectedYear = ys[0] || currentYear();
+          render();
+          toast('샘플 데이터로 되돌렸어요');
+        }
+      }
+      return;
+    }
+    var bookEl = e.target.closest ? e.target.closest('[data-id]') : null;
+    if (bookEl) {
+      var id = bookEl.getAttribute('data-id');
+      if (id) openBookSheet(id);
+    }
+  });
+
+  /* ----- book sheet events ----- */
+  els.bookClose.addEventListener('click', closeOverlay);
+
+  els.statusSeg.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-status]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-status');
+    if (next === formStatus) return;
+    formStatus = next;
+    if (next === 'done' && !els.fDate.value) els.fDate.value = todayISO();
+    syncForm();
+  });
+
+  els.colorSwatches.addEventListener('click', function (e) {
+    var sw = e.target.closest ? e.target.closest('.swatch') : null;
+    if (!sw) return;
+    formColor = sw.getAttribute('data-color');
+    syncForm();
+  });
+
+  els.fTitle.addEventListener('input', function () {
+    if (els.fTitle.value.trim()) {
+      els.fTitle.classList.remove('err');
+      els.fTitleErr.hidden = true;
+    }
+    updatePreview();
+  });
+  els.fAuthor.addEventListener('input', updatePreview);
+
+  els.fPhoto.addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    try { e.target.value = ''; } catch (err) {}
+    handlePhotoFile(file);
+  });
+
+  els.photoDel.addEventListener('click', function () {
+    formPhoto = null;
+    els.photoErr.hidden = true;
+    syncForm();
+  });
+
+  els.bookForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    saveBook();
+  });
+
+  els.deleteBtn.addEventListener('click', function () {
+    pendingDeleteUI(true);
+  });
+  els.deleteCancel.addEventListener('click', function () {
+    pendingDeleteUI(false);
+  });
+  els.deleteYes.addEventListener('click', confirmDeleteBook);
+
+  /* ----- goal sheet events ----- */
+  els.goalClose.addEventListener('click', closeOverlay);
+  els.goalCancel.addEventListener('click', closeOverlay);
+  els.goalSave.addEventListener('click', saveGoal);
+  els.goalMinus.addEventListener('click', function () { setGoalDraft(goalDraft - 1); });
+  els.goalPlus.addEventListener('click', function () { setGoalDraft(goalDraft + 1); });
+
+  els.goalYears.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-goal-year]') : null;
+    if (!btn) return;
+    goalYear = btn.getAttribute('data-goal-year');
+    goalDraft = goalOf(goalYear);
+    renderGoalSheet();
+  });
+
+  els.goalPresets.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-preset]') : null;
+    if (!btn) return;
+    setGoalDraft(parseInt(btn.getAttribute('data-preset'), 10) || 0);
+  });
+
+  /* overlay backdrop + Escape */
+  els.overlay.addEventListener('click', function (e) {
+    if (e.target === els.overlay) closeOverlay();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !els.overlay.hidden) closeOverlay();
+  });
+
+  /* responsive columns */
+  if (mq) {
+    var onMq = function () {
+      var before = cols;
+      calcCols();
+      if (before !== cols && (tab === 'done' || tab === 'wish')) renderContent();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  /* ================= Init ================= */
+  buildSwatches();
+  render();
+})();
+</script>
+</body>
+</html>
