@@ -942,7 +942,7 @@
       <input id="searchInput" type="search" placeholder="제목, 저자, 감상평, 문구 검색" autocomplete="off" aria-label="책 검색">
     </div>
     <div class="listbar">
-      <div class="hint" id="listHint">책을 누르면 기록을 보고 고칠 수 있어요</div>
+      <div class="hint" id="listHint">책을 누르면 기록을 고쳐요</div>
       <div class="viewtoggle" role="group" aria-label="보기 방식">
         <button type="button" data-view="shelf" id="viewShelfBtn" class="active" aria-pressed="true">책장</button>
         <button type="button" data-view="list" id="viewListBtn" aria-pressed="false">목록</button>
@@ -1418,8 +1418,8 @@
     var showFilter = tab !== 'stats';
     els.filterBar.hidden = !showFilter;
     els.listHint.textContent = tab === 'wish'
-      ? '읽고 싶은 책을 누르면 기록을 고칠 수 있어요'
-      : '책을 누르면 기록을 보고 고칠 수 있어요';
+      ? '읽고 싶은 책을 눌러 고쳐요'
+      : '책을 누르면 기록을 고쳐요';
 
     els.viewShelfBtn.classList.toggle('active', view === 'shelf');
     els.viewListBtn.classList.toggle('active', view === 'list');
