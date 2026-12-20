@@ -66,24 +66,25 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// 공유 전용 페이지: 편집·저장 없이 항상 최신 목록(seed)을 그대로 보여 줍니다.
+// 공유 전용 페이지: 편집·저장 없이 항상 최신 목록(seed, 최신순)을 그대로 보여 줍니다.
 const CATS = ['일본어 회화', '일본어 기초편'];
+// 목록은 최신 영상이 맨 위로 오는 순서(역순)예요.
 const seed = {
   '일본어 회화': [
-    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' },
+    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' },
     { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
-    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
+    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' }
   ],
   '일본어 기초편': [
-    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
-    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
-    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
-    { id: 'jr1Zsr6AZgI', title: '일본어기본#4/여행에서 바로 쓰는 8문장' },
-    { id: 'KvbC9m0Vfrc', title: '일본어 기본 #5/까페와 식당에서 쓰는 회화' },
-    { id: 'Mo8cBo0tCxc', title: '일본어 기본#7/숫자. 시간' },
-    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' },
+    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' },
     { id: '9UnozV_mrnk', title: '일본어 왕초보 기초단어 #Day2/물건  소지품' },
-    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' }
+    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' },
+    { id: 'Mo8cBo0tCxc', title: '일본어 기본#7/숫자. 시간' },
+    { id: 'KvbC9m0Vfrc', title: '일본어 기본 #5/까페와 식당에서 쓰는 회화' },
+    { id: 'jr1Zsr6AZgI', title: '일본어기본#4/여행에서 바로 쓰는 8문장' },
+    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
+    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
+    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' }
   ]
 };
 const data = JSON.parse(JSON.stringify(seed));

@@ -120,22 +120,23 @@ const KEY = 'study-yt-player-v1';
 const CATS = ['일본어 회화', '일본어 기초편'];
 const OLD_CAT = { '일본어 기본': '일본어 기초편' }; // 예전 이름으로 저장된 폰 목록을 새 이름으로 옮길 때 씀
 const REMOVED = ['B9vHnYYYP7Q'];
+// 목록은 최신 영상이 맨 위로 오는 순서(역순)예요.
 const seed = {
   '일본어 회화': [
-    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' },
+    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' },
     { id: 'IZ9rHQoOImE', title: '여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장' },
-    { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' }
+    { id: 'Z6tPRkG1Ooo', title: '여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장' }
   ],
   '일본어 기초편': [
-    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' },
-    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
-    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
-    { id: 'jr1Zsr6AZgI', title: '일본어기본#4/여행에서 바로 쓰는 8문장' },
-    { id: 'KvbC9m0Vfrc', title: '일본어 기본 #5/까페와 식당에서 쓰는 회화' },
-    { id: 'Mo8cBo0tCxc', title: '일본어 기본#7/숫자. 시간' },
-    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' },
+    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' },
     { id: '9UnozV_mrnk', title: '일본어 왕초보 기초단어 #Day2/물건  소지품' },
-    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' }
+    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' },
+    { id: 'Mo8cBo0tCxc', title: '일본어 기본#7/숫자. 시간' },
+    { id: 'KvbC9m0Vfrc', title: '일본어 기본 #5/까페와 식당에서 쓰는 회화' },
+    { id: 'jr1Zsr6AZgI', title: '일본어기본#4/여행에서 바로 쓰는 8문장' },
+    { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
+    { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
+    { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' }
   ]
 };
 const SEED_IDS = new Set(CATS.flatMap(c => seed[c].map(x => x.id)));
@@ -146,7 +147,9 @@ let deletedIds = []; // 사용자가 '삭제'한 영상 id — 새로고침해�
 let customTitles = {}; // 사용자가 '수정'으로 바꾼 제목 (id → 제목)
 let customOrder = {}; // 사용자가 '▲·▼'로 바꾼 탭별 순서 (탭 → [id,...])
 
-// 저장된 목록 정리: seed 영상은 항상 공식 순서(#1→#2→#3)대로 앞쪽에, seed에 없는 사용자 추가 영상만 뒤에.
+// 저장된 목록 정리: seed 영상은 최신순(역순) 공식 순서대로, seed에 없는 직접 추가 영상은 그 뒤에.
+// ▲·▼로 바꾼 순서(customOrder)가 있으면 seed·직접 추가 영상을 가리지 않고 그 순서를 먼저 따르고,
+// 순서에 없는 항목은 공식 순서대로 뒤에 붙여요.
 // 같은 id가 같은 탭·다른 탭에 중복돼 있으면 하나만(제자리 탭에) 남기고, 삭제한 영상은 다시 넣지 않아요.
 function normalizeSaved(s) {
   CATS.forEach(c => {
@@ -159,25 +162,25 @@ function normalizeSaved(s) {
   const seen = new Set();
   const out = {};
   CATS.forEach(c => {
-    const arr = [];
     const seedList = seed[c].filter(it => !seen.has(it.id) && !deletedIds.includes(it.id));
-    const ordered = [];
-    (Array.isArray(customOrder[c]) ? customOrder[c] : []).forEach(id => {
-      const it = seedList.find(x => x.id === id);
-      if (it && !ordered.includes(it)) ordered.push(it);
-    });
-    seedList.forEach(it => { if (!ordered.includes(it)) ordered.push(it); });
-    ordered.forEach(it => {
-      seen.add(it.id);
-      arr.push({ id: it.id, title: customTitles[it.id] || it.title });
-    });
+    const extras = [];
     (Array.isArray(s[c]) ? s[c] : []).forEach(x => {
       if (!x || typeof x.id !== 'string' || !x.id) return; // 빈 플레이스홀더·형식 깨진 항목 제거
       if (REMOVED.includes(x.id) || deletedIds.includes(x.id) || seen.has(x.id) || SEED_IDS.has(x.id)) return;
-      seen.add(x.id);
-      arr.push({ id: x.id, title: typeof x.title === 'string' && x.title.trim() ? x.title : '새 학습 영상' });
+      if (extras.some(e => e.id === x.id)) return;
+      extras.push({ id: x.id, title: typeof x.title === 'string' && x.title.trim() ? x.title : '새 학습 영상' });
     });
-    out[c] = arr;
+    const pool = new Map();
+    seedList.forEach(it => pool.set(it.id, { id: it.id, title: customTitles[it.id] || it.title }));
+    extras.forEach(it => { if (!pool.has(it.id)) pool.set(it.id, it); });
+    const ordered = [];
+    (Array.isArray(customOrder[c]) ? customOrder[c] : []).forEach(id => {
+      if (pool.has(id)) { ordered.push(pool.get(id)); pool.delete(id); }
+    });
+    seedList.forEach(it => { if (pool.has(it.id)) { ordered.push(pool.get(it.id)); pool.delete(it.id); } });
+    extras.forEach(it => { if (pool.has(it.id)) { ordered.push(pool.get(it.id)); pool.delete(it.id); } });
+    out[c] = ordered;
+    ordered.forEach(it => seen.add(it.id));
   });
   return out;
 }
@@ -498,7 +501,7 @@ function openAddForm(open) {
 addToggle.onclick = () => openAddForm(addForm.hidden);
 document.getElementById('addCancel').onclick = () => openAddForm(false);
 
-// 저장 목록을 항상 공식 형식(seed 영상은 정해진 순서대로 앞쪽, 직접 추가한 영상은 뒤쪽)으로 정리
+// 저장 목록을 항상 공식 형식(seed 영상은 최신순으로 앞쪽, 직접 추가한 영상은 customOrder에 따라)으로 정리
 function renormalize() {
   const snap = {};
   CATS.forEach(c => { snap[c] = data[c]; });
@@ -527,6 +530,7 @@ addForm.onsubmit = (e) => {
   if (!title) { showToast('제목을 입력해 주세요'); titleEl.focus(); return; }
   const tcat = CATS.includes(target) ? target : cat;
   deletedIds = deletedIds.filter(x => x !== id);
+  const prevOrder = data[tcat].map(x => x.id);
   data[tcat].push({ id, title });
   if (SEED_IDS.has(id)) {
     const seedTitle = (seed[tcat].find(x => x.id === id) || {}).title;
@@ -543,6 +547,9 @@ addForm.onsubmit = (e) => {
       }
       customOrder[tcat] = rest.slice(0, at).concat([id], rest.slice(at));
     }
+  } else {
+    // 새로 직접 추가한 영상은 목록 맨 위(최신)로 들어가고, 기존 순서는 그대로 유지해요
+    customOrder[tcat] = [id].concat(prevOrder.filter(x => x !== id));
   }
   renormalize();
   if (tcat !== cat) { cat = tcat; editing = -1; cur = -1; pendingIdx = -1; renderTabs(); }
