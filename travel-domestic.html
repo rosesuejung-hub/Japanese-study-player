@@ -498,6 +498,7 @@
     color: var(--ink-3);
   }
   .card-title {
+    display: block;
     margin: 8px 0 0;
     font-family: Hahmlet, Pretendard, "Apple SD Gothic Neo", serif;
     font-size: 21px;
@@ -530,6 +531,7 @@
     color: var(--ink-2);
   }
   .card-stars {
+    display: block;
     margin-top: 8px;
     font-size: 19px;
     line-height: 1;
@@ -544,6 +546,7 @@
     color: var(--ink-3);
   }
   .card-memo {
+    display: block;
     margin: 8px 0 0;
     font-size: 15.5px;
     line-height: 1.55;
@@ -1522,16 +1525,16 @@
      ============================================================ */
   function starsHTML(rating) {
     if (!rating) {
-      return '<div class="card-stars"><span class="stars-none">아직 별점 없음</span></div>';
+      return '<span class="card-stars"><span class="stars-none">아직 별점 없음</span></span>';
     }
     var out = '';
     for (var i = 1; i <= 5; i++) {
       out += '<span class="' + (i <= rating ? 'on' : 'off') + '">' + (i <= rating ? '★' : '☆') + '</span>';
     }
-    return '<div class="card-stars" role="img" aria-label="별점 5점 만점에 ' + rating + '점">' + out + '</div>';
+    return '<span class="card-stars" role="img" aria-label="별점 5점 만점에 ' + rating + '점">' + out + '</span>';
   }
   function metaRow(k, v) {
-    return '<div class="meta-row"><span class="meta-k">' + esc(k) + '</span><span class="meta-v">' + esc(v) + '</span></div>';
+    return '<span class="meta-row"><span class="meta-k">' + esc(k) + '</span><span class="meta-v">' + esc(v) + '</span></span>';
   }
   function cardHTML(it) {
     var nights = nightsInfo(it);
@@ -1549,17 +1552,17 @@
     return '' +
       '<article class="card">' +
         '<button type="button" class="card-open" data-open-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 자세히 보기, 고치기">' +
-          '<div class="card-top">' +
+          '<span class="card-top">' +
             '<span class="region-badge">' + esc(it.region) + '</span>' +
             (it.place ? '<span class="card-place">' + esc(it.place) + '</span>' : '') +
-          '</div>' +
-          '<h3 class="card-title">' + esc(it.title) + '</h3>' +
-          '<div class="card-when"><span>' + esc(fmtRange(it)) + '</span>' +
+          '</span>' +
+          '<span class="card-title" role="heading" aria-level="3">' + esc(it.title) + '</span>' +
+          '<span class="card-when"><span>' + esc(fmtRange(it)) + '</span>' +
             (nights ? '<span class="nights-tag">' + esc(nights) + '</span>' : '') +
-          '</div>' +
+          '</span>' +
           starsHTML(it.rating) +
-          (it.memo ? '<p class="card-memo">' + esc(it.memo) + '</p>' : '') +
-          (meta ? '<div class="card-meta">' + meta + '</div>' : '') +
+          (it.memo ? '<span class="card-memo">' + esc(it.memo) + '</span>' : '') +
+          (meta ? '<span class="card-meta">' + meta + '</span>' : '') +
         '</button>' +
         '<div class="card-foot">' +
           '<button type="button" class="status-btn ' + (isDone ? 'is-done' : 'is-wish') + '" data-toggle-id="' + esc(it.id) + '" aria-label="상태 바꾸기: 지금 ' + statusLabel + ', 누르면 ' + statusNext + '">' +
