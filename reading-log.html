@@ -1061,7 +1061,7 @@
   'use strict';
 
   /* ================= Storage & constants ================= */
-  var KEY = 'pub_reading_log_v1_state';
+  var KEY = 'pub_reading_log_v2_state';
 
   var THEMES = [
     { id: 'yellow',   name: '노랑',   c1: '#f9d94a', c2: '#efbb1a', ink: '#2a2206', accent: '#8a6d00' },
@@ -1110,9 +1110,10 @@
 
   /* ================= Sample data ================= */
   function sampleState() {
+    /* 샘플은 완독 1권 + 읽고 싶은 책 1권만 둔다 */
     return {
       v: 1,
-      goals: { '2026': 12, '2025': 12 },
+      goals: { '2026': 12 },
       books: [
         {
           id: 'sb01', status: 'done', title: '다정소감', author: '김혼비', date: '2026-12-18', color: 'yellow',
@@ -1120,51 +1121,8 @@
           quote: '다정함은 오래 곁에 두고 싶은 마음이다.', photo: null, addedAt: 1766100000000, updatedAt: 1766100000000
         },
         {
-          id: 'sb02', status: 'done', title: '마음의 어휘력', author: '조아란, 권희, 이정윤', date: '2026-11-29', color: 'navy',
-          review: '내 마음에 이름을 붙이는 일이 이렇게 위로가 되는 줄 몰랐다. 하루에 한 단어씩 천천히 읽기 좋다.',
-          quote: '같은 슬픔도, 같은 불안도 이름을 알면 다르게 안아줄 수 있다.', photo: null, addedAt: 1766013600000, updatedAt: 1766013600000
-        },
-        {
-          id: 'sb03', status: 'done', title: '악보가 말하지 않는 것들', author: '김보람', date: '2026-10-12', color: 'sky',
-          review: '무대 뒤에서 악보를 준비하는 사람들의 이야기. 클래식 공연을 보는 눈이 달라졌다.',
-          quote: '보이지 않는 곳의 정성까지 들리게 하는 것이 연주다.', photo: null, addedAt: 1765927200000, updatedAt: 1765927200000
-        },
-        {
-          id: 'sb04', status: 'done', title: '물고기는 존재하지 않는다', author: '룰루 밀러', date: '2026-08-03', color: 'forest',
-          review: '과학 이야기인 줄 알았는데 삶의 태도에 대한 책이었다. 모르는 세계를 바라보는 시선이 넓어졌다.',
-          quote: '우리는 이해하지 못한 세계 앞에서 조금씩 더 너그러워진다.', photo: null, addedAt: 1765840800000, updatedAt: 1765840800000
-        },
-        {
-          id: 'sb05', status: 'done', title: '아주 작은 습관의 힘', author: '제임스 클리어', date: '2026-05-21', color: 'coral',
-          review: '작게 시작해서 꾸준히 이어 가는 법. 읽고 나서 매일 한 줄 기록을 시작했다.',
-          quote: '우리는 목표만큼 높이 오르지 않는다. 시스템만큼 오른다.', photo: null, addedAt: 1765754400000, updatedAt: 1765754400000
-        },
-        {
-          id: 'sb06', status: 'done', title: '어른의 어휘력', author: '유선경', date: '2026-02-14', color: 'cream',
-          review: '말의 결이 곧 사람의 결이라는 걸 배웠다. 천천히 다시 읽고 싶은 책.',
-          quote: '', photo: null, addedAt: 1765668000000, updatedAt: 1765668000000
-        },
-        {
-          id: 'sb07', status: 'done', title: '불편한 편의점', author: '김호연', date: '2025-11-08', color: 'plum',
-          review: '골목 끝 편의점에 모인 사람들의 사연이 따뜻했다.',
-          quote: '', photo: null, addedAt: 1765581600000, updatedAt: 1765581600000
-        },
-        {
-          id: 'sb08', status: 'done', title: '작별인사', author: '김영하', date: '2025-07-19', color: 'charcoal',
-          review: '', quote: '', photo: null, addedAt: 1765495200000, updatedAt: 1765495200000
-        },
-        {
-          id: 'sb09', status: 'done', title: '지구 끝의 온실', author: '김초엽', date: '2025-02-16', color: 'navy',
-          review: '먼 미래의 온실에서도 사람은 서로를 기다린다. 오래 기억에 남는 장면이 많았다.',
-          quote: '', photo: null, addedAt: 1765408800000, updatedAt: 1765408800000
-        },
-        {
-          id: 'sb10', status: 'wish', title: '모순', author: '양귀자', date: '', color: 'plum',
+          id: 'sb02', status: 'wish', title: '모순', author: '양귀자', date: '', color: 'plum',
           review: '', quote: '', photo: null, addedAt: 1765322400000, updatedAt: 1765322400000
-        },
-        {
-          id: 'sb11', status: 'wish', title: '여행의 이유', author: '김영하', date: '', color: 'sky',
-          review: '다음 여행 전에 읽어 보고 싶어서 담아 두었다.', quote: '', photo: null, addedAt: 1765236000000, updatedAt: 1765236000000
         }
       ]
     };
