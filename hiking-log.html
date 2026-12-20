@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13442e">
+<meta name="color-scheme" content="light">
+<title>산행 기록장</title>
+<style>
+  :root {
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --ink: #14181d;
+    --ink-2: #4b5560;
+    --ink-3: #7b8590;
+    --line: rgba(20, 24, 29, 0.08);
+    --pine: #1b5e3f;
+    --pine-deep: #13442e;
+    --danger: #c53030;
+    --shadow: 0 8px 24px rgba(15, 23, 32, 0.07), 0 1px 2px rgba(15, 23, 32, 0.04);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    color-scheme: light;
+  }
+  body.no-scroll { overflow: hidden; }
+  button { font-family: inherit; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---------- Top line ---------- */
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .brand {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1a2026;
+  }
+  .sample-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6d7783;
+    background: #ffffff;
+    border: 1px solid rgba(20, 24, 29, 0.06);
+    padding: 6px 12px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 18px 18px 18px;
+    color: #ffffff;
+    background:
+      radial-gradient(120% 95% at 100% 0%, rgba(88, 204, 156, 0.34), transparent 56%),
+      radial-gradient(90% 70% at 0% 100%, rgba(30, 140, 100, 0.28), transparent 60%),
+      linear-gradient(155deg, #1b5e3f 0%, #13442e 40%, #0a2a1c 100%);
+    box-shadow: 0 16px 30px -12px rgba(6, 40, 26, 0.55), 0 2px 6px rgba(6, 40, 26, 0.25);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: -0.01em;
+  }
+  .hero-label .ic { font-size: 18px; line-height: 1; }
+  .year-wrap { position: relative; flex: none; }
+  .year-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 30px 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+  }
+  .year-select option { color: #14181d; background: #ffffff; }
+  .year-wrap::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+  .year-select:focus-visible { box-shadow: 0 0 0 2px #ffffff; }
+
+  .hero-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .hero-count {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .hero-count .unit { font-size: 19px; font-weight: 700; opacity: 0.92; letter-spacing: 0; }
+  .goal-pill {
+    appearance: none;
+    border: 0;
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .goal-pill:active { transform: scale(0.96); }
+  .goal-pill .edit-ic { font-size: 12px; opacity: 0.8; margin-left: 1px; }
+
+  .progress {
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: #ffffff;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.84);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .add-btn {
+    margin-top: 16px;
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0b1f18;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 15px 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    letter-spacing: -0.01em;
+  }
+  .add-btn:active { transform: scale(0.985); background: #f2f5f4; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 5px;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .tabs button {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #3c444d;
+    padding: 11px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    letter-spacing: -0.02em;
+    transition: background 0.18s, color 0.18s;
+    min-height: 44px;
+  }
+  .tabs button .n { font-weight: 600; opacity: 0.55; font-size: 13.5px; }
+  .tabs button.active { background: #111111; color: #ffffff; }
+  .tabs button.active .n { opacity: 0.78; }
+
+  /* ---------- Filter bar ---------- */
+  .filter-bar { display: flex; flex-direction: column; gap: 12px; }
+  .search-box { position: relative; }
+  .search-box svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #8a939e;
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 15px 16px 15px 44px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    outline: none;
+  }
+  .search-box input::placeholder { color: #9aa3ad; }
+  .search-box input:focus { box-shadow: 0 0 0 2px rgba(27, 94, 63, 0.35), var(--shadow); }
+
+  .listbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .hint { font-size: 13px; color: #5d6671; font-weight: 500; letter-spacing: -0.01em; flex: 1; min-width: 0; line-height: 1.35; }
+  .viewtoggle {
+    display: inline-flex;
+    background: #e8eaed;
+    border-radius: 12px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .viewtoggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7480;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    min-height: 38px;
+  }
+  .viewtoggle button.active {
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ---------- Content / panels ---------- */
+  .content { display: flex; flex-direction: column; gap: 14px; }
+  .year-block { display: flex; flex-direction: column; gap: 10px; }
+  .panel-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 16px 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .year-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px;
+    margin-bottom: 12px;
+  }
+  .year-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .year-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+  .year-tools > span { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+  .sort-btn {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.10);
+    background: #ffffff;
+    color: #5d6671;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+  }
+  .sort-btn:active { background: #f1f2f4; }
+
+  /* ---------- Table view ---------- */
+  .table-wrap { margin: 0 -2px; }
+  table.hike-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .hike-table th {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-align: left;
+    padding: 0 4px 9px;
+    border-bottom: 1px solid rgba(20, 24, 29, 0.12);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hike-table td {
+    padding: 12px 4px;
+    height: 48px;
+    border-bottom: 1px solid rgba(20, 24, 29, 0.06);
+    font-size: 12px;
+    font-weight: 600;
+    color: #2a3138;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.02em;
+  }
+  .hike-table tbody tr:last-child td { border-bottom: 0; }
+  .hike-table tbody tr[data-id] { cursor: pointer; }
+  .hike-table tbody tr[data-id]:hover { background: #f7f8f9; }
+  .hike-table tbody tr[data-id]:active { background: #eef1f3; }
+  .hike-table tbody tr[data-id]:focus-visible { outline: 2px solid #1b5e3f; outline-offset: -2px; }
+  .hike-table th.c-no, .hike-table td.c-no { width: 9%; text-align: center; padding-left: 0; padding-right: 0; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .hike-table th.c-date, .hike-table td.c-date { width: 15%; font-variant-numeric: tabular-nums; color: #3c444d; }
+  .hike-table th.c-leader, .hike-table td.c-leader { width: 19%; font-weight: 700; }
+  .hike-table th.c-place, .hike-table td.c-place { width: 38%; font-weight: 700; color: #1f262d; }
+  .hike-table th.c-note, .hike-table td.c-note { width: 19%; }
+
+  .note-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 999px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+  .note-weekday { background: #eaf5ef; color: #1b5e3f; }
+  .note-sat { background: #e8f1fd; color: #2a5da8; }
+  .note-sun { background: #fdecec; color: #c53030; }
+  .note-night { background: #edecfb; color: #4b3fa8; }
+  .note-festival { background: #fff3db; color: #a56700; }
+  .note-custom { background: #f1f2f4; color: #5d6671; }
+  .cell-empty { color: #b3bac2; font-weight: 600; }
+
+  .hike-table tr.table-empty-row td {
+    height: auto;
+    padding: 26px 8px 24px;
+    white-space: normal;
+    text-align: center;
+    border-bottom: 0;
+  }
+  .table-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .table-empty .big { font-size: 30px; line-height: 1; margin-bottom: 3px; }
+  .table-empty p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-3); font-weight: 500; letter-spacing: -0.01em; }
+  .table-empty .te-main { font-size: 14.5px; font-weight: 800; color: #1d232a; }
+  .empty-add-btn {
+    margin-top: 9px;
+    appearance: none;
+    border: 0;
+    background: #111111;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .empty-add-btn:active { transform: scale(0.97); }
+
+  /* ---------- Peak cover (illustrated summit card) ---------- */
+  .peak-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 10px;
+    padding: 0 2px 2px;
+    align-items: start;
+  }
+  button.peak-card {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    text-align: center;
+    min-width: 0;
+    color: inherit;
+  }
+  .peak-card:active .peak { transform: translateY(1px) scale(0.985); }
+  @media (hover: hover) {
+    .peak-card:hover .peak { transform: translateY(-3px); }
+  }
+  .peak-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2a3138;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .peak-sub {
+    margin-top: -2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .peak {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(178deg, var(--sky1) 0%, var(--sky2) 72%, var(--sky2) 100%);
+    container-type: inline-size;
+    box-shadow: 0 6px 14px -6px rgba(10, 30, 20, 0.38), 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    user-select: none;
+    transition: transform 0.18s ease;
+  }
+  .peak-sun {
+    position: absolute;
+    top: 11%;
+    right: 13%;
+    width: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    opacity: 0.95;
+    box-shadow: 0 0 10px 1px var(--sun);
+  }
+  .peak-stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.2px 1.2px at 18% 15%, rgba(255, 255, 255, 0.92), transparent 60%),
+      radial-gradient(1px 1px at 33% 25%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1.3px 1.3px at 57% 10%, rgba(255, 255, 255, 0.9), transparent 60%),
+      radial-gradient(1px 1px at 71% 29%, rgba(255, 255, 255, 0.65), transparent 60%),
+      radial-gradient(1.2px 1.2px at 8% 34%, rgba(255, 255, 255, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 47% 37%, rgba(255, 255, 255, 0.55), transparent 60%);
+  }
+  .peak.has-stars .peak-stars { opacity: 1; }
+  .peak-mtn {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 72%;
+    display: block;
+  }
+  .peak-mtn .m-back { fill: var(--hill-back); }
+  .peak-mtn .m-front { fill: var(--hill-front); }
+  .peak-mtn .m-snow { fill: var(--snow); }
+  .peak-region, .peak-elev {
+    position: absolute;
+    z-index: 2;
+    color: var(--ink);
+    background: var(--tag-bg);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    padding: 3px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: 82%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .peak-region {
+    top: 7%;
+    left: 7%;
+    font-size: 9px;
+    font-size: clamp(8.5px, 8.2cqw, 11.5px);
+  }
+  .peak-elev {
+    bottom: 7%;
+    right: 7%;
+    font-size: 10px;
+    font-size: clamp(9.5px, 9.6cqw, 13px);
+    font-weight: 800;
+    padding: 3px 8px;
+  }
+  .peak.photo { padding: 0; }
+  .peak.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .peak.photo .peak-sun,
+  .peak.photo .peak-stars,
+  .peak.photo .peak-mtn { display: none; }
+  .peak.mini { border-radius: 10px; }
+  .peak.mini .peak-region,
+  .peak.mini .peak-elev { display: none; }
+
+  /* ---------- List rows ---------- */
+  .list-group { display: flex; flex-direction: column; margin: 0 -4px; }
+  .row {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 4px;
+    cursor: pointer;
+    border-top: 1px solid rgba(20, 24, 29, 0.06);
+    width: 100%;
+  }
+  .row:first-child { border-top: 0; }
+  .row:active { background: #f6f7f8; border-radius: 12px; }
+  .row-cover { width: 46px; flex: none; display: block; }
+  .row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .row-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-sub { font-size: 12.5px; color: var(--ink-3); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-review {
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-badges { display: flex; gap: 6px; margin-top: 3px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eaf5ef;
+    color: #1b5e3f;
+  }
+  .badge.muted { background: #f1f2f4; color: #5d6671; }
+  .badge.leader { background: #eef0f7; color: #3c4470; }
+  .badge.wish { background: #fff3e6; color: #b25e00; }
+  .badge.diff-low { background: #e7f5ec; color: #1e7a46; }
+  .badge.diff-mid { background: #fff3e3; color: #b25e00; }
+  .badge.diff-high { background: #fdecec; color: #c53030; }
+  .row-chev { color: #a9b1ba; font-size: 15px; line-height: 1; flex: none; padding-right: 2px; }
+
+  /* ---------- Empty ---------- */
+  .empty {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    color: var(--ink-3);
+  }
+  .empty .big { font-size: 34px; margin-bottom: 10px; line-height: 1; }
+  .empty h4 { margin: 0 0 5px; font-size: 15.5px; color: #1d232a; font-weight: 700; }
+  .empty p { margin: 0; font-size: 13px; line-height: 1.5; }
+
+  /* ---------- Stats ---------- */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px 16px 15px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .stat-label { font-size: 13px; color: #6d7783; font-weight: 600; letter-spacing: -0.01em; }
+  .stat-value {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #14181d;
+  }
+  .stat-value .u { font-size: 15px; font-weight: 700; margin-left: 3px; letter-spacing: 0; color: #14181d; }
+
+  .chart-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 16px 12px 12px;
+    box-shadow: var(--shadow);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 4px 12px;
+  }
+  .chart-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .chart-head span { font-size: 12px; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    align-items: end;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .bar-val { font-size: 10.5px; font-weight: 700; color: #3c444d; height: 14px; line-height: 14px; }
+  .bar-track { width: 100%; height: 118px; display: flex; align-items: flex-end; justify-content: center; }
+  .bar {
+    width: 72%;
+    max-width: 18px;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(180deg, #2a8f62, #1b5e3f);
+    transition: height 0.4s ease;
+  }
+  .bar.now { background: linear-gradient(180deg, #343a42, #111111); }
+  .bar-m {
+    font-size: 9.5px;
+    color: #8a939e;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .chart-note { margin: 10px 4px 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+  .leader-list { display: flex; flex-direction: column; padding: 0 4px; }
+  .leader-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(20, 24, 29, 0.06);
+  }
+  .leader-row:first-child { border-top: 0; }
+  .leader-rank {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f1f2f4;
+    color: #6d7783;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .leader-rank.top { background: #1b5e3f; color: #ffffff; }
+  .leader-name {
+    flex: 0 1 96px;
+    min-width: 44px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2a3138;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+  }
+  .leader-bar-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: #eef1f3;
+    overflow: hidden;
+    min-width: 20px;
+  }
+  .leader-bar {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2a8f62, #1b5e3f);
+  }
+  .leader-count {
+    flex: none;
+    width: 38px;
+    text-align: right;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1b5e3f;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .restore-zone {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .restore-btn {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.12);
+    background: #ffffff;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .restore-btn:active { background: #f1f2f4; }
+  .restore-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 360px;
+  }
+  .restore-confirm p { margin: 0; font-size: 13.5px; font-weight: 600; color: #3c444d; text-align: center; line-height: 1.45; }
+  .restore-confirm .acts { display: flex; gap: 8px; width: 100%; }
+  .foot-note {
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #8a939e;
+    font-weight: 500;
+  }
+
+  /* ---------- Overlay & sheets ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 20, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+    animation: sheetUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overscroll-behavior: contain;
+  }
+  .sheet.sheet-sm { max-width: 420px; }
+  @keyframes sheetUp { from { transform: translateY(28px); opacity: 0.5; } to { transform: none; opacity: 1; } }
+  @keyframes sheetPop { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .x-btn {
+    appearance: none;
+    border: 0;
+    background: #f1f2f4;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2a3138;
+    font-size: 17px;
+    line-height: 1;
+    flex: none;
+    font-weight: 600;
+  }
+  .x-btn:active { background: #e4e6e9; }
+
+  .seg { display: flex; background: #f1f2f4; border-radius: 16px; padding: 4px; gap: 2px; }
+  .seg button {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4b5560;
+    padding: 12px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: -0.02em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg button.active { background: #111111; color: #ffffff; }
+  .seg.seg-sm { border-radius: 14px; }
+  .seg.seg-sm button { padding: 10px 8px; font-size: 14px; border-radius: 10px; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+  .field-label { font-size: 13.5px; font-weight: 700; color: #2a3138; letter-spacing: -0.01em; }
+  .input {
+    width: 100%;
+    border: 1.5px solid transparent;
+    background: #f3f4f6;
+    border-radius: 14px;
+    padding: 14px 15px;
+    font-family: inherit;
+    font-size: 15.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.4;
+    min-height: 50px;
+  }
+  .input::placeholder { color: #a0a8b1; font-weight: 500; }
+  .input:focus { border-color: #111111; background: #ffffff; }
+  .input.textarea { min-height: 96px; resize: vertical; }
+  .input.err { border-color: #d64545; background: #fff5f5; }
+  .input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .input[type="number"]::-webkit-outer-spin-button,
+  .input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .field-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .field-row .field { margin-top: 0; gap: 6px; min-width: 0; }
+  .field-row .field-label { font-size: 12.5px; white-space: nowrap; }
+  .field-row .input { padding: 12px 10px; font-size: 14.5px; min-height: 46px; }
+  .field-err { font-size: 12px; color: var(--danger); font-weight: 600; }
+  .form-err {
+    margin-top: 14px;
+    background: #fdecec;
+    color: #9b2323;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 12px;
+    line-height: 1.45;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.12);
+    background: #ffffff;
+    color: #4b5560;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    min-height: 40px;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active { background: #111111; color: #ffffff; border-color: #111111; }
+
+  .color-wrap { display: flex; gap: 14px; align-items: center; }
+  .color-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: 1; min-width: 0; }
+  .swatch {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(170deg, var(--sky1) 0%, var(--sky2) 58%, var(--hill-front) 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  .swatch.selected { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111111, inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .swatch.selected::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .preview-box { width: 72px; flex: none; }
+
+  .upload-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f2f4;
+    border-radius: 999px;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2a3138;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .upload-btn:active { background: #e4e6e9; }
+  .upload-name { font-size: 12.5px; color: var(--ink-3); font-weight: 500; flex: 1; min-width: 130px; line-height: 1.35; }
+  .upload-del {
+    appearance: none;
+    border: 0;
+    background: #fdecec;
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .sheet-foot { display: flex; gap: 10px; margin-top: 22px; }
+  .btn {
+    appearance: none;
+    border: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 15px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary { flex: 1; background: #111111; color: #ffffff; }
+  .btn-ghost { flex: 1; background: #f1f2f4; color: #3c444d; }
+  .btn-danger { background: #fdecec; color: var(--danger); padding: 15px 18px; }
+  .btn-danger-solid { flex: 1; background: #d64545; color: #ffffff; }
+  .btn.sm { padding: 12px 14px; font-size: 14px; border-radius: 13px; }
+
+  .confirm-box {
+    margin-top: 16px;
+    background: #fdecec;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .confirm-text { font-size: 13.5px; font-weight: 700; color: #8f2222; text-align: center; }
+  .confirm-acts { display: flex; gap: 8px; }
+
+  /* ---------- Goal sheet ---------- */
+  .goal-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+  .goal-stepper button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 0;
+    background: #f1f2f4;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #111111;
+    line-height: 1;
+    flex: none;
+  }
+  .goal-stepper button:active { background: #e4e6e9; }
+  .goal-num { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; min-width: 116px; text-align: center; }
+  .goal-num .u { font-size: 17px; font-weight: 700; margin-left: 3px; letter-spacing: 0; }
+  .goal-presets { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .goal-presets button {
+    appearance: none;
+    border: 1px solid rgba(20, 24, 29, 0.12);
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3c444d;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .goal-presets button.active { background: #111111; color: #ffffff; border-color: #111111; }
+  .goal-note { margin: 14px 2px 0; font-size: 12.5px; color: var(--ink-3); text-align: center; line-height: 1.45; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: rgba(17, 20, 24, 0.92);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: 86vw;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 380px) {
+    .tabs button { font-size: 13.5px; padding: 11px 4px; gap: 3px; }
+    .tabs button .n { font-size: 12.5px; }
+    .hero { padding: 16px 16px 16px; }
+    .goal-pill { font-size: 12.5px; padding: 9px 11px; }
+    .field-row .field-label { font-size: 12px; }
+    .viewtoggle button { padding: 9px 8px; }
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding: calc(26px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+      gap: 16px;
+    }
+    .hero { padding: 22px 22px 22px; }
+    .hero-count { font-size: 52px; }
+    .panel-card { padding: 18px 18px 20px; }
+    .peak-grid { grid-template-columns: repeat(4, 1fr); gap: 20px 14px; }
+    .stat-value { font-size: 34px; }
+    .hike-table td { font-size: 13px; height: 52px; }
+    .hike-table th { font-size: 11.5px; }
+    .note-pill { font-size: 11px; padding: 3px 8px; }
+    .overlay { align-items: center; padding: 24px; }
+    .sheet { border-radius: 26px; padding: 22px 24px calc(22px + env(safe-area-inset-bottom)); animation: sheetPop 0.2s ease; max-height: 88vh; }
+    .sheet.sheet-sm { max-width: 420px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">⛰️ 산행 기록장</div>
+    <div class="sample-chip">친구 공유용 샘플 · 내 기록은 이 브라우저에만 저장돼요</div>
+  </header>
+
+  <section class="hero" aria-label="산행 현황">
+    <div class="hero-top">
+      <div class="hero-label"><span class="ic" aria-hidden="true">⛰️</span><span id="heroLabel">올해 산행</span></div>
+      <div class="year-wrap">
+        <select id="yearSelect" class="year-select" aria-label="연도 선택"></select>
+      </div>
+    </div>
+    <div class="hero-mid">
+      <div class="hero-count"><span id="heroCount">0</span><span class="unit">회</span></div>
+      <button class="goal-pill" id="goalBtn" type="button" aria-label="연간 산행 목표 바꾸기" title="눌러서 목표를 바꿔요"><span aria-hidden="true">🎯</span> 목표 <span id="goalNum">12</span>회 <span class="edit-ic" aria-hidden="true">✎</span></button>
+    </div>
+    <div class="progress" id="progressTrack" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="hero-meta">
+      <span id="heroPct">목표의 0%</span>
+      <span id="heroWish">가고 싶은 산 0곳</span>
+    </div>
+    <button class="add-btn" id="addBtn" type="button">＋ 산행 추가하기</button>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="산행 기록장 메뉴">
+    <button type="button" role="tab" data-tab="done" id="tabBtnDone" aria-selected="true">완등 <span class="n" id="cntDone">0</span></button>
+    <button type="button" role="tab" data-tab="wish" id="tabBtnWish" aria-selected="false">가고 싶은 산 <span class="n" id="cntWish">0</span></button>
+    <button type="button" role="tab" data-tab="stats" id="tabBtnStats" aria-selected="false">통계</button>
+  </nav>
+
+  <div class="filter-bar" id="filterBar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="searchInput" type="search" placeholder="산행지, 산행대장, 지역, 비고 검색" autocomplete="off" aria-label="산행 기록 검색">
+    </div>
+    <div class="listbar">
+      <div class="hint" id="listHint">줄을 누르면 기록을 고칠 수 있어요</div>
+      <div class="viewtoggle" role="group" aria-label="보기 방식">
+        <button type="button" data-view="table" id="viewTableBtn" class="active" aria-pressed="true">표</button>
+        <button type="button" data-view="card" id="viewCardBtn" aria-pressed="false">카드</button>
+        <button type="button" data-view="list" id="viewListBtn" aria-pressed="false">목록</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="content" id="content" aria-live="polite"></main>
+
+</div>
+
+<!-- ============ Overlay + Sheets ============ -->
+<div class="overlay" id="overlay" hidden>
+
+  <!-- Hike add / edit -->
+  <section class="sheet" id="hikeSheet" role="dialog" aria-modal="true" aria-labelledby="hikeSheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="hikeSheetTitle">산행 추가하기</h2>
+      <button type="button" class="x-btn" id="hikeClose" aria-label="닫기">✕</button>
+    </div>
+    <form id="hikeForm" novalidate autocomplete="off">
+      <div class="seg" id="statusSeg" role="group" aria-label="산행 상태">
+        <button type="button" data-status="done" class="active">완등</button>
+        <button type="button" data-status="wish">가고 싶은 산</button>
+      </div>
+
+      <label class="field" for="fName">
+        <span class="field-label">산행지</span>
+        <input id="fName" class="input" type="text" maxlength="60" placeholder="예: 북한산 / 문학산" required>
+        <span class="field-err" id="fNameErr" hidden>산행지를 적어 주세요</span>
+      </label>
+
+      <label class="field" for="fLeader">
+        <span class="field-label">산행대장 (선택)</span>
+        <input id="fLeader" class="input" type="text" maxlength="30" placeholder="예: 홍길동">
+      </label>
+
+      <label class="field" id="dateField" for="fDate">
+        <span class="field-label">산행 날짜</span>
+        <input id="fDate" class="input" type="date">
+      </label>
+
+      <div class="field">
+        <label class="field-label" for="fNote">비고</label>
+        <div class="chips" id="noteChips" role="group" aria-label="비고 빠른 선택">
+          <button type="button" class="chip" data-note="주중" aria-pressed="false">주중</button>
+          <button type="button" class="chip" data-note="토요" aria-pressed="false">토요</button>
+          <button type="button" class="chip" data-note="일요" aria-pressed="false">일요</button>
+          <button type="button" class="chip" data-note="야간" aria-pressed="false">야간</button>
+          <button type="button" class="chip" data-note="시산제" aria-pressed="false">시산제</button>
+        </div>
+        <input id="fNote" class="input" type="text" maxlength="20" placeholder="예: 주중">
+      </div>
+
+      <label class="field" for="fRegion">
+        <span class="field-label">지역 · 코스 (선택)</span>
+        <input id="fRegion" class="input" type="text" maxlength="60" placeholder="예: 인천 연수 · 문학산 둘레길">
+      </label>
+
+      <div class="field-row">
+        <label class="field" for="fDist">
+          <span class="field-label">거리 (km)</span>
+          <input id="fDist" class="input" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0.0">
+        </label>
+        <label class="field" for="fElev">
+          <span class="field-label">고도 (m)</span>
+          <input id="fElev" class="input" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        </label>
+        <label class="field" for="fDuration">
+          <span class="field-label">소요 시간</span>
+          <input id="fDuration" class="input" type="text" maxlength="20" placeholder="2시간 30분">
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field-label">난이도</span>
+        <div class="seg seg-sm" id="diffSeg" role="group" aria-label="난이도 선택">
+          <button type="button" data-diff="하" aria-pressed="false">하</button>
+          <button type="button" data-diff="중" class="active" aria-pressed="true">중</button>
+          <button type="button" data-diff="상" aria-pressed="false">상</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">계절 / 카드 테마</span>
+        <div class="color-wrap">
+          <div class="color-swatches" id="themeSwatches" role="group" aria-label="카드 테마 선택"></div>
+          <div class="preview-box" id="peakPreview" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <label class="field" for="fReview">
+        <span class="field-label">한 줄 소감</span>
+        <input id="fReview" class="input" type="text" maxlength="120" placeholder="오늘 산행 어땠는지 짧게 남겨 보세요">
+      </label>
+
+      <label class="field" for="fMemo">
+        <span class="field-label">코스·준비물 메모</span>
+        <textarea id="fMemo" class="input textarea" rows="3" maxlength="500" placeholder="다녀온 코스, 준비물, 팁 등을 자유롭게 적어 보세요"></textarea>
+      </label>
+
+      <div class="field">
+        <span class="field-label">사진 (선택)</span>
+        <div class="upload-row">
+          <label class="upload-btn" for="fPhoto">📷 사진 올리기</label>
+          <input type="file" id="fPhoto" accept="image/*" hidden>
+          <span class="upload-name" id="photoName">사진을 올리면 카드에 실제 사진으로 보여요</span>
+          <button type="button" class="upload-del" id="photoDel" hidden>빼기</button>
+        </div>
+        <span class="field-err" id="photoErr" hidden></span>
+      </div>
+
+      <div class="form-err" id="formErr" hidden></div>
+
+      <div class="sheet-foot" id="hikeFoot">
+        <button type="button" class="btn btn-danger" id="deleteBtn" hidden>삭제</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">저장</button>
+      </div>
+      <div class="confirm-box" id="deleteConfirm" hidden>
+        <div class="confirm-text">이 산행 기록을 지울까요?</div>
+        <div class="confirm-acts">
+          <button type="button" class="btn btn-ghost sm" id="deleteCancel">취소</button>
+          <button type="button" class="btn btn-danger-solid sm" id="deleteYes">삭제</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Goal edit -->
+  <section class="sheet sheet-sm" id="goalSheet" role="dialog" aria-modal="true" aria-labelledby="goalSheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="goalSheetTitle">산행 목표 설정</h2>
+      <button type="button" class="x-btn" id="goalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="field-label">목표 연도</div>
+    <div class="seg seg-sm" id="goalYears" role="group" aria-label="목표 연도 선택" style="margin-top:7px"></div>
+    <div class="field-label" style="margin-top:20px">한 해 동안 오를 산</div>
+    <div class="goal-stepper">
+      <button type="button" id="goalMinus" aria-label="목표 줄이기">−</button>
+      <div class="goal-num"><span id="goalValue">12</span><span class="u">회</span></div>
+      <button type="button" id="goalPlus" aria-label="목표 늘리기">+</button>
+    </div>
+    <div class="goal-presets" id="goalPresets" role="group" aria-label="빠른 선택"></div>
+    <p class="goal-note">연도마다 따로 목표를 정할 수 있어요.</p>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" id="goalCancel">취소</button>
+      <button type="button" class="btn btn-primary" id="goalSave">저장</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Storage & constants ================= */
+  var KEY = 'pub_hiking_log_v1';
+
+  var THEMES = [
+    { id: 'spring', name: '봄',   sky1: '#ffe9ef', sky2: '#ffc9d8', back: '#9cbfa5', front: '#5f8f6e', sun: '#fff5d6', snow: '#ffffff', ink: '#2b4033', tagBg: 'rgba(255,255,255,0.82)', stars: false },
+    { id: 'summer', name: '여름', sky1: '#b9e4ff', sky2: '#6fbef0', back: '#3f9b74', front: '#17604a', sun: '#fff7c9', snow: '#f4fcff', ink: '#0f3226', tagBg: 'rgba(255,255,255,0.84)', stars: false },
+    { id: 'autumn', name: '가을', sky1: '#ffe7c4', sky2: '#f7b07a', back: '#c07845', front: '#7a3d1e', sun: '#fff3d6', snow: '#fff7ec', ink: '#3a1e0e', tagBg: 'rgba(255,255,255,0.82)', stars: false },
+    { id: 'winter', name: '겨울', sky1: '#dce7f5', sky2: '#9db9d9', back: '#6f8cae', front: '#3d587a', sun: '#ffffff', snow: '#f5faff', ink: '#1d3048', tagBg: 'rgba(255,255,255,0.86)', stars: false },
+    { id: 'sunset', name: '노을', sky1: '#f78d6b', sky2: '#ffd08a', back: '#8a4a5e', front: '#4d2440', sun: '#fff1b8', snow: '#ffe9d6', ink: '#3b1726', tagBg: 'rgba(255,255,255,0.80)', stars: false },
+    { id: 'night',  name: '야경', sky1: '#141b3d', sky2: '#3a3f78', back: '#232a55', front: '#0b1024', sun: '#f7f1c8', snow: '#cfd6f5', ink: '#f0f4ff', tagBg: 'rgba(10,16,40,0.55)', stars: true },
+    { id: 'snow',   name: '설경', sky1: '#eef6fd', sky2: '#c9def2', back: '#9fb8cf', front: '#6484a3', sun: '#ffffff', snow: '#ffffff', ink: '#22384f', tagBg: 'rgba(255,255,255,0.88)', stars: false },
+    { id: 'dawn',   name: '새벽', sky1: '#2f3f73', sky2: '#f4b3ab', back: '#5d5a8c', front: '#2c2a55', sun: '#fff0cf', snow: '#f6eefc', ink: '#f4f1ff', tagBg: 'rgba(20,24,64,0.50)', stars: false }
+  ];
+
+  var storageOK = true;
+  try {
+    var probeKey = '__hl_probe__';
+    localStorage.setItem(probeKey, '1');
+    localStorage.removeItem(probeKey);
+  } catch (e) {
+    storageOK = false;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function currentYear() { return String(new Date().getFullYear()); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function themeOf(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
+  }
+
+  function makeId() {
+    return 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  /* ================= Start empty (blank template) ================= */
+  function emptyState() {
+    return { v: 1, goals: {}, hikes: [] };
+  }
+
+  /* ================= Load / save ================= */
+  function numOrNull(v) {
+    if (typeof v === 'number' && isFinite(v) && v >= 0) return v;
+    if (typeof v === 'string' && v.trim() !== '') {
+      var n = Number(v);
+      if (isFinite(n) && n >= 0) return n;
+    }
+    return null;
+  }
+
+  function normalizeHike(b, i) {
+    var status = b.status === 'wish' ? 'wish' : 'done';
+    var theme = themeOf(b.theme).id;
+    var diff = (b.difficulty === '하' || b.difficulty === '중' || b.difficulty === '상') ? b.difficulty : '중';
+    var baseTs = Date.parse(String(b.date || '')) || 0;
+    var addedAt = (typeof b.addedAt === 'number' && isFinite(b.addedAt)) ? b.addedAt : baseTs;
+    var updatedAt = (typeof b.updatedAt === 'number' && isFinite(b.updatedAt)) ? b.updatedAt : addedAt;
+    return {
+      id: (typeof b.id === 'string' && b.id) ? b.id : ('h' + i + '_' + Math.random().toString(36).slice(2, 6)),
+      status: status,
+      name: String(b.name == null ? (b.place == null ? '' : b.place) : b.name),
+      leader: String(b.leader == null ? '' : b.leader),
+      noteTag: String(b.noteTag == null ? '' : b.noteTag),
+      region: String(b.region == null ? '' : b.region),
+      date: String(b.date == null ? '' : b.date),
+      dist: numOrNull(b.dist),
+      elev: numOrNull(b.elev),
+      duration: String(b.duration == null ? '' : b.duration),
+      difficulty: diff,
+      theme: theme,
+      review: String(b.review == null ? '' : b.review),
+      memo: String(b.memo == null ? '' : b.memo),
+      photo: (typeof b.photo === 'string' && b.photo.indexOf('data:') === 0) ? b.photo : null,
+      addedAt: addedAt,
+      updatedAt: updatedAt
+    };
+  }
+
+  function loadState() {
+    if (!storageOK) return emptyState();
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return emptyState();
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.hikes)) return emptyState();
+      var goals = {};
+      if (parsed.goals && typeof parsed.goals === 'object') {
+        Object.keys(parsed.goals).forEach(function (y) {
+          var n = parseInt(parsed.goals[y], 10);
+          if (isFinite(n) && n >= 0) goals[y] = n;
+        });
+      }
+      var hikes = parsed.hikes
+        .filter(function (h) { return h && typeof h === 'object' && (typeof h.name === 'string' || typeof h.place === 'string'); })
+        .map(normalizeHike);
+      return { v: 1, goals: goals, hikes: hikes };
+    } catch (e) {
+      return emptyState();
+    }
+  }
+
+  function saveState() {
+    if (!storageOK) return true; /* 메모리에만 유지 */
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* ================= App state ================= */
+  var state = loadState();
+  var tab = 'done';          /* done | wish | stats */
+  var view = 'table';        /* table | card | list */
+  var sortDir = 'desc';      /* desc = 최신순, asc = 오래된순 */
+  var query = '';
+  var clearAsk = false;
+
+  var yearsWithData = dataYears();
+  var selectedYear = yearsWithData.length ? yearsWithData[0] : currentYear();
+
+  /* ================= Helpers ================= */
+  function yearOf(h) {
+    var y = (h.date || '').slice(0, 4);
+    return /^\d{4}$/.test(y) ? y : currentYear();
+  }
+
+  function goalOf(year) {
+    var g = state.goals[year];
+    return (typeof g === 'number' && isFinite(g) && g >= 0) ? g : 12;
+  }
+
+  /* 연도 선택 목록: 올해 + 기록이 있는 해 + 목표를 정한 해 (최신 연도부터) */
+  function yearList() {
+    var set = {};
+    set[currentYear()] = true;
+    state.hikes.forEach(function (h) { if (h.status === 'done') set[yearOf(h)] = true; });
+    Object.keys(state.goals || {}).forEach(function (y) { if (/^\d{4}$/.test(y)) set[y] = true; });
+    return Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+  }
+
+  /* 실제 기록·목표가 있는 해만 (처음 선택 연도를 정할 때) */
+  function dataYears() {
+    var set = {};
+    state.hikes.forEach(function (h) { if (h.status === 'done' && h.date) set[yearOf(h)] = true; });
+    Object.keys(state.goals || {}).forEach(function (y) { if (/^\d{4}$/.test(y)) set[y] = true; });
+    return Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+  }
+
+  function latestYear() { return yearList()[0] || currentYear(); }
+
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+  }
+
+  function fmtDateShort(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return Number(m[2]) + '. ' + Number(m[3]) + '.';
+  }
+
+  function fmtDateDot(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[2] + '.' + m[3];
+  }
+
+  function fmtElev(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '';
+    return Math.round(n).toLocaleString('ko-KR') + 'm';
+  }
+
+  function fmtDist(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '';
+    return String(Math.round(n * 10) / 10) + 'km';
+  }
+
+  function fmtSum(n) { return String(Math.round(n * 10) / 10); }
+
+  function regionTag(region) {
+    var r = String(region || '').trim();
+    if (!r) return '';
+    var cut = r.split(/[·,]/)[0].trim();
+    return cut || r;
+  }
+
+  function noteClass(n) {
+    var s = String(n || '').trim();
+    if (s === '주중') return 'weekday';
+    if (s === '토요') return 'sat';
+    if (s === '일요') return 'sun';
+    if (s === '야간') return 'night';
+    if (s === '시산제') return 'festival';
+    return 'custom';
+  }
+
+  function themeStyle(t) {
+    return '--sky1:' + t.sky1 + ';--sky2:' + t.sky2 + ';--hill-back:' + t.back + ';--hill-front:' + t.front +
+      ';--sun:' + t.sun + ';--snow:' + t.snow + ';--ink:' + t.ink + ';--tag-bg:' + t.tagBg;
+  }
+
+  function peakHTML(h, extra) {
+    var t = themeOf(h.theme);
+    var style = themeStyle(t);
+    var cls = 'peak' + (t.stars ? ' has-stars' : '') + (h.photo ? ' photo' : '') + (extra ? ' ' + extra : '');
+    var region = regionTag(h.region);
+    var elev = (typeof h.elev === 'number' && isFinite(h.elev)) ? fmtElev(h.elev) : '';
+    var badges = (region ? '<span class="peak-region">' + esc(region) + '</span>' : '') +
+      (elev ? '<span class="peak-elev">' + esc(elev) + '</span>' : '');
+    if (h.photo) {
+      return '<div class="' + cls + '" style="' + style + '"><img src="' + esc(h.photo) + '" alt="">' + badges + '</div>';
+    }
+    return '<div class="' + cls + '" style="' + style + '">' +
+      '<span class="peak-stars" aria-hidden="true"></span>' +
+      '<span class="peak-sun" aria-hidden="true"></span>' +
+      '<svg class="peak-mtn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path class="m-back" d="M0 84 L14 62 L26 72 L44 34 L58 58 L70 46 L86 70 L100 58 L100 100 L0 100 Z"/>' +
+        '<path class="m-front" d="M0 93 L18 73 L32 85 L52 62 L68 83 L82 71 L100 86 L100 100 L0 100 Z"/>' +
+        '<path class="m-snow" d="M44 34 L51 45 L47.5 43.5 L44 48 L40.5 43.5 L37 45 Z"/>' +
+        '<path class="m-snow" d="M70 46 L74 52 L72 51 L70 53.5 L68 51 L66 52 Z"/>' +
+      '</svg>' + badges + '</div>';
+  }
+
+  function matches(h, q) {
+    if (!q) return true;
+    var s = [h.name, h.leader, h.noteTag, h.region, h.review, h.memo, h.difficulty, h.duration].join(' ').toLowerCase();
+    return s.indexOf(q) !== -1;
+  }
+
+  function getHike(id) {
+    for (var i = 0; i < state.hikes.length; i++) if (state.hikes[i].id === id) return state.hikes[i];
+    return null;
+  }
+
+  function tsOf(h, key) {
+    return (typeof h[key] === 'number' && isFinite(h[key])) ? h[key] : 0;
+  }
+
+  /* 표시 순서: 최신순(기본) ↔ 오래된순 토글 */
+  function sortDone(items) {
+    var m = (sortDir === 'asc') ? 1 : -1;
+    return items.slice().sort(function (a, b) {
+      var c = (b.date || '').localeCompare(a.date || '');
+      if (c !== 0) return c * m;
+      var t = tsOf(b, 'updatedAt') - tsOf(a, 'updatedAt');
+      if (t !== 0) return t * m;
+      var t2 = tsOf(b, 'addedAt') - tsOf(a, 'addedAt');
+      if (t2 !== 0) return t2 * m;
+      return String(b.id).localeCompare(String(a.id)) * m;
+    });
+  }
+
+  function sortWish(items) {
+    var m = (sortDir === 'asc') ? 1 : -1;
+    return items.slice().sort(function (a, b) {
+      var t = tsOf(b, 'updatedAt') - tsOf(a, 'updatedAt');
+      if (t !== 0) return t * m;
+      var t2 = tsOf(b, 'addedAt') - tsOf(a, 'addedAt');
+      if (t2 !== 0) return t2 * m;
+      return String(b.id).localeCompare(String(a.id)) * m;
+    });
+  }
+
+  /* 횟수 번호: 그 해 안에서 날짜 오름차순(오래된 것부터 1, 2, 3 …) */
+  function sortChrono(items) {
+    return items.slice().sort(function (a, b) {
+      var c = (a.date || '').localeCompare(b.date || '');
+      if (c !== 0) return c;
+      var t = tsOf(a, 'addedAt') - tsOf(b, 'addedAt');
+      if (t !== 0) return t;
+      return String(a.id).localeCompare(String(b.id));
+    });
+  }
+
+  function buildSeqByYear(done) {
+    var byYear = {};
+    done.forEach(function (h) {
+      var y = yearOf(h);
+      if (!byYear[y]) byYear[y] = [];
+      byYear[y].push(h);
+    });
+    var seqByYear = {};
+    Object.keys(byYear).forEach(function (y) {
+      var arr = sortChrono(byYear[y]);
+      seqByYear[y] = {};
+      arr.forEach(function (h, i) { seqByYear[y][h.id] = i + 1; });
+    });
+    return seqByYear;
+  }
+
+  function diffClass(d) {
+    if (d === '하') return 'low';
+    if (d === '상') return 'high';
+    return 'mid';
+  }
+
+  /* ================= DOM refs ================= */
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    heroLabel: $('heroLabel'), heroCount: $('heroCount'), heroPct: $('heroPct'), heroWish: $('heroWish'),
+    goalNum: $('goalNum'), goalBtn: $('goalBtn'), yearSelect: $('yearSelect'),
+    progressTrack: $('progressTrack'), progressFill: $('progressFill'), addBtn: $('addBtn'),
+    tabs: document.querySelector('.tabs'),
+    tabBtnDone: $('tabBtnDone'), tabBtnWish: $('tabBtnWish'), tabBtnStats: $('tabBtnStats'),
+    cntDone: $('cntDone'), cntWish: $('cntWish'),
+    filterBar: $('filterBar'), searchInput: $('searchInput'), listHint: $('listHint'),
+    viewTableBtn: $('viewTableBtn'), viewCardBtn: $('viewCardBtn'), viewListBtn: $('viewListBtn'),
+    content: $('content'),
+    overlay: $('overlay'), hikeSheet: $('hikeSheet'), goalSheet: $('goalSheet'),
+    hikeSheetTitle: $('hikeSheetTitle'), hikeClose: $('hikeClose'), hikeForm: $('hikeForm'),
+    statusSeg: $('statusSeg'), fName: $('fName'), fNameErr: $('fNameErr'), fLeader: $('fLeader'),
+    dateField: $('dateField'), fDate: $('fDate'), noteChips: $('noteChips'), fNote: $('fNote'),
+    fRegion: $('fRegion'), fDist: $('fDist'), fElev: $('fElev'), fDuration: $('fDuration'),
+    diffSeg: $('diffSeg'), themeSwatches: $('themeSwatches'), peakPreview: $('peakPreview'),
+    fReview: $('fReview'), fMemo: $('fMemo'),
+    fPhoto: $('fPhoto'), photoName: $('photoName'), photoDel: $('photoDel'), photoErr: $('photoErr'),
+    formErr: $('formErr'), hikeFoot: $('hikeFoot'), deleteBtn: $('deleteBtn'), saveBtn: $('saveBtn'),
+    deleteConfirm: $('deleteConfirm'), deleteCancel: $('deleteCancel'), deleteYes: $('deleteYes'),
+    goalClose: $('goalClose'), goalYears: $('goalYears'), goalMinus: $('goalMinus'), goalPlus: $('goalPlus'),
+    goalValue: $('goalValue'), goalPresets: $('goalPresets'), goalCancel: $('goalCancel'), goalSave: $('goalSave'),
+    toast: $('toast')
+  };
+
+  /* ================= Toast ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.hidden = false;
+    requestAnimationFrame(function () { els.toast.classList.add('show'); });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.classList.remove('show');
+      setTimeout(function () { els.toast.hidden = true; }, 220);
+    }, 1800);
+  }
+
+  /* ================= Render: hero ================= */
+  function renderHero() {
+    var done = state.hikes.filter(function (h) { return h.status === 'done'; });
+    var wishCount = state.hikes.filter(function (h) { return h.status === 'wish'; }).length;
+    var years = yearList();
+
+    els.yearSelect.innerHTML = '<option value="all">전체</option>' +
+      years.map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '년</option>'; }).join('');
+    if (selectedYear !== 'all' && years.indexOf(selectedYear) === -1) {
+      selectedYear = years.length ? years[0] : 'all';
+    }
+    els.yearSelect.value = selectedYear;
+
+    var count, goal, label;
+    if (selectedYear === 'all') {
+      count = done.length;
+      goal = years.reduce(function (s, y) { return s + goalOf(y); }, 0);
+      label = '전체 산행';
+    } else {
+      count = done.filter(function (h) { return yearOf(h) === selectedYear; }).length;
+      goal = goalOf(selectedYear);
+      label = (selectedYear === currentYear()) ? '올해 산행' : (selectedYear + '년 산행');
+    }
+
+    var pct = goal > 0 ? Math.round(count / goal * 100) : (count > 0 ? 100 : 0);
+    var shown = Math.max(0, Math.min(100, pct));
+
+    els.heroLabel.textContent = label;
+    els.heroCount.textContent = String(count);
+    els.goalNum.textContent = String(goal);
+    els.progressFill.style.width = shown + '%';
+    els.progressTrack.setAttribute('aria-valuenow', String(shown));
+    els.heroPct.textContent = '목표의 ' + shown + '%';
+    els.heroWish.textContent = '가고 싶은 산 ' + wishCount + '곳';
+  }
+
+  /* ================= Render: tabs ================= */
+  function renderTabs() {
+    var doneCount = state.hikes.filter(function (h) { return h.status === 'done'; }).length;
+    var wishCount = state.hikes.filter(function (h) { return h.status === 'wish'; }).length;
+    els.cntDone.textContent = String(doneCount);
+    els.cntWish.textContent = String(wishCount);
+
+    [['done', els.tabBtnDone], ['wish', els.tabBtnWish], ['stats', els.tabBtnStats]].forEach(function (pair) {
+      var active = tab === pair[0];
+      pair[1].classList.toggle('active', active);
+      pair[1].setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    var showFilter = tab !== 'stats';
+    els.filterBar.hidden = !showFilter;
+
+    if (tab === 'wish') {
+      els.listHint.textContent = (view === 'table')
+        ? '줄을 누르면 기록을 고칠 수 있어요'
+        : '가고 싶은 산을 누르면 기록을 고칠 수 있어요';
+    } else {
+      els.listHint.textContent = (view === 'table')
+        ? '줄을 누르면 기록을 고칠 수 있어요'
+        : '산을 누르면 기록을 볼 수 있어요';
+    }
+
+    els.viewTableBtn.classList.toggle('active', view === 'table');
+    els.viewCardBtn.classList.toggle('active', view === 'card');
+    els.viewListBtn.classList.toggle('active', view === 'list');
+    els.viewTableBtn.setAttribute('aria-pressed', view === 'table' ? 'true' : 'false');
+    els.viewCardBtn.setAttribute('aria-pressed', view === 'card' ? 'true' : 'false');
+    els.viewListBtn.setAttribute('aria-pressed', view === 'list' ? 'true' : 'false');
+  }
+
+  /* ================= Render: shared pieces ================= */
+  function emptyHTML(icon, title, desc) {
+    return '<div class="empty"><div class="big" aria-hidden="true">' + icon + '</div>' +
+      '<h4>' + title + '</h4><p>' + desc + '</p></div>';
+  }
+
+  function sortBtnHTML() {
+    var asc = sortDir === 'asc';
+    return '<button type="button" class="sort-btn" data-act="sort-toggle" aria-label="' +
+      (asc ? '지금 오래된순, 눌러서 최신순으로 바꾸기' : '지금 최신순, 눌러서 오래된순으로 바꾸기') + '">' +
+      (asc ? '오래된순 ↑' : '최신순 ↓') + '</button>';
+  }
+
+  function yearToolsHTML(count, showSort) {
+    return '<div class="year-tools"><span>' + count + '곳</span>' + (showSort === false ? '' : sortBtnHTML()) + '</div>';
+  }
+
+  function tableShellHTML(title, count, bodyHTML, showSort) {
+    return '<section class="year-block"><div class="panel-card">' +
+      '<div class="year-head"><h3>' + esc(title) + '</h3>' + yearToolsHTML(count, showSort) + '</div>' +
+      '<div class="table-wrap"><table class="hike-table">' +
+        '<thead><tr>' +
+          '<th class="c-no">횟수</th>' +
+          '<th class="c-date">날짜</th>' +
+          '<th class="c-leader">산행대장</th>' +
+          '<th class="c-place">산행지</th>' +
+          '<th class="c-note">비고</th>' +
+        '</tr></thead>' +
+        '<tbody>' + bodyHTML + '</tbody>' +
+      '</table></div></div></section>';
+  }
+
+  function tableEmptyRowHTML(icon, main, sub, showAdd) {
+    return '<tr class="table-empty-row"><td colspan="5"><div class="table-empty">' +
+      '<div class="big" aria-hidden="true">' + icon + '</div>' +
+      '<p class="te-main">' + main + '</p>' +
+      '<p>' + sub + '</p>' +
+      (showAdd ? '<button type="button" class="empty-add-btn" data-act="add-empty">＋ 산행 추가하기</button>' : '') +
+      '</div></td></tr>';
+  }
+
+  function tableHTML(items, seqMap) {
+    return items.map(function (h) {
+      var seq = (seqMap && seqMap[h.id]) ? String(seqMap[h.id]) : '';
+      var dateText = (h.status === 'done') ? fmtDateDot(h.date) : '';
+      var seqCell = seq ? esc(seq) : '<span class="cell-empty">—</span>';
+      var dateCell = dateText ? esc(dateText) : '<span class="cell-empty">—</span>';
+      var leaderCell = h.leader ? esc(h.leader) : '<span class="cell-empty">—</span>';
+      var noteCell = h.noteTag
+        ? '<span class="note-pill note-' + noteClass(h.noteTag) + '">' + esc(h.noteTag) + '</span>'
+        : '<span class="cell-empty">—</span>';
+      return '<tr data-id="' + esc(h.id) + '" tabindex="0" role="button" title="눌러서 기록 보기·수정" aria-label="' +
+          esc(h.name) + (h.leader ? ', 산행대장 ' + esc(h.leader) : '') + ' 기록 보기·수정">' +
+        '<td class="c-no">' + seqCell + '</td>' +
+        '<td class="c-date">' + dateCell + '</td>' +
+        '<td class="c-leader">' + leaderCell + '</td>' +
+        '<td class="c-place" title="' + esc(h.name) + '">' + esc(h.name) + '</td>' +
+        '<td class="c-note">' + noteCell + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function cardGridHTML(items) {
+    return '<div class="peak-grid">' + items.map(function (h) {
+      var sub;
+      if (h.status === 'wish') {
+        sub = h.noteTag || '가고 싶은 산';
+      } else {
+        sub = [fmtDateShort(h.date), h.noteTag].filter(Boolean).join(' · ');
+      }
+      return '<button class="peak-card" type="button" data-id="' + esc(h.id) + '" title="눌러서 기록 보기·수정" aria-label="' + esc(h.name) + ' 기록 보기·수정">' +
+        peakHTML(h) +
+        '<span class="peak-name">' + esc(h.name) + '</span>' +
+        (sub ? '<span class="peak-sub">' + esc(sub) + '</span>' : '') +
+        '</button>';
+    }).join('') + '</div>';
+  }
+
+  function listHTML(items) {
+    return '<div class="list-group">' + items.map(function (h) {
+      var subParts = [];
+      if (h.region) subParts.push(h.region);
+      if (h.status === 'done') { var d = fmtDate(h.date); if (d) subParts.push(d); }
+      var sub = subParts.join(' · ');
+      var badges = '';
+      if (h.leader) badges += '<span class="badge leader">산행대장 ' + esc(h.leader) + '</span>';
+      if (typeof h.elev === 'number') badges += '<span class="badge">' + esc(fmtElev(h.elev)) + '</span>';
+      if (typeof h.dist === 'number') badges += '<span class="badge">' + esc(fmtDist(h.dist)) + '</span>';
+      if (h.duration) badges += '<span class="badge muted">⏱ ' + esc(h.duration) + '</span>';
+      badges += '<span class="badge diff-' + diffClass(h.difficulty) + '">난이도 ' + esc(h.difficulty) + '</span>';
+      if (h.noteTag) badges += '<span class="note-pill note-' + noteClass(h.noteTag) + '">' + esc(h.noteTag) + '</span>';
+      if (h.status === 'wish') badges += '<span class="badge wish">가고 싶은 산</span>';
+      var preview = h.review || h.memo || '';
+      return '<button class="row" type="button" data-id="' + esc(h.id) + '" title="눌러서 기록 보기·수정" aria-label="' + esc(h.name) + ' 기록 보기·수정">' +
+        '<span class="row-cover">' + peakHTML(h, 'mini') + '</span>' +
+        '<span class="row-main">' +
+          '<span class="row-title">' + esc(h.name) + '</span>' +
+          (sub ? '<span class="row-sub">' + esc(sub) + '</span>' : '') +
+          (preview ? '<span class="row-review">' + esc(preview) + '</span>' : '') +
+          '<span class="row-badges">' + badges + '</span>' +
+        '</span>' +
+        '<span class="row-chev" aria-hidden="true">✎</span>' +
+        '</button>';
+    }).join('') + '</div>';
+  }
+
+  /* ================= Render: 완등 ================= */
+  function renderDone() {
+    var q = query.trim().toLowerCase();
+    var done = state.hikes.filter(function (h) { return h.status === 'done'; });
+    var list = done.filter(function (h) {
+      return (selectedYear === 'all' || yearOf(h) === selectedYear) && matches(h, q);
+    });
+
+    if (!list.length) {
+      if (view === 'table') {
+        if (q) {
+          return tableShellHTML('검색 결과', 0, tableEmptyRowHTML('🔍', '찾는 기록이 없어요', '‘' + esc(query.trim()) + '’에 맞는 산행을 찾지 못했어요.', false), false);
+        }
+        if (done.length) {
+          var yTitle = (selectedYear === 'all') ? '전체' : (selectedYear + '년');
+          return tableShellHTML(yTitle, 0, tableEmptyRowHTML('⛰️', '이 해에는 기록이 없어요.', '＋ 산행 추가하기로 산행을 등록하거나 다른 연도를 골라 보세요.', true), false);
+        }
+        return tableShellHTML('산행 기록', 0, tableEmptyRowHTML('⛰️', '아직 기록이 없어요.', '＋ 산행 추가하기로 첫 산행을 등록해 보세요.', true), false);
+      }
+      if (q) {
+        return emptyHTML('🔍', '찾는 산이 없어요', '‘' + esc(query.trim()) + '’에 맞는 산을 찾지 못했어요.');
+      }
+      return emptyHTML('⛰️', '아직 기록이 없어요', '＋ 산행 추가하기로 첫 산행을 등록해 보세요.');
+    }
+
+    var map = {};
+    list.forEach(function (h) {
+      var y = yearOf(h);
+      if (!map[y]) map[y] = [];
+      map[y].push(h);
+    });
+    var years = Object.keys(map).sort(function (a, b) {
+      return (sortDir === 'asc') ? (Number(a) - Number(b)) : (Number(b) - Number(a));
+    });
+
+    if (view === 'table') {
+      var seqByYear = buildSeqByYear(done);
+      return years.map(function (y) {
+        var items = sortDone(map[y]);
+        return tableShellHTML(y + '년', items.length, tableHTML(items, seqByYear[y]), true);
+      }).join('');
+    }
+
+    return years.map(function (y) {
+      var items = sortDone(map[y]);
+      return '<section class="year-block"><div class="panel-card">' +
+        '<div class="year-head"><h3>' + esc(y) + '년</h3>' + yearToolsHTML(items.length, true) + '</div>' +
+        (view === 'card' ? cardGridHTML(items) : listHTML(items)) +
+        '</div></section>';
+    }).join('');
+  }
+
+  /* ================= Render: 가고 싶은 산 ================= */
+  function renderWish() {
+    var q = query.trim().toLowerCase();
+    var list = sortWish(state.hikes.filter(function (h) { return h.status === 'wish'; })
+      .filter(function (h) { return matches(h, q); }));
+
+    if (!list.length) {
+      if (view === 'table') {
+        if (q) {
+          return tableShellHTML('검색 결과', 0, tableEmptyRowHTML('🔍', '찾는 기록이 없어요', '‘' + esc(query.trim()) + '’에 맞는 산을 찾지 못했어요.', false), false);
+        }
+        return tableShellHTML('가고 싶은 산', 0, tableEmptyRowHTML('🧭', '가고 싶은 산이 없어요.', '＋ 산행 추가하기에서 ‘가고 싶은 산’을 골라 담아 보세요.', true), false);
+      }
+      if (q) {
+        return emptyHTML('🔍', '찾는 산이 없어요', '‘' + esc(query.trim()) + '’에 맞는 산을 찾지 못했어요.');
+      }
+      return emptyHTML('🧭', '가고 싶은 산이 없어요', '＋ 산행 추가하기에서 ‘가고 싶은 산’을 골라 담아 보세요.');
+    }
+
+    if (view === 'table') {
+      return tableShellHTML('가고 싶은 산', list.length, tableHTML(list, null), true);
+    }
+
+    return '<section class="year-block"><div class="panel-card">' +
+      '<div class="year-head"><h3>가고 싶은 산</h3>' + yearToolsHTML(list.length, true) + '</div>' +
+      (view === 'card' ? cardGridHTML(list) : listHTML(list)) +
+      '</div></section>';
+  }
+
+  /* ================= Render: 통계 ================= */
+  function renderStats() {
+    var done = state.hikes.filter(function (h) { return h.status === 'done'; });
+    var isAll = selectedYear === 'all';
+    var scopeLabel = isAll ? '전체' : (selectedYear + '년');
+    var scopeDone = isAll ? done : done.filter(function (h) { return yearOf(h) === selectedYear; });
+
+    var distSum = scopeDone.reduce(function (s, h) {
+      return s + (typeof h.dist === 'number' && isFinite(h.dist) ? h.dist : 0);
+    }, 0);
+    var maxElev = scopeDone.reduce(function (m, h) {
+      return (typeof h.elev === 'number' && isFinite(h.elev) && h.elev > m) ? h.elev : m;
+    }, 0);
+    var recordCount = scopeDone.filter(function (h) {
+      return (h.review && h.review.trim()) || (h.memo && h.memo.trim());
+    }).length;
+
+    var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var chartHikes = isAll ? done : done.filter(function (h) { return yearOf(h) === selectedYear; });
+    chartHikes.forEach(function (h) {
+      var m = Number((h.date || '').slice(5, 7));
+      if (m >= 1 && m <= 12) counts[m - 1]++;
+    });
+    var maxCount = Math.max.apply(null, counts);
+    var scaleMax = Math.max(1, maxCount);
+    var thisMonth = new Date().getMonth();
+    var highlightNow = (isAll || selectedYear === currentYear());
+
+    var bars = counts.map(function (c, i) {
+      var h = c === 0 ? 0 : Math.max(8, Math.round(c / scaleMax * 100));
+      var isNow = highlightNow && i === thisMonth;
+      return '<div class="bar-col">' +
+        '<div class="bar-val">' + (c > 0 ? c : '') + '</div>' +
+        '<div class="bar-track"><div class="bar' + (isNow ? ' now' : '') + '" style="height:' + h + '%"></div></div>' +
+        '<div class="bar-m">' + (i + 1) + '월</div>' +
+        '</div>';
+    }).join('');
+
+    var chartTitle = isAll ? '전체 월별 산행' : (esc(selectedYear) + '년 월별 산행');
+    var chartNote = maxCount === 0 ? '<div class="chart-note">이 기간에 기록된 산행이 없어요.</div>' : '';
+
+    /* 산행대장별 산행 횟수 */
+    var leaderCounts = {};
+    scopeDone.forEach(function (h) {
+      var key = (h.leader || '').trim() || '이름 없음';
+      leaderCounts[key] = (leaderCounts[key] || 0) + 1;
+    });
+    var leaderRows = Object.keys(leaderCounts).map(function (k) {
+      return { name: k, count: leaderCounts[k] };
+    }).sort(function (a, b) {
+      return (b.count - a.count) || a.name.localeCompare(b.name, 'ko');
+    });
+    var maxLeader = leaderRows.length ? leaderRows[0].count : 0;
+    var leaderHTML = leaderRows.length
+      ? '<div class="leader-list">' + leaderRows.map(function (r, i) {
+          var w = Math.round(r.count / maxLeader * 100);
+          return '<div class="leader-row">' +
+            '<span class="leader-rank' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
+            '<span class="leader-name" title="' + esc(r.name) + '">' + esc(r.name) + '</span>' +
+            '<span class="leader-bar-track"><span class="leader-bar" style="width:' + w + '%"></span></span>' +
+            '<span class="leader-count">' + r.count + '회</span>' +
+            '</div>';
+        }).join('') + '</div>'
+      : '<div class="chart-note">아직 산행대장 기록이 없어요.</div>';
+
+    var clearArea = clearAsk
+      ? '<div class="restore-confirm"><p>모든 기록을 지울까요?<br>이 브라우저에 저장된 산행 기록이 모두 사라져요.</p>' +
+        '<div class="acts"><button type="button" class="btn btn-ghost sm" data-act="clear-no">취소</button>' +
+        '<button type="button" class="btn btn-danger-solid sm" data-act="clear-yes">초기화</button></div></div>'
+      : '<button type="button" class="restore-btn" data-act="clear-ask">기록 전체 초기화</button>';
+
+    var elevText = maxElev > 0 ? (Math.round(maxElev).toLocaleString('ko-KR') + '<span class="u">m</span>') : '—';
+
+    return '<section class="year-block"><div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">전체 누적 산행</div><div class="stat-value">' + done.length + '<span class="u">회</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">' + esc(scopeLabel) + ' 누적 거리</div><div class="stat-value">' + fmtSum(distSum) + '<span class="u">km</span></div></div>' +
+        '<div class="stat-card"><div class="stat-label">최고 고도</div><div class="stat-value">' + elevText + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">남긴 기록·후기</div><div class="stat-value">' + recordCount + '<span class="u">건</span></div></div>' +
+      '</div></section>' +
+      '<section class="year-block"><div class="chart-card">' +
+        '<div class="chart-head"><h3>' + chartTitle + '</h3><span>최대 ' + maxCount + '회</span></div>' +
+        '<div class="chart" role="img" aria-label="' + esc((isAll ? '전체' : selectedYear + '년') + ' 월별 산행 횟수 막대그래프') + '">' + bars + '</div>' +
+        chartNote +
+      '</div></section>' +
+      '<section class="year-block"><div class="chart-card">' +
+        '<div class="chart-head"><h3>산행대장별 산행 횟수</h3><span>' + esc(scopeLabel) + '</span></div>' +
+        leaderHTML +
+      '</div></section>' +
+      '<div class="restore-zone">' + clearArea +
+        '<p class="foot-note">친구 공유용 샘플 · 내 기록은 이 브라우저에만 저장돼요</p>' +
+      '</div>';
+  }
+
+  function renderContent() {
+    if (tab === 'stats') {
+      els.content.innerHTML = renderStats();
+    } else if (tab === 'wish') {
+      els.content.innerHTML = renderWish();
+    } else {
+      els.content.innerHTML = renderDone();
+    }
+  }
+
+  function render() {
+    renderHero();
+    renderTabs();
+    renderContent();
+  }
+
+  /* ================= Hike sheet ================= */
+  var editingId = null;
+  var formStatus = 'done';
+  var formDiff = '중';
+  var formTheme = 'spring';
+  var formPhoto = null;
+
+  function buildSwatches() {
+    els.themeSwatches.innerHTML = THEMES.map(function (t) {
+      return '<button type="button" class="swatch" data-theme="' + t.id + '" title="' + esc(t.name) + '" aria-label="' + esc(t.name) + ' 테마" ' +
+        'style="--sky1:' + t.sky1 + ';--sky2:' + t.sky2 + ';--hill-front:' + t.front + ';--ink:' + t.ink + '"></button>';
+    }).join('');
+  }
+
+  function syncNoteChips() {
+    var cur = els.fNote.value.trim();
+    Array.prototype.forEach.call(els.noteChips.querySelectorAll('button[data-note]'), function (btn) {
+      var on = btn.getAttribute('data-note') === cur;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function updatePreview() {
+    var fake = {
+      name: els.fName.value.trim() || '산 이름',
+      region: els.fRegion.value.trim(),
+      elev: numOrNull(els.fElev.value),
+      theme: formTheme,
+      photo: formPhoto,
+      status: formStatus
+    };
+    els.peakPreview.innerHTML = peakHTML(fake, 'mini');
+  }
+
+  function syncForm() {
+    Array.prototype.forEach.call(els.statusSeg.querySelectorAll('button'), function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-status') === formStatus);
+    });
+    els.dateField.hidden = (formStatus !== 'done');
+
+    Array.prototype.forEach.call(els.diffSeg.querySelectorAll('button'), function (btn) {
+      var on = btn.getAttribute('data-diff') === formDiff;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    Array.prototype.forEach.call(els.themeSwatches.querySelectorAll('.swatch'), function (sw) {
+      var on = sw.getAttribute('data-theme') === formTheme;
+      sw.classList.toggle('selected', on);
+      sw.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    syncNoteChips();
+
+    if (formPhoto) {
+      els.photoName.textContent = '사진이 카드에 실제 사진으로 보여요';
+      els.photoDel.hidden = false;
+      els.photoName.hidden = true;
+    } else {
+      els.photoName.textContent = '사진을 올리면 카드에 실제 사진으로 보여요';
+      els.photoDel.hidden = true;
+      els.photoName.hidden = false;
+    }
+    updatePreview();
+  }
+
+  function clearFormErrors() {
+    els.formErr.hidden = true;
+    els.formErr.textContent = '';
+    els.fNameErr.hidden = true;
+    els.fName.classList.remove('err');
+    els.photoErr.hidden = true;
+    els.photoErr.textContent = '';
+  }
+
+  function openHikeSheet(id) {
+    editingId = id || null;
+    clearFormErrors();
+    pendingDeleteUI(false);
+
+    if (editingId) {
+      var h = getHike(editingId);
+      if (!h) { editingId = null; openHikeSheet(null); return; }
+      formStatus = h.status;
+      formDiff = h.difficulty || '중';
+      formTheme = h.theme || 'spring';
+      formPhoto = h.photo || null;
+      els.fName.value = h.name || '';
+      els.fLeader.value = h.leader || '';
+      els.fNote.value = h.noteTag || '';
+      els.fRegion.value = h.region || '';
+      els.fDate.value = h.date || todayISO();
+      els.fDist.value = (typeof h.dist === 'number') ? String(h.dist) : '';
+      els.fElev.value = (typeof h.elev === 'number') ? String(h.elev) : '';
+      els.fDuration.value = h.duration || '';
+      els.fReview.value = h.review || '';
+      els.fMemo.value = h.memo || '';
+      els.hikeSheetTitle.textContent = '산행 정보 수정';
+      els.deleteBtn.hidden = false;
+    } else {
+      formStatus = 'done';
+      formDiff = '중';
+      formTheme = 'spring';
+      formPhoto = null;
+      els.fName.value = '';
+      els.fLeader.value = '';
+      els.fNote.value = '';
+      els.fRegion.value = '';
+      els.fDate.value = todayISO();
+      els.fDist.value = '';
+      els.fElev.value = '';
+      els.fDuration.value = '';
+      els.fReview.value = '';
+      els.fMemo.value = '';
+      els.hikeSheetTitle.textContent = '산행 추가하기';
+      els.deleteBtn.hidden = true;
+    }
+
+    syncForm();
+    showOverlay(els.hikeSheet);
+    setTimeout(function () {
+      try { els.fName.focus({ preventScroll: true }); } catch (e) { els.fName.focus(); }
+    }, 60);
+  }
+
+  function showOverlay(sheet) {
+    els.hikeSheet.hidden = true;
+    els.goalSheet.hidden = true;
+    sheet.hidden = false;
+    els.overlay.hidden = false;
+    document.body.classList.add('no-scroll');
+    sheet.scrollTop = 0;
+  }
+
+  function closeOverlay() {
+    els.overlay.hidden = true;
+    els.hikeSheet.hidden = true;
+    els.goalSheet.hidden = true;
+    document.body.classList.remove('no-scroll');
+    editingId = null;
+    pendingDeleteUI(false);
+  }
+
+  function pendingDeleteUI(on) {
+    if (on) {
+      els.hikeFoot.hidden = true;
+      els.deleteConfirm.hidden = false;
+    } else {
+      els.hikeFoot.hidden = false;
+      els.deleteConfirm.hidden = true;
+    }
+  }
+
+  /* ----- photo handling ----- */
+  function handlePhotoFile(file) {
+    els.photoErr.hidden = true;
+    els.photoErr.textContent = '';
+    els.formErr.hidden = true;
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) {
+      els.photoErr.textContent = '사진 파일(이미지)만 올릴 수 있어요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      els.photoErr.textContent = '사진이 너무 커요. 30MB 이하 사진을 올려 주세요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    var url;
+    try { url = URL.createObjectURL(file); } catch (e) { url = null; }
+    if (!url) {
+      els.photoErr.textContent = '사진을 불러오지 못했어요.';
+      els.photoErr.hidden = false;
+      return;
+    }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var maxSide = 360;
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error('bad size');
+        var scale = Math.min(1, maxSide / w, maxSide / h);
+        var outW = Math.max(1, Math.round(w * scale));
+        var outH = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('no ctx');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.drawImage(img, 0, 0, outW, outH);
+        var data = canvas.toDataURL('image/jpeg', 0.82);
+        if (!data || data.length > 420000) throw new Error('too big');
+        formPhoto = data;
+        syncForm();
+      } catch (err) {
+        els.photoErr.textContent = '사진을 줄이지 못했어요. 다른 사진으로 올려 주세요.';
+        els.photoErr.hidden = false;
+      }
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+    };
+    img.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e2) {}
+      els.photoErr.textContent = '이 사진은 읽을 수 없어요. 다른 사진으로 올려 주세요.';
+      els.photoErr.hidden = false;
+    };
+    img.src = url;
+  }
+
+  /* ----- save / delete ----- */
+  function parseNumValue(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { empty: true, value: null };
+    var n = Number(s.replace(',', '.'));
+    if (!isFinite(n) || n < 0) return { empty: false, value: null };
+    return { empty: false, value: n };
+  }
+
+  function saveHike() {
+    clearFormErrors();
+    var name = els.fName.value.trim();
+    if (!name) {
+      els.fName.classList.add('err');
+      els.fNameErr.hidden = false;
+      try { els.fName.focus(); } catch (e) {}
+      return;
+    }
+
+    var distRes = parseNumValue(els.fDist.value);
+    var elevRes = parseNumValue(els.fElev.value);
+    if ((!distRes.empty && distRes.value === null) || (!elevRes.empty && elevRes.value === null)) {
+      els.formErr.textContent = '거리와 고도는 0 이상의 숫자로 적어 주세요.';
+      els.formErr.hidden = false;
+      return;
+    }
+    var dist = (distRes.value === null) ? null : Math.round(distRes.value * 10) / 10;
+    var elev = (elevRes.value === null) ? null : Math.round(elevRes.value);
+
+    var snapshot = JSON.stringify(state);
+    var status = formStatus;
+    var date = (status === 'done') ? (els.fDate.value || todayISO()) : '';
+    var now = Date.now();
+    var payload = {
+      status: status,
+      name: name,
+      leader: els.fLeader.value.trim(),
+      noteTag: els.fNote.value.trim(),
+      region: els.fRegion.value.trim(),
+      date: date,
+      dist: dist,
+      elev: elev,
+      duration: els.fDuration.value.trim(),
+      difficulty: formDiff,
+      theme: formTheme,
+      review: els.fReview.value.trim(),
+      memo: els.fMemo.value.trim(),
+      photo: formPhoto || null,
+      updatedAt: now
+    };
+    var prevStatus = null;
+
+    if (editingId) {
+      var h = getHike(editingId);
+      if (!h) { closeOverlay(); render(); return; }
+      prevStatus = h.status;
+      Object.keys(payload).forEach(function (k) { h[k] = payload[k]; });
+    } else {
+      payload.id = makeId();
+      payload.addedAt = now;
+      state.hikes.unshift(payload);
+    }
+
+    if (!saveState()) {
+      state = JSON.parse(snapshot);
+      els.formErr.textContent = storageOK
+        ? '브라우저 저장 공간이 부족해 저장하지 못했어요. 사진을 빼거나 다른 사진으로 바꿔 다시 시도해 주세요.'
+        : '';
+      els.formErr.hidden = false;
+      return;
+    }
+
+    var wasEdit = !!editingId;
+    closeOverlay();
+    clearAsk = false;
+    if (!wasEdit) {
+      /* 새로 담은 산이 바로 보이도록 그 해 · 그 탭으로 옮겨 준다 */
+      if (status === 'done' && date) {
+        selectedYear = date.slice(0, 4);
+        tab = 'done';
+      } else if (status === 'wish') {
+        tab = 'wish';
+      }
+    } else if (status === 'done' && date && tab === 'done' && selectedYear !== 'all' && selectedYear !== date.slice(0, 4)) {
+      /* 해를 바꿔 고쳤으면 그 해의 목록으로 옮겨 보여 준다 */
+      selectedYear = date.slice(0, 4);
+    }
+    render();
+    var msg;
+    if (wasEdit) {
+      if (prevStatus !== status) msg = (status === 'wish') ? '가고 싶은 산으로 옮겼어요' : '완등으로 옮겼어요';
+      else msg = '기록을 고쳤어요';
+    } else {
+      msg = (status === 'wish') ? '가고 싶은 산에 담았어요' : '산행 기록을 저장했어요';
+    }
+    toast(msg);
+  }
+
+  function confirmDeleteHike() {
+    if (!editingId) return;
+    var snapshot = JSON.stringify(state);
+    state.hikes = state.hikes.filter(function (h) { return h.id !== editingId; });
+    if (!saveState()) {
+      state = JSON.parse(snapshot);
+      pendingDeleteUI(false);
+      els.formErr.textContent = '저장하지 못해 지우지 않았어요. 잠시 뒤 다시 시도해 주세요.';
+      els.formErr.hidden = false;
+      return;
+    }
+    closeOverlay();
+    render();
+    toast('기록에서 지웠어요');
+  }
+
+  /* ================= Goal sheet ================= */
+  var goalYear = currentYear();
+  var goalDraft = 12;
+  var GOAL_PRESETS = [6, 12, 24, 52];
+
+  function renderGoalSheet() {
+    var years = yearList();
+    if (years.indexOf(goalYear) === -1) goalYear = years[0] || currentYear();
+
+    els.goalYears.innerHTML = years.map(function (y) {
+      return '<button type="button" data-goal-year="' + esc(y) + '" class="' + (y === goalYear ? 'active' : '') + '">' + esc(y) + '년</button>';
+    }).join('');
+
+    els.goalValue.textContent = String(goalDraft);
+
+    els.goalPresets.innerHTML = GOAL_PRESETS.map(function (n) {
+      return '<button type="button" data-preset="' + n + '" class="' + (n === goalDraft ? 'active' : '') + '">' + n + '회</button>';
+    }).join('');
+  }
+
+  function openGoalSheet() {
+    goalYear = (selectedYear === 'all') ? latestYear() : selectedYear;
+    goalDraft = goalOf(goalYear);
+    renderGoalSheet();
+    showOverlay(els.goalSheet);
+  }
+
+  function setGoalDraft(n) {
+    n = Math.max(0, Math.min(999, Math.round(n)));
+    goalDraft = n;
+    renderGoalSheet();
+  }
+
+  function saveGoal() {
+    state.goals[goalYear] = goalDraft;
+    if (!saveState()) {
+      toast('저장하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+    closeOverlay();
+    render();
+    toast(goalYear + '년 목표를 ' + goalDraft + '회로 정했어요');
+  }
+
+  /* ================= Events ================= */
+  els.yearSelect.addEventListener('change', function () {
+    selectedYear = els.yearSelect.value;
+    clearAsk = false;
+    render();
+  });
+
+  els.goalBtn.addEventListener('click', openGoalSheet);
+  els.addBtn.addEventListener('click', function () { openHikeSheet(null); });
+
+  els.tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-tab]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-tab');
+    if (next === tab) return;
+    tab = next;
+    clearAsk = false;
+    render();
+  });
+
+  els.searchInput.addEventListener('input', function () {
+    query = els.searchInput.value || '';
+    renderContent();
+  });
+
+  document.querySelector('.viewtoggle').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-view]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-view');
+    if (next === view) return;
+    view = next;
+    renderTabs();
+    renderContent();
+  });
+
+  /* content delegation: table rows / peak tiles / rows / sort / clear / add */
+  els.content.addEventListener('click', function (e) {
+    var actEl = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (actEl) {
+      var act = actEl.getAttribute('data-act');
+      if (act === 'sort-toggle') {
+        sortDir = (sortDir === 'desc') ? 'asc' : 'desc';
+        renderContent();
+      } else if (act === 'add-empty') {
+        openHikeSheet(null);
+      } else if (act === 'clear-ask') {
+        clearAsk = true;
+        renderContent();
+      } else if (act === 'clear-no') {
+        clearAsk = false;
+        renderContent();
+      } else if (act === 'clear-yes') {
+        state = emptyState();
+        clearAsk = false;
+        if (!saveState()) {
+          toast('저장하지 못했어요. 다시 시도해 주세요.');
+        } else {
+          var ys = yearList();
+          if (selectedYear !== 'all' && ys.indexOf(selectedYear) === -1) selectedYear = ys[0] || currentYear();
+          render();
+          toast('모든 기록을 지웠어요');
+        }
+      }
+      return;
+    }
+    var hikeEl = e.target.closest ? e.target.closest('[data-id]') : null;
+    if (hikeEl) {
+      var id = hikeEl.getAttribute('data-id');
+      if (id) openHikeSheet(id);
+    }
+  });
+
+  /* keyboard: table rows are focusable and open on Enter / Space */
+  els.content.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var row = e.target.closest ? e.target.closest('tr[data-id]') : null;
+    if (!row) return;
+    if (e.target.closest && e.target.closest('button')) return;
+    e.preventDefault();
+    var id = row.getAttribute('data-id');
+    if (id) openHikeSheet(id);
+  });
+
+  /* ----- hike sheet events ----- */
+  els.hikeClose.addEventListener('click', closeOverlay);
+
+  els.statusSeg.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-status]') : null;
+    if (!btn) return;
+    var next = btn.getAttribute('data-status');
+    if (next === formStatus) return;
+    formStatus = next;
+    if (next === 'done' && !els.fDate.value) els.fDate.value = todayISO();
+    syncForm();
+  });
+
+  els.diffSeg.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-diff]') : null;
+    if (!btn) return;
+    formDiff = btn.getAttribute('data-diff');
+    syncForm();
+  });
+
+  els.themeSwatches.addEventListener('click', function (e) {
+    var sw = e.target.closest ? e.target.closest('.swatch') : null;
+    if (!sw) return;
+    formTheme = sw.getAttribute('data-theme');
+    syncForm();
+  });
+
+  els.noteChips.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-note]') : null;
+    if (!btn) return;
+    var val = btn.getAttribute('data-note');
+    els.fNote.value = (els.fNote.value.trim() === val) ? '' : val;
+    syncNoteChips();
+  });
+
+  els.fNote.addEventListener('input', syncNoteChips);
+
+  els.fName.addEventListener('input', function () {
+    if (els.fName.value.trim()) {
+      els.fName.classList.remove('err');
+      els.fNameErr.hidden = true;
+    }
+    updatePreview();
+  });
+  els.fRegion.addEventListener('input', updatePreview);
+  els.fElev.addEventListener('input', updatePreview);
+
+  els.fPhoto.addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    try { e.target.value = ''; } catch (err) {}
+    handlePhotoFile(file);
+  });
+
+  els.photoDel.addEventListener('click', function () {
+    formPhoto = null;
+    els.photoErr.hidden = true;
+    syncForm();
+  });
+
+  els.hikeForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    saveHike();
+  });
+
+  els.deleteBtn.addEventListener('click', function () {
+    pendingDeleteUI(true);
+  });
+  els.deleteCancel.addEventListener('click', function () {
+    pendingDeleteUI(false);
+  });
+  els.deleteYes.addEventListener('click', confirmDeleteHike);
+
+  /* ----- goal sheet events ----- */
+  els.goalClose.addEventListener('click', closeOverlay);
+  els.goalCancel.addEventListener('click', closeOverlay);
+  els.goalSave.addEventListener('click', saveGoal);
+  els.goalMinus.addEventListener('click', function () { setGoalDraft(goalDraft - 1); });
+  els.goalPlus.addEventListener('click', function () { setGoalDraft(goalDraft + 1); });
+
+  els.goalYears.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-goal-year]') : null;
+    if (!btn) return;
+    goalYear = btn.getAttribute('data-goal-year');
+    goalDraft = goalOf(goalYear);
+    renderGoalSheet();
+  });
+
+  els.goalPresets.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-preset]') : null;
+    if (!btn) return;
+    setGoalDraft(parseInt(btn.getAttribute('data-preset'), 10) || 0);
+  });
+
+  /* overlay backdrop + Escape */
+  els.overlay.addEventListener('click', function (e) {
+    if (e.target === els.overlay) closeOverlay();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !els.overlay.hidden) closeOverlay();
+  });
+
+  /* ================= Init ================= */
+  buildSwatches();
+  render();
+})();
+</script>
+</body>
+</html>
