@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1B0F14">
+<title>내 드라마 기록장</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+   이 페이지가 될 수 있는 것 세 가지 (재료도 색도 서로 다르게)
+   1) 동네 비디오 대여점 회원 수첩 — 크림색 종이에 파란 잉크 도장, 밝은 낮의 기록장.
+   2) 자정의 심야 상영관 티켓 스텁 — 짙은 버건디·차콜 벨벳 바탕에 웜 골드 활자,
+      카드마다 뜯는 선(천공)과 반원 홈이 파인 티켓 조각.
+   3) 필름 릴 스트립 — 새까만 필름에 앰버빛 프레임과 퍼포레이션, 영화 그 자체의 질감.
+
+   고른 것: 2) 심야 상영관의 '시네마 로그' 티켓 스텁.
+   밤에 드라마를 한 화씩 보고 대사를 적어 두는 장면에 가장 맞고, 어두운 바탕 위
+   크림·웜 골드 글씨라 나이 들어도 눈이 편하다.
+
+   바탕: 미드나잇 버건디 #1B0F14 (맨 위에 영사기 빛처럼 따뜻한 금빛이 번지고,
+        맨 아래는 붉은 극장 커튼 그림자). 티켓 카드 #271821, 크림 글씨 #F5EAD9,
+        웜 골드 #F0C472. 본문은 Pretendard, 제목과 명대사는 Hahmlet.
+
+   배치: 맨 위 상영관 간판(제목 + 요약 숫자 세 칸), 그 아래 화면에 붙는 탭 네 칸
+        (보는 중 · 보고 싶음 · 다 봄 · 명대사), 그 밑으로 티켓 스텁 카드가
+        한 장씩 세로로 쌓인다. 넓은 화면에서는 티켓이 두 줄로 펼쳐진다.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: dark;
+  --ground:#1B0F14;
+  --deep:#120A0E;
+  --card:#271821;
+  --card-hi:#33212B;
+  --ink:#F5EAD9;
+  --ink-soft:#DAC9B7;
+  --muted:#B7A491;
+  --faint:#A08E7B;
+  --gold:#F0C472;
+  --gold-hi:#F6D28A;
+  --gold-lo:#D89F4B;
+  --gold-ink:#2A1A0D;
+  --line:rgba(240,196,114,.26);
+  --line-soft:rgba(240,196,114,.13);
+  --danger:#FFA8A4;
+  --danger-bg:#A63B41;
+  --danger-ink:#FFF3EE;
+  --serif:Hahmlet, "Nanum Myeongjo", Georgia, serif;
+  --sans:Pretendard, system-ui, -apple-system, "Noto Sans KR", sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+html{background:var(--ground)}
+body{
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(130% 56% at 50% -8%, rgba(240,196,114,.20), transparent 60%),
+    radial-gradient(100% 42% at 50% 105%, rgba(128,38,56,.30), transparent 72%),
+    var(--ground);
+  background-attachment:fixed;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+body.sheet-open{overflow:hidden}
+[hidden]{display:none !important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,p,figure,blockquote{margin:0}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+.glyph{width:20px;height:20px;flex:none}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (min-width:820px){ .wrap{max-width:1040px} }
+
+/* ── 간판(헤더) ───────────────────────────────────────────── */
+.masthead{padding:20px 0 2px}
+.mast-top{display:flex;align-items:center;gap:12px}
+.pop{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+h1{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:1.74rem;
+  line-height:1.16;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.mast-sub{margin-top:4px;font-size:.9rem;color:var(--muted);line-height:1.4}
+
+.summary{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:linear-gradient(180deg,var(--card-hi),var(--card));
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 12px 28px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,228,186,.07);
+}
+.sum{
+  appearance:none;border:0;background:none;
+  min-height:64px;padding:9px 4px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  position:relative;border-radius:0;
+}
+.sum + .sum::before{
+  content:"";position:absolute;left:0;top:13px;bottom:13px;
+  border-left:1.5px dashed var(--line);
+}
+.sum:active{background:rgba(240,196,114,.08)}
+.sum-n{
+  font-family:var(--serif);font-weight:700;font-size:1.55rem;line-height:1.1;
+  color:var(--gold);font-variant-numeric:tabular-nums;
+}
+.sum-l{font-size:.88rem;color:var(--ink-soft);font-weight:600}
+
+/* ── 탭 (화면에 붙는 필름 칸) ─────────────────────────────── */
+.tabbar{
+  position:sticky;top:0;z-index:30;
+  margin:12px -16px 0;
+  padding:8px 16px;
+  background:linear-gradient(180deg, rgba(27,15,20,.97), rgba(27,15,20,.88));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:4px;border-radius:15px;
+  background:rgba(255,240,220,.05);
+  border:1px solid var(--line-soft);
+}
+.tab{
+  appearance:none;border:0;background:transparent;
+  min-height:52px;padding:4px 2px;border-radius:11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:var(--ink-soft);font-weight:600;font-size:.97rem;line-height:1.25;
+}
+.tab-l{white-space:nowrap}
+.tab-n{font-size:.8rem;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
+.tab.on{
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  color:var(--gold-ink);
+  box-shadow:0 5px 14px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.tab.on .tab-n{opacity:.9}
+.tab:active{transform:translateY(1px)}
+@media (max-width:350px){
+  .tab{font-size:.88rem;min-height:50px}
+}
+
+/* ── 새 드라마 추가 버튼 (빈 티켓 한 장) ───────────────────── */
+.add-btn{
+  width:100%;min-height:52px;margin:14px 0 2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1.5px dashed rgba(240,196,114,.5);border-radius:14px;
+  background:rgba(240,196,114,.06);color:var(--gold);
+  font-weight:700;font-size:1rem;
+}
+.add-btn:active{background:rgba(240,196,114,.15)}
+
+/* ── 티켓 카드 ─────────────────────────────────────────────── */
+.main{padding-bottom:8px}
+.list{display:grid;gap:14px;margin-top:12px}
+@media (min-width:820px){ .list{grid-template-columns:1fr 1fr;align-items:start} }
+
+.ticket{
+  position:relative;
+  background:linear-gradient(180deg, #2B1A23 0%, #24151D 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 16px 12px;
+  overflow:hidden;
+  box-shadow:0 14px 30px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,228,186,.07);
+}
+.t-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.kind{
+  font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--gold);
+  border:1px solid rgba(240,196,114,.55);border-radius:7px;
+  padding:2px 9px;line-height:1.5;
+}
+.chip{
+  font-size:.84rem;font-weight:600;color:var(--ink-soft);
+  background:rgba(255,238,215,.08);border-radius:7px;
+  padding:2px 9px;line-height:1.5;
+}
+.stamp{
+  flex:none;font-family:var(--serif);font-weight:800;font-size:.98rem;letter-spacing:.1em;
+  color:var(--gold);border:2px solid rgba(240,196,114,.8);border-radius:8px;
+  padding:2px 9px 3px;transform:rotate(-7deg);
+  background:rgba(240,196,114,.07);
+  box-shadow:inset 0 0 0 1px rgba(240,196,114,.18);
+}
+.d-title{
+  font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.25;
+  letter-spacing:-.01em;color:var(--ink);margin-top:8px;
+}
+.sub{
+  margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 7px;
+  font-size:.9rem;color:var(--muted);line-height:1.45;
+}
+.sub .tagline{color:var(--gold);font-weight:600}
+.sub .dot{color:var(--faint)}
+
+/* 카드 머리: 포스터 썸네일 + 제목·주연·한 줄 소개 */
+.d-head{display:flex;align-items:flex-start;gap:12px;margin-top:10px}
+.poster-wrap{
+  position:relative;flex:none;width:92px;height:138px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;
+  background:linear-gradient(160deg,#4A2A38,#2A1620 55%,#1E1017);
+  border:1px solid var(--line);
+  box-shadow:0 6px 14px rgba(0,0,0,.38);
+  display:flex;align-items:center;justify-content:center;
+}
+.poster{display:block;width:100%;height:100%;object-fit:cover}
+.poster-fb{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  padding:4px;text-align:center;line-height:1.2;
+  font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:.02em;
+  color:var(--gold);
+}
+.d-head-text{flex:1;min-width:0}
+.d-head-text .d-title{margin-top:0}
+.cast{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:7px}
+.cast-k{
+  flex:none;font-size:.8rem;font-weight:700;line-height:1.5;
+  color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  border-radius:6px;padding:1px 7px 2px;
+}
+.cast-n{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.4}
+
+/* 줄거리·결말(결말은 기본 접힘) */
+.story{
+  margin-top:2px;padding:10px 13px 4px;border-radius:12px;
+  background:rgba(240,196,114,.055);border:1px solid rgba(240,196,114,.17);
+}
+.story-k{font-size:.82rem;font-weight:700;letter-spacing:.03em;color:var(--gold);margin-bottom:3px}
+.plot{font-size:.97rem;line-height:1.62;color:var(--ink-soft)}
+.end-toggle{
+  appearance:none;background:none;border:0;width:100%;min-height:44px;
+  margin-top:6px;padding:0 2px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border-top:1px dashed var(--line-soft);
+  color:var(--gold);font-weight:700;font-size:.95rem;text-align:left;
+}
+.end-toggle:active{opacity:.75}
+.end-arrow{font-size:.85rem;flex:none}
+.ending{margin-top:2px;padding:8px 0 8px;border-top:1px dashed var(--line-soft)}
+.end-tag{
+  display:inline-block;font-size:.84rem;font-weight:700;line-height:1.5;color:var(--gold);
+  border:1px solid rgba(240,196,114,.55);border-radius:7px;
+  padding:1px 8px 2px;margin-bottom:6px;
+}
+.end-text{font-size:.97rem;line-height:1.62;color:var(--ink)}
+
+.tear{
+  position:relative;height:0;margin:14px -16px 12px;
+  border-top:1.5px dashed var(--line);
+}
+.tear::before,.tear::after{
+  content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:50%;
+  background:var(--deep);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.7);
+}
+.tear::before{left:-10px}
+.tear::after{right:-10px}
+
+/* 진행률 */
+.ep-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ep-count{font-size:1.02rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ep-count b{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold);margin-right:2px}
+.ep-small{font-size:.86rem;color:var(--muted)}
+.stepper{display:flex;gap:8px;flex:none}
+.step-btn{
+  width:50px;height:50px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(240,196,114,.45);
+  background:rgba(240,196,114,.06);color:var(--gold);padding:0;
+}
+.step-btn .glyph{width:22px;height:22px}
+.step-btn.plus{
+  border-color:transparent;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  color:var(--gold-ink);
+  box-shadow:0 5px 14px rgba(0,0,0,.32);
+}
+.step-btn:disabled{opacity:.32}
+.step-btn:active:not(:disabled){transform:translateY(1px)}
+.bar{
+  margin-top:10px;height:10px;border-radius:999px;overflow:hidden;
+  background:rgba(255,236,210,.1);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+}
+.bar i{
+  display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));
+  transition:width .28s ease;
+}
+.finish-btn{
+  margin-top:10px;width:100%;min-height:46px;border-radius:12px;padding:0 10px;
+  border:1.5px solid rgba(240,196,114,.7);background:rgba(240,196,114,.12);
+  color:var(--gold);font-weight:700;font-size:.96rem;
+}
+.finish-btn:active{background:rgba(240,196,114,.2)}
+
+/* 보고 싶음 */
+.wish-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.start-btn{
+  min-height:48px;padding:0 18px;border-radius:14px;border:0;
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  color:var(--gold-ink);font-weight:700;font-size:1rem;
+  box-shadow:0 6px 16px rgba(0,0,0,.32);
+}
+.start-btn .glyph{width:18px;height:18px}
+.start-btn:active{transform:translateY(1px)}
+.wish-note{font-size:.9rem;color:var(--muted)}
+
+/* 별점 */
+.rating{display:flex;align-items:center;gap:8px;margin-top:2px}
+.stars{display:flex}
+.star{
+  appearance:none;border:0;background:none;padding:0;
+  width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;
+}
+.star svg{
+  width:30px;height:30px;overflow:visible;
+  fill:none;stroke:#9C8875;stroke-width:1.5;stroke-linejoin:round;
+  transition:transform .15s ease;
+}
+.star.on svg{
+  fill:var(--gold);stroke:var(--gold);
+  filter:drop-shadow(0 0 6px rgba(240,196,114,.35));
+}
+.star:active svg{transform:scale(1.18)}
+.rating-text{font-size:.92rem;color:var(--muted)}
+.rating-text b{color:var(--gold);font-size:1.05rem}
+
+/* 한 줄 감상 */
+.memo-block{margin-top:10px}
+.memo-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.86rem;color:var(--muted);font-weight:600;margin-bottom:2px;
+}
+.saved{font-size:.8rem;color:var(--gold);opacity:0;transition:opacity .25s ease}
+.saved.show{opacity:1}
+.memo{
+  display:block;width:100%;min-height:46px;resize:none;
+  border:0;border-bottom:1.5px dashed rgba(240,196,114,.35);border-radius:0;
+  background:transparent;outline:none;
+  color:var(--ink);font-size:1rem;line-height:1.55;
+  padding:5px 2px 7px;
+}
+.memo::placeholder{color:var(--faint)}
+.memo:focus{border-bottom-color:var(--gold);background:rgba(240,196,114,.04)}
+
+/* 명대사(카드 안) */
+.quotes{margin-top:12px;display:grid;gap:8px}
+.q-item{
+  position:relative;margin:0;padding:28px 14px 6px;
+  background:rgba(240,196,114,.055);
+  border:1px solid rgba(240,196,114,.17);
+  border-radius:12px;
+}
+.q-item::before{
+  content:"\201C";position:absolute;top:5px;left:10px;
+  font-family:var(--serif);font-size:2rem;line-height:1;color:rgba(240,196,114,.55);
+}
+.q-text{
+  font-family:var(--serif);font-weight:600;font-size:1.16rem;line-height:1.5;
+  color:var(--ink);
+}
+.q-ko{margin-top:5px;font-size:.98rem;line-height:1.5;color:var(--gold)}
+.q-foot{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.q-del{
+  appearance:none;background:none;border:0;min-height:44px;padding:0 6px;
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.86rem;color:var(--faint);
+}
+.q-del .glyph{width:15px;height:15px}
+.q-del:active{color:var(--danger)}
+.link-btn{
+  justify-self:start;appearance:none;background:none;border:0;
+  min-height:44px;padding:0 4px;
+  display:inline-flex;align-items:center;gap:5px;
+  color:var(--gold);font-weight:700;font-size:.95rem;
+}
+.link-btn:active{opacity:.75}
+.q-form{
+  display:grid;gap:8px;padding:10px;border-radius:12px;
+  background:rgba(15,8,12,.5);border:1px solid var(--line-soft);
+}
+.q-form-row{display:flex;gap:8px;justify-content:flex-end}
+.field{
+  width:100%;min-height:48px;padding:10px 12px;border-radius:11px;
+  border:1.5px solid rgba(240,196,114,.3);background:rgba(255,244,228,.05);
+  color:var(--ink);font-size:1rem;outline:none;
+}
+.field::placeholder{color:var(--faint)}
+.field:focus{border-color:var(--gold);background:rgba(240,196,114,.07)}
+.field.bad{border-color:var(--danger)}
+.f-err{color:var(--danger);font-size:.86rem;margin:6px 2px 0}
+
+/* 버튼 공통 */
+.gold-btn{
+  min-height:46px;padding:0 18px;border-radius:12px;border:0;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  color:var(--gold-ink);font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+}
+.gold-btn:active{transform:translateY(1px)}
+.ghost-btn{
+  min-height:46px;padding:0 16px;border-radius:12px;
+  border:1.5px solid rgba(240,196,114,.4);background:transparent;
+  color:var(--ink-soft);font-weight:600;
+}
+.ghost-btn:active{background:rgba(240,196,114,.1)}
+.danger-btn{
+  min-height:46px;padding:0 16px;border-radius:12px;border:0;
+  background:var(--danger-bg);color:var(--danger-ink);font-weight:700;
+}
+.danger-btn:active{filter:brightness(1.1)}
+.sm{min-height:44px;padding:0 12px;font-size:.9rem}
+.big{min-height:52px;font-size:1.02rem}
+
+/* 카드 아래 상태·관리 */
+.t-foot{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);
+  display:grid;gap:6px;
+}
+.seg{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;
+  background:rgba(255,240,220,.05);border:1px solid var(--line-soft);border-radius:13px;
+}
+.seg-btn{
+  appearance:none;border:0;background:transparent;
+  min-height:44px;padding:0 4px;border-radius:9px;
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.seg-btn.on{
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));
+  color:var(--gold-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.seg-btn:active:not(.on){background:rgba(255,255,255,.07)}
+.foot-actions{display:flex;justify-content:flex-end;align-items:center;gap:4px;flex-wrap:wrap}
+.confirm-q{font-size:.9rem;color:var(--ink-soft);margin-right:2px}
+.text-btn{
+  appearance:none;background:none;border:0;min-height:44px;padding:0 10px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:5px;
+  color:var(--muted);font-size:.92rem;font-weight:600;
+}
+.text-btn .glyph{width:16px;height:16px}
+.text-btn:active{background:rgba(255,255,255,.06)}
+.text-btn.danger-text{color:var(--danger)}
+
+/* 빈 화면 */
+.empty{
+  margin-top:14px;padding:30px 18px;text-align:center;
+  border:1.5px dashed var(--line);border-radius:18px;
+  background:rgba(240,196,114,.03);color:var(--muted);
+}
+.em-title{
+  font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--ink-soft);
+  margin-bottom:6px;
+}
+.empty p{font-size:.95rem;line-height:1.6}
+
+/* 명대사 탭 (책갈피) */
+.q-group{margin-top:16px}
+.q-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 8px}
+.q-drama{font-family:var(--serif);font-weight:700;font-size:1.24rem;color:var(--gold);line-height:1.3}
+.q-drama-meta{font-size:.86rem;color:var(--muted)}
+.q-group .q-item{padding:30px 14px 6px}
+.q-group .q-big .q-text{font-size:1.3rem;line-height:1.55}
+.q-group .q-big .q-ko{font-size:1.04rem}
+@media (min-width:820px){
+  .quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+}
+
+/* ── 아래에서 올라오는 시트(새 드라마 / 고치기) ─────────────── */
+.sheet-back{
+  position:fixed;inset:0;z-index:60;
+  background:rgba(8,4,6,.68);
+  animation:fadein .18s ease;
+}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:61;
+  max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#301D27,#271821);
+  border-top:1px solid var(--line);
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -18px 50px rgba(0,0,0,.55);
+  padding:8px 0 calc(18px + env(safe-area-inset-bottom));
+  animation:sheet-up .24s cubic-bezier(.2,.8,.25,1);
+}
+.sheet-inner{max-width:560px;margin:0 auto;padding:0 18px}
+.grip{width:42px;height:5px;border-radius:999px;background:rgba(240,196,114,.28);margin:2px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sheet-head h2{font-family:var(--serif);font-weight:700;font-size:1.42rem;color:var(--ink)}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.06);color:var(--ink-soft);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.icon-btn:active{background:rgba(255,255,255,.12)}
+.f-label{display:block;font-size:.9rem;font-weight:600;color:var(--ink-soft);margin:14px 2px 6px}
+.choice-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;
+  background:rgba(255,240,220,.05);border:1px solid var(--line-soft);border-radius:13px;
+}
+.choice-row.three{grid-template-columns:repeat(3,1fr)}
+.choice-row .seg-btn{min-height:46px}
+.sheet-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:20px}
+@keyframes sheet-up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:55;
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  max-width:calc(100vw - 36px);text-align:center;
+  padding:11px 18px;border-radius:999px;
+  background:#3C2631;color:var(--ink);border:1px solid var(--line);
+  font-size:.95rem;font-weight:600;
+  box-shadow:0 10px 28px rgba(0,0,0,.5);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- 별점 별 모양 (채움/비움을 색으로 바꾸기 위해 페이지 안에 직접 둔다) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 16.83 6.5 19.72l1.05-6.12L3.1 9.27l6.15-.9z"/></symbol>
+</defs></svg>
+
+<div id="app" class="wrap"></div>
+
+<!-- 새 드라마 추가 / 드라마 고치기 시트 -->
+<div class="sheet-back" id="sheetBack" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-inner">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">새 드라마 추가</h2>
+      <button type="button" class="icon-btn" data-act="sheet-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <form id="sheetForm" novalidate>
+      <label class="f-label" for="f-title">제목</label>
+      <input class="field" id="f-title" type="text" maxlength="60" placeholder="예: 난홍" autocomplete="off">
+      <p class="f-err" id="err-title" hidden>제목을 적어 주세요.</p>
+
+      <span class="f-label" id="lbl-kind">구분</span>
+      <div class="choice-row" role="radiogroup" aria-labelledby="lbl-kind" data-choice="kind">
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="중드">중드</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="한드">한드</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="일드">일드</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="영화">영화</button>
+      </div>
+
+      <label class="f-label" for="f-ott">볼 수 있는 곳 (OTT)</label>
+      <input class="field" id="f-ott" type="text" maxlength="40" placeholder="예: 넷플릭스 · 티빙 (모르면 비워 두세요)" autocomplete="off">
+
+      <label class="f-label" for="f-total">총 화수 (모르면 비워 두세요)</label>
+      <input class="field" id="f-total" type="text" inputmode="numeric" maxlength="4" placeholder="예: 16" autocomplete="off">
+
+      <span class="f-label" id="lbl-status">상태</span>
+      <div class="choice-row three" role="radiogroup" aria-labelledby="lbl-status" data-choice="status">
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="watching">보는 중</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="wish">보고 싶음</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="choice" data-val="done">다 봄</button>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="ghost-btn big" data-act="sheet-close">취소</button>
+        <button type="submit" class="gold-btn big" id="sheetSubmit">추가하기</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 기본 제공 드라마 (기본 예시 기록) ─────────────────────
+     localStorage 의 'drama:<id>' 에는 사용자가 바꾼 항목(기본값과 다른 것)만 적힌다.
+     새로 추가한 드라마는 'custom:<id>' 에 통째로, 그 id 목록은 'drama:ids' 에. */
+  var LABEL = { watching: '보는 중', wish: '보고 싶음', done: '다 봄' };
+  var STATUS_ORDER = ['watching', 'wish', 'done'];
+  var KINDS = ['중드', '한드', '일드', '영화'];
+  var K_OVERRIDE = 'drama:';
+  var K_CUSTOM = 'custom:';
+  var K_IDS = 'drama:ids';
+  var TAB_KEY = 'dl_tab';
+
+  var BUILTIN = [
+    { id: 'nanhong', title: '난홍', kind: '중드', ott: '넷플릭스', total: 32, status: 'watching', ep: 1, rating: 0, cast: '백경정·장약남', tagline: '잔잔한 어른 로맨스', plot: '고등학교 시절 짝꿍이자 첫사랑이었던 원이판과 쌍옌은 오해와 상처 끝에 헤어졌다가 6년 뒤 고향 난우에서 다시 만난다. 기자가 된 원이판과 바 주인 쌍옌은 집을 잃고 한집에 얹혀 사는 사이가 되고, 겉으로는 무심한 척하는 쌍옌은 원이판이 안고 있던 과거의 상처를 하나씩 알아간다.', endTag: '해피엔딩', ending: '쌍옌은 원이판의 과거를 괴롭히던 친척 처싱더를 막아서다 다치고, 처싱더는 체포된다. 원이판은 다시 춤을 추며 잃었던 꿈을 되찾고, 두 사람은 고등학교 교실에서 쌍옌의 청혼으로 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'gp2', title: '굿파트너2', kind: '한드', ott: 'SBS', total: 16, status: 'watching', ep: 9, rating: 0, cast: '장나라·김혜윤·박해진', tagline: '법정 드라마', plot: '이혼 전문 법무법인 리봄의 대표가 된 차은경이 5년 차 변호사 강혜성을 새 파트너로 맞으며 시작된다. 두 사람은 오픈 매리지, 이혼 테크처럼 수위 높은 이혼 사건을 맡아 의뢰인들의 문제를 풀어간다. 차은경은 딸 재희와 전남편 김지상의 일, 강혜성은 어머니의 내연남이 존경하던 판사 김석훈이라는 사실과 법무법인 태수의 박태수가 꾸미는 합병까지 마주한다.', endTag: '방영 중', ending: '방영 중 (결말 미공개) — 2026년 12월 18일 9회까지 방송했고, 매주 금·토 밤 9시 50분 SBS에서 이어져요.', memo: '', quotes: [] },
+    { id: 'jeolyo', title: '절요', kind: '중드', ott: '넷플릭스·티빙·왓챠·웨이브', total: 36, status: 'watching', ep: 1, rating: 0, cast: '류우녕·송조아', tagline: '정략혼으로 시작된 고장 로맨스', plot: '외나라 위씨 가문과 언주 교씨 가문은 오랜 동맹이었지만, 변주가 침공했을 때 교씨가 원군을 보내지 않아 위씨는 신도에서 참패하고 철천지원수가 된다. 14년 뒤 위소는 신도를 되찾고, 교씨는 과거를 만회하려 딸 소교를 위소에게 시집보내 동맹을 되살리려 한다. 위소는 국익을 위해 혼인을 받아들이지만 종친들의 반발이 거세고, 소교는 경계와 미움 속에서 지혜로 위씨 가문의 신뢰를 하나씩 얻어간다.', endTag: '해피엔딩 · 조연들의 비극', ending: '위소와 소교는 오해를 풀고 진심을 확인한 뒤 딸 페이페이를 낳고, 위소는 전쟁에서 이겨 천하를 평정하고 황제로 즉위해 소교를 황후로 맞는다. 다만 대교는 비치를 지키려 성루에서 스스로 몸을 던지고, 위량은 소도에게 청혼할 난초를 들고 가다 전사하는 등 조연들의 비극이 겹치는 결말이다.', memo: '', quotes: [] },
+    { id: 'geumsimsaok', title: '금심사옥', kind: '중드', ott: 'YouTube · WeTV', total: 45, status: 'watching', ep: 1, rating: 0, cast: '종한량 · 담송운', tagline: '2021년작 선결혼 후연애 고장극, 키노라이츠 92.0%', plot: '가문의 서녀로 설움받던 나십일랑(담송운)이 친모 죽음의 진실을 캐기 위해, 냉철한 대장군 영평후 서영의(종한량)의 정실부인으로 들어가 지혜롭게 집안 갈등을 풀고 서로 진심을 나누는 선결혼 후연애 고장극.', endTag: '해피엔딩', ending: '해적 밀수 누명으로 위기에 몰린 십일랑과 선릉각을 구하기 위해 서영의와 가족들이 끝까지 힘을 모아 진범을 밝히고, 해금 폐지까지 이뤄 낸 뒤 두 사람이 영원한 부부로 행복하게 사는 해피엔딩.', memo: '', quotes: [] },
+    { id: 'jochun', title: '조춘청랑', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 5, cast: '정백연·손천', tagline: '인생 기준작', plot: '지방 대학을 졸업하고 베이징 광고회사 링메이에 입사한 상즈타오는 완벽주의 크리에이티브 디렉터 뤄녠 밑에서 성장한다. 두 사람은 6년간 비밀 연애를 이어가지만 상사와 부하라는 불균형한 관계와 서로를 대하는 방식의 차이로 결국 헤어진다. 상즈타오는 고향으로 돌아가 창업하며 독립하고, 뤄녠은 자신의 잘못을 돌아본다.', endTag: '해피엔딩', ending: '4년의 이별 끝에 두 사람은 다시 만나 진심을 확인하고, 뤄녠은 상즈타오 부모님 앞에서 관계를 공개한 뒤 청혼한다. 상즈타오가 이를 받아들여 해피엔딩을 맞는다.', memo: '시크한 남주와 잔잔한 어른 멜로', quotes: [
+      { id: 'jochun-q1', text: '面包就是比爱情重要。', ko: '빵이 사랑보다 중요해' },
+      { id: 'jochun-q2', text: '我们从来不顺路，是我想绕路送你。', ko: '우리가 같은 길인 적은 없어, 내가 돌아서 너를 데려다주고 싶었을 뿐이야' }
+    ] },
+    { id: 'chukok', title: '축옥: 옥을 찾아서', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 4, cast: '장릉혁·전희미', tagline: '', plot: '대윤의 대장군 무안후 사정은 17년 전 가문의 비밀을 파헤치다 습격을 받고, 변방 마을 임안의 백정 처녀 번장옥에게 구해진다. 신분을 숨긴 채 언정이라 속인 사정은 번장옥과 계약 결혼을 하고, 번장옥은 동생을 찾아 전장으로 나서며 점차 여장군으로 성장한다. 두 사람은 장신왕의 반란과 17년 전 진주 학살의 진실을 함께 밝힌다.', endTag: '해피엔딩', ending: '반란이 진압되고 17년 전 누명이 벗겨진 뒤, 사정은 잠시 섭정을 맡았다가 권력을 내려놓고 번장옥과 함께 고향 임안으로 돌아가 다시 정육점을 연다. 두 사람은 함께 평범하고 평온한 삶을 살며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'mileogi', title: '밀어기: 다시, 사랑', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 4, cast: '종한량·주주', tagline: '', plot: '결혼 10년 차 전업주부 쉬미위는 남편 녜위청의 외도를 알게 되고 이혼한다. 빚을 갚기 위해 푸룽호텔 객실 청소부로 일을 시작한 쉬미위는 호텔 총지배인 지펑의 눈에 띄어 영업부에서 실력을 인정받고, 두 사람은 서로의 상처를 보듬으며 가까워진다. 쉬미위는 호텔을 노린 경영권 다툼과 내연녀 루전전의 음해를 지펑과 함께 넘긴다.', endTag: '열린 해피엔딩', ending: '지펑은 호텔을 지키는 데 성공해 총지배인으로 돌아오고, 내연녀 루전전과 비리 임원들은 법의 심판을 받는다. 쉬미위는 스위스 로잔 호텔경영대학원에 합격해 1년 반 유학을 떠나기로 하고, 두 사람은 그 뒤에 더 좋은 모습으로 만나자며 헤어지는 열린 해피엔딩이다.', memo: '재밌게 봤음', quotes: [] },
+    { id: 'hyangpung', title: '향풍이행', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 4, cast: '왕카이·담송운', tagline: '', plot: '루저우항공 화물기 부조종사 청샤오는 부서 개편으로 여객 부문으로 옮겨져 견습부터 다시 시작하고, 원칙주의 교관 구난팅에게 지도받는다. 처음에는 사사건건 부딪히던 두 사람은 비행 훈련과 긴급 상황을 함께 넘기며 신뢰를 쌓아 사랑에 빠진다. 청샤오는 여성 조종사를 향한 편견과 어머니와의 갈등을, 구난팅은 과거 첫사랑의 트라우마를 넘어선다.', endTag: '해피엔딩', ending: '국산 여객기 D191 시험비행을 앞두고 구난팅이 눈 질환으로 수술을 받게 되자, 청샤오가 대신 조종간을 잡고 무사히 첫 비행을 마친다. 구난팅은 눈을 회복해 기장으로 돌아오고, 두 사람은 함께 살아가며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'nibiseong', title: '니비성광미려', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 4, cast: '담송운·허개', tagline: '', plot: '로봇 엔지니어 지싱은 회사의 불합리한 대우에 지쳐 퇴사하고 창업에 뛰어든다. 대학 시절 인연이 있던 동양메디컬 대표 한팅이 투자자로 나타나 지싱의 회사 싱천테크를 키워가고, 두 사람은 사업 파트너에서 서로를 이끌어주는 연인으로 발전한다. 경쟁사의 방해와 사업 위기, 오래된 오해가 두 사람을 흔든다.', endTag: '해피엔딩', ending: '한팅은 지혜 클라우드 의사 연구 데이터를 업계에 무료로 공개하고, 방해하던 창허와 쩡디는 조사를 받는다. 별빛 아래에서 한팅이 청혼하고 지싱이 승낙해 두 사람은 결혼하며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'gangcheol', title: '강철삼림: 미제사건 수사반', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 4, cast: '정백연·채문정·진준걸', tagline: '', plot: '5년 전 오빠 저우촨이 순직한 8·17 사건의 새 단서가 나오자 형사 저우진은 재수사에 자원한다. 그녀는 맞선으로 형식적인 결혼을 한 범죄심리학 교수 장한성과 사건을 쫓고, 오래전 연인인데 배신자로 알았던 장청이 사실은 5년째 잠입수사 중인 경찰이라는 걸 알게 된다. 세 사람은 과거의 상처와 감정을 마주하며 연쇄 살인 사건과 그 배후 치엄, 조직 내부의 배신자를 파헤친다.', endTag: '해피엔딩 · 장청은 여운', ending: '치엄과 내부의 배신자 잔웨이가 체포되고 오빠의 누명이 벗겨지자, 저우진과 장한성은 정식으로 결혼식을 올리고 딸을 낳아 행복하게 산다. 장청은 모두를 지켜낸 뒤 다른 이름으로 다시 잠입수사에 나서는 쓸쓸한 결말을 맞는다.', memo: '', quotes: [] },
+    { id: 'shinsaeng', title: '신생', kind: '중드', ott: '', total: 0, status: 'done', ep: 0, rating: 2, cast: '정백연·주의연', tagline: '', plot: '천재 사기꾼 페이커의 추모식에 기자 허산과 다섯 낯선 사람들이 초대된다. 이야기를 나눌수록 각자가 기억하는 페이커의 이름과 직업, 성격이 모두 다르다는 사실이 드러난다. 이들을 한자리에 모은 건 죽은 딸의 원수를 갚으려는 기업인 천수파였고, 허산은 페이커의 진짜 이름 리쩌루이와 과거를 하나씩 밝혀간다.', endTag: '새드엔딩', ending: '페이커는 스스로 법의 심판을 받겠다고 마음먹지만, 배를 몰고 동귀어진하려는 천수파 때문에 허산이 바다에 빠지자 그녀를 구하고 결국 익사한다. 천수파와 청하오, 쑤첸은 법의 심판을 받고, 허산은 세상에 페이커의 진짜 이름 리쩌루이를 말해준다.', memo: '로맨스가 없어서 몰입이 덜 됨', quotes: [] },
+    { id: 'anni', title: '애니: 널 사랑해', kind: '중드', ott: '티빙', total: 0, status: 'wish', ep: 0, rating: 0, cast: '장릉혁·서약함', tagline: '여운 긴 어른 멜로', plot: '호텔 객실 매니저 선시판은 과로로 불면증과 편두통에 시달리다 한의원에서 중의사 허쑤예를 만난다. 같은 아파트 단지에 사는 두 사람은 의사와 환자, 이웃을 거쳐 서로의 상처를 보듬는 연인이 된다. 허쑤예의 중의학에 대한 신념에 자극받은 선시판은 어머니가 아픈 뒤 유학을 고민하고, 자신의 꿈을 다시 바라보게 된다.', endTag: '해피엔딩', ending: '선시판은 두 달간의 유학을 마치고 귀국해 허쑤예와 다시 가까워지고, 첫눈이 오는 날 청혼과 승낙을 한다. 이듬해 봄 동네에서 결혼식을 올리며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'joryangni', title: '조량니', kind: '중드', ott: '티빙·웨이브·왓챠', total: 36, status: 'wish', ep: 0, rating: 0, cast: '진위정·장약남', tagline: '', plot: '지진 잔해에 갇힌 여고생 쉬라이를 소방관 진스촨이 구해주고, 두 사람은 10년 뒤 다시 만나기로 약속한다. 10년 뒤 기자가 된 쉬라이는 화재 현장에서 진스촨과 재회하고, 구조견 훈련사 자격을 살려 그의 곁에 서며 적극적으로 마음을 전한다. 진스촨은 과거 구조견을 잃은 트라우마와 구조 중 다친 다리의 종양을 견디며 쉬라이의 마음을 받아들인다.', endTag: '해피엔딩', ending: '진스촨은 큰 화재 진압 중 의식불명에 빠졌다가 깨어나 프로포즈하고, 두 사람은 대원들의 축복 속에 결혼식을 올린다. 결혼식 날에도 화재가 나면 함께 현장으로 달려가는 것이 두 사람의 일상이 되며 끝난다.', memo: '', quotes: [] },
+    { id: 'jaepokseol', title: '재폭설시분', kind: '중드', ott: '티빙', total: 0, status: 'wish', ep: 0, rating: 0, cast: '오뢰·조금맥', tagline: '', plot: '한때 천재 스누커 선수였지만 판정 항의로 징계를 받고 은퇴해 핀란드에서 지내던 린이양은 폭설이 내리던 밤 나인볼 선수 인궈를 만나 첫눈에 반한다. 인궈와 가까워지며 잃어버렸던 당구에 대한 열정을 되찾은 린이양은 선수로 복귀해 대회를 휩쓴다. 두 사람은 서로 응원하며 장거리 연애와 각자의 시험을 함께 넘는다.', endTag: '해피엔딩', ending: '린이양은 아시안게임 국가대표 주장으로 금메달을 딴 뒤 은퇴와 공직을 정리하고 인궈에게 공개 청혼을 한다. 3년 뒤 두 사람은 처음 만났던 헬싱키의 재즈 클럽을 함께 찾으며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'sambunya', title: '삼분야', kind: '중드', ott: '티빙·웨이브·왓챠', total: 0, status: 'wish', ep: 0, rating: 0, cast: '장빈빈·오천', tagline: '', plot: '동허그룹 회장의 손녀 샹위안은 할아버지와의 내기로 파산 직전인 계열사 웨이린에 신분을 숨기고 입사한다. 그곳에서 고등학교 시절 짝사랑했던 기술팀장 쉬옌스를 다시 만나고, 두 사람은 차량용 내비게이션 개발과 회사 위기를 함께 넘긴다. 쉬옌스는 공정하지 못한 대우를 참으며 위성항법 엔지니어의 꿈을 지켜가고, 오랜 오해를 풀어가며 다시 사랑하게 된다.', endTag: '해피엔딩', ending: '쉬옌스는 마침내 위성항법연구원으로 자리를 옮겨 꿈을 이루고, 바오더우 위성 발사가 성공하던 날 인터뷰 중 대중에게 공개 청혼을 해 샹위안이 승낙한다. 두 사람은 결혼해 아들까지 낳고 행복하게 살며, 횡령한 임원들은 경찰에 잡힌다.', memo: '', quotes: [] },
+    { id: 'gyoyangsa', title: '교양사아', kind: '중드', ott: '티빙·웨이브·왓챠', total: 0, status: 'wish', ep: 0, rating: 0, cast: '송위룡·조금맥', tagline: '', plot: '태양광 기업 집안의 딸 녜시광은 대학 시절 짝사랑이 끝난 뒤 신분을 숨긴 채 쌍위안그룹에 입사한다. 그곳에서 전직 신경외과 의사 출신 부사장 린위썬을 만나 사사건건 부딪히지만, 린위썬이 교통사고로 의사를 그만두게 된 사건이 녜시광과 얽힌 오해였다는 게 밝혀지며 두 사람의 마음이 가까워진다. 녜시광은 가족과의 갈등을 넘어 자기 일에서 성장하고, 린위썬은 과거의 상처를 치유한다.', endTag: '해피엔딩', ending: '두 사람은 오해를 풀고 결혼해 딸을 낳고, 녜시광은 태양광 회사 대표로, 린위썬은 의학 연구팀으로 나아가 각자의 꿈을 이룬다. 서로의 태양이 되어주며 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'aejeongii', title: '애정이이: 오직, 사랑', kind: '중드', ott: '넷플릭스·티빙·웨이브·왓챠', total: 38, status: 'wish', ep: 0, rating: 0, cast: '오뢰·주우동', tagline: '연하남·어른 멜로, 더우반 8.2', plot: '대기업 총괄 보좌관 량유안은 32세에 인생의 전환점을 맞아 망해가는 테니스 클럽의 매니저가 된다. 벤치만 지키던 배드민턴 선수 송삼천은 량유안의 권유로 클럽에 들어와 테니스로 종목을 바꿔 재기를 노린다. 10살 차이의 두 사람은 클럽을 프로구단으로 키워내며 가치관 차이로 부딪히기도 하고, 함께 성장하며 사랑에 빠진다.', endTag: '해피엔딩', ending: '송삼천은 잦은 상업 활동에 지쳐 스페인 테니스 학교로 유학을 가고, 두 사람은 시차를 넘어 영상통화로 사랑을 이어간다. 16개월 뒤 송삼천이 돌아와 코트에서 재회하며 두 사람은 함께 살아가는 해피엔딩을 맞는다.', memo: '', quotes: [] },
+    { id: 'baeksaek', title: '백색감람수', kind: '중드', ott: 'iQIYI', total: 38, status: 'wish', ep: 0, rating: 0, cast: '진철원·량결', tagline: '2025년작 잔잔한 감성 멜로', plot: '분쟁 지역 동국에서 취재하던 기자 송염은 폭발물 처리 기술자 이찬에게 목숨을 구하고, 두 사람은 위험 속에서 서로를 의지하며 사랑에 빠진다. 폭탄 테러로 이찬은 동료를 잃은 죄책감에, 송염은 현장 사진 한 장으로 여론의 비난에 시달리며 귀국 후 각자 무너진다. 다시 만난 두 사람은 서로에게 상처를 숨긴 채 하얀 올리브 나무를 함께 키우며 회복을 꿈꾼다.', endTag: '열린 결말', ending: '이찬은 다시 동국에 갔다가 상처를 입고 돌아오지만, 두 사람은 전통 혼례를 올린 뒤 가족에게 편지를 남기고 조용히 떠난다. 마지막 장면은 두 사람이 하얀 올리브 나무 곁에 서 있는 모습으로, 조용히 새 삶을 산다는 해석과 두 사람이 세상을 떠났다는 해석이 갈리는 열린 결말이다. 원작 소설은 두 사람이 모두 세상을 떠나는 비극으로 끝난다.', memo: '', quotes: [] }
+  ];
+  var BUILTIN_BY_ID = {};
+  BUILTIN.forEach(function (b) { BUILTIN_BY_ID[b.id] = b; });
+  /* 카드 왼쪽 포스터(posters/<id>.jpg)가 있는 작품. 없거나 못 불러오면 이니셜 썸네일로 대신한다. */
+  var HAS_POSTER = {};
+  ['nanhong', 'gp2', 'jeolyo', 'geumsimsaok', 'jochun', 'chukok', 'mileogi', 'hyangpung', 'nibiseong', 'gangcheol', 'shinsaeng', 'anni', 'joryangni', 'jaepokseol', 'sambunya', 'gyoyangsa', 'aejeongii', 'baeksaek'].forEach(function (id) { HAS_POSTER[id] = true; });
+
+  var appEl = document.getElementById('app');
+  var sheetEl = document.getElementById('sheet');
+  var sheetBackEl = document.getElementById('sheetBack');
+  var sheetForm = document.getElementById('sheetForm');
+  var toastEl = document.getElementById('toast');
+
+  var state = {
+    tab: readTab(),
+    dramas: [],
+    deleteDrama: null,      // 삭제 확인 중인 드라마 id
+    deleteQuote: null,      // 삭제 확인 중인 명대사 { dramaId, quoteId }
+    quoteForm: null,        // 명대사 입력칸이 열린 드라마 id
+    quoteDraft: { text: '', ko: '' },
+    focusQuote: false,
+    endOpen: {},            // 결말을 펼쳐 둔 드라마 id
+    sheet: null,            // { mode: 'add' | 'edit', id }
+    memoTimers: {}
+  };
+  var lastFocus = null;
+
+  /* ── 저장소 ─────────────────────────────────────────────── */
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null || raw === undefined) return fallback;
+      var v = JSON.parse(raw);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function removeKey(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+  function readTab() {
+    try {
+      var t = sessionStorage.getItem(TAB_KEY);
+      if (t === 'watching' || t === 'wish' || t === 'done' || t === 'quotes') return t;
+    } catch (e) {}
+    return 'watching';
+  }
+  function saveTab() {
+    try { sessionStorage.setItem(TAB_KEY, state.tab); } catch (e) {}
+  }
+  function isBuiltin(id) {
+    return Object.prototype.hasOwnProperty.call(BUILTIN_BY_ID, id);
+  }
+
+  function cloneQuotes(list) {
+    return (list || []).map(function (q) { return { id: String(q.id), text: String(q.text || ''), ko: String(q.ko || '') }; });
+  }
+  function normalize(d) {
+    return {
+      id: String(d.id),
+      title: String(d.title || ''),
+      kind: KINDS.indexOf(d.kind) >= 0 ? d.kind : '중드',
+      ott: String(d.ott || ''),
+      total: Number(d.total) > 0 ? Math.floor(Number(d.total)) : 0,
+      status: STATUS_ORDER.indexOf(d.status) >= 0 ? d.status : 'wish',
+      ep: Math.max(0, Math.floor(Number(d.ep) || 0)),
+      rating: Math.min(5, Math.max(0, Math.floor(Number(d.rating) || 0))),
+      cast: String(d.cast || ''),
+      tagline: String(d.tagline || ''),
+      memo: String(d.memo || ''),
+      quotes: cloneQuotes(d.quotes),
+      plot: String(d.plot || ''),
+      endTag: String(d.endTag || ''),
+      ending: String(d.ending || ''),
+      createdAt: Number(d.createdAt) || 0
+    };
+  }
+
+  function loadDramas() {
+    var out = [];
+    BUILTIN.forEach(function (b) {
+      var ov = readJSON(K_OVERRIDE + b.id, null);
+      if (ov && ov.deleted) return;
+      var merged = {};
+      Object.keys(b).forEach(function (k) { merged[k] = b[k]; });
+      if (ov && typeof ov === 'object') {
+        Object.keys(ov).forEach(function (k) { merged[k] = ov[k]; });
+      }
+      out.push(normalize(merged));
+    });
+    var ids = readJSON(K_IDS, []);
+    if (Array.isArray(ids)) {
+      ids.forEach(function (id) {
+        var c = readJSON(K_CUSTOM + id, null);
+        if (!c || c.deleted) return;
+        var merged = { id: id };
+        Object.keys(c).forEach(function (k) { merged[k] = c[k]; });
+        out.push(normalize(merged));
+      });
+    }
+    return out;
+  }
+
+  /* 바뀐 항목만 저장: 기본 드라마는 기본값과 다른 필드만 'drama:<id>'에, 새 드라마는 'custom:<id>'에 통째로 */
+  function commit(d) {
+    if (isBuiltin(d.id)) {
+      var def = normalize(BUILTIN_BY_ID[d.id]);
+      var ov = {};
+      var fields = ['title', 'kind', 'ott', 'total', 'ep', 'status', 'rating', 'memo', 'quotes'];
+      fields.forEach(function (f) {
+        if (JSON.stringify(d[f]) !== JSON.stringify(def[f])) ov[f] = d[f];
+      });
+      if (Object.keys(ov).length > 0) writeJSON(K_OVERRIDE + d.id, ov);
+      else removeKey(K_OVERRIDE + d.id);
+    } else {
+      writeJSON(K_CUSTOM + d.id, d);
+    }
+  }
+
+  function findDrama(id) {
+    for (var i = 0; i < state.dramas.length; i++) if (state.dramas[i].id === id) return state.dramas[i];
+    return null;
+  }
+  function makeCustomId() {
+    var id;
+    do {
+      id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    } while (isBuiltin(id) || findDrama(id));
+    return id;
+  }
+  function makeQuoteId() {
+    return 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+
+  /* ── 작은 도구 ──────────────────────────────────────────── */
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function glyph(name) {
+    return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
+  }
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+  }
+
+  /* ── 그리기 ─────────────────────────────────────────────── */
+  function tabBtn(key, label, count, cur) {
+    return '<button class="tab' + (key === cur ? ' on' : '') + '" role="tab" aria-selected="' + (key === cur ? 'true' : 'false') +
+      '" data-act="tab" data-tab="' + key + '"><span class="tab-l">' + label + '</span><span class="tab-n">' + count + '</span></button>';
+  }
+
+  function memoHTML(d) {
+    return '<div class="memo-block">' +
+      '<label class="memo-label" for="memo-' + esc(d.id) + '"><span>한 줄 감상</span><span class="saved" aria-hidden="true">저장됨</span></label>' +
+      '<textarea id="memo-' + esc(d.id) + '" class="memo" rows="1" maxlength="120" placeholder="한 줄 감상 한마디…" data-memo="' + esc(d.id) + '">' + esc(d.memo) + '</textarea>' +
+      '</div>';
+  }
+
+  function watchingBody(d) {
+    var total = d.total;
+    var ep = d.ep;
+    var pct = total > 0 ? Math.min(100, Math.round(ep / total * 100)) : 0;
+    var atEnd = total > 0 && ep >= total;
+    var count = total > 0
+      ? '<b>' + ep + '</b> / ' + total + '화'
+      : '<b>' + ep + '</b>화 봤어요 <span class="ep-small">· 총 화수 미정</span>';
+    return '<div class="progress">' +
+      '<div class="ep-row">' +
+        '<span class="ep-count">' + count + '</span>' +
+        '<div class="stepper">' +
+          '<button class="step-btn" data-act="ep-minus" aria-label="한 화 줄이기"' + (ep <= 0 ? ' disabled' : '') + '>' + glyph('minus') + '</button>' +
+          '<button class="step-btn plus" data-act="ep-plus" aria-label="한 화 더 보기"' + (atEnd ? ' disabled' : '') + '>' + glyph('plus') + '</button>' +
+        '</div>' +
+      '</div>' +
+      (total > 0
+        ? '<div class="bar" role="progressbar" aria-label="' + esc(d.title) + ' 시청 진행률" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + ep + '"><i style="width:' + pct + '%"></i></div>'
+        : '') +
+      (atEnd ? '<button class="finish-btn" data-act="finish">마지막 화까지 다 봤어요! 다 봄으로 옮기기</button>' : '') +
+      '</div>' + memoHTML(d);
+  }
+
+  function wishBody(d) {
+    var note = d.total > 0 ? '총 ' + d.total + '화 · 아직 보기 전' : '아직 보기 전';
+    return '<div class="wish-row">' +
+      '<button class="start-btn" data-act="start">' + glyph('play') + ' 보기 시작</button>' +
+      '<span class="wish-note">' + note + '</span>' +
+      '</div>';
+  }
+
+  function doneBody(d) {
+    var rating = d.rating;
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button class="star' + (i <= rating ? ' on' : '') + '" data-act="rate" data-val="' + i +
+        '" aria-label="' + i + '점 주기" aria-pressed="' + (rating === i ? 'true' : 'false') + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"></use></svg></button>';
+    }
+    return '<div class="rating">' +
+      '<div class="stars" role="group" aria-label="별점">' + stars + '</div>' +
+      '<span class="rating-text">' + (rating ? '<b>' + rating + '점</b>' : '탭해서 별점') + '</span>' +
+      '</div>' + memoHTML(d) + quotesHTML(d);
+  }
+
+  function quoteItemHTML(d, q, big) {
+    var armed = state.deleteQuote && state.deleteQuote.quoteId === q.id;
+    var foot = armed
+      ? '<div class="q-foot"><span class="confirm-q">이 명대사를 지울까요?</span>' +
+        '<button class="danger-btn sm" data-act="quote-del-confirm">지우기</button>' +
+        '<button class="ghost-btn sm" data-act="quote-del-cancel">취소</button></div>'
+      : '<div class="q-foot"><button class="q-del" data-act="quote-del" aria-label="명대사 지우기">' + glyph('trash') + ' 지우기</button></div>';
+    return '<figure class="q-item' + (big ? ' q-big' : '') + '" data-qid="' + esc(q.id) + '" data-did="' + esc(d.id) + '">' +
+      '<blockquote class="q-text">' + esc(q.text) + '</blockquote>' +
+      (q.ko ? '<figcaption class="q-ko">' + esc(q.ko) + '</figcaption>' : '') +
+      foot +
+      '</figure>';
+  }
+
+  function quoteFormHTML(d) {
+    var dr = state.quoteDraft;
+    return '<form class="q-form" data-qform="' + esc(d.id) + '" novalidate>' +
+      '<input class="field text-in" type="text" maxlength="160" placeholder="명대사 원문 (예: 面包就是比爱情重要。)" value="' + esc(dr.text) + '" autocomplete="off" aria-label="명대사 원문">' +
+      '<input class="field ko-in" type="text" maxlength="160" placeholder="뜻 (없으면 비워 두세요)" value="' + esc(dr.ko) + '" autocomplete="off" aria-label="명대사 뜻">' +
+      '<p class="f-err" hidden>명대사 원문을 적어 주세요.</p>' +
+      '<div class="q-form-row">' +
+        '<button type="button" class="ghost-btn sm" data-act="quote-cancel">취소</button>' +
+        '<button type="submit" class="gold-btn sm">담기</button>' +
+      '</div>' +
+      '</form>';
+  }
+
+  function quotesHTML(d) {
+    var items = d.quotes.map(function (q) { return quoteItemHTML(d, q, false); }).join('');
+    var addArea = state.quoteForm === d.id
+      ? quoteFormHTML(d)
+      : '<button class="link-btn" data-act="quote-open">' + glyph('plus') + ' 명대사 담기</button>';
+    return '<div class="quotes">' + items + addArea + '</div>';
+  }
+
+  function footHTML(d) {
+    var seg = STATUS_ORDER.map(function (s) {
+      return '<button class="seg-btn' + (d.status === s ? ' on' : '') + '" data-act="status" data-status="' + s +
+        '" aria-pressed="' + (d.status === s ? 'true' : 'false') + '">' + LABEL[s] + '</button>';
+    }).join('');
+    var armed = state.deleteDrama === d.id;
+    var actions = armed
+      ? '<span class="confirm-q">정말 삭제할까요?</span>' +
+        '<button class="danger-btn sm" data-act="delete-confirm">정말 삭제</button>' +
+        '<button class="ghost-btn sm" data-act="delete-cancel">취소</button>'
+      : '<button class="text-btn" data-act="edit">' + glyph('pencil') + ' 편집</button>' +
+        '<button class="text-btn danger-text" data-act="delete">' + glyph('trash') + ' 삭제</button>';
+    return '<div class="t-foot">' +
+      '<div class="seg" role="group" aria-label="상태 바꾸기">' + seg + '</div>' +
+      '<div class="foot-actions">' + actions + '</div>' +
+      '</div>';
+  }
+
+  function posterHTML(d) {
+    var label = String(d.title || '').replace(/\s+/g, '');
+    var initial = esc(label ? label.slice(0, 2) : '?');
+    var fb = '<span class="poster-fb" aria-hidden="true"' + (HAS_POSTER[d.id] ? ' hidden' : '') + '>' + initial + '</span>';
+    if (HAS_POSTER[d.id]) {
+      return '<div class="poster-wrap">' +
+        '<img class="poster" src="posters/' + esc(d.id) + '.jpg" alt="' + esc(d.title) + ' 포스터" loading="lazy">' +
+        fb + '</div>';
+    }
+    return '<div class="poster-wrap">' + fb + '</div>';
+  }
+
+  function castHTML(d) {
+    if (!d.cast) return '';
+    return '<p class="cast"><span class="cast-k">주연</span><span class="cast-n">' + esc(d.cast) + '</span></p>';
+  }
+
+  function storyHTML(d) {
+    if (!d.plot && !d.ending) return '';
+    var open = !!state.endOpen[d.id];
+    var h = '<div class="story">';
+    if (d.plot) h += '<p class="story-k">줄거리</p><p class="plot">' + esc(d.plot) + '</p>';
+    if (d.ending) {
+      h += '<button type="button" class="end-toggle" data-act="end-toggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="end-' + esc(d.id) + '">' +
+        '<span>' + (open ? '결말 접기' : '결말 보기 (스포 주의)') + '</span>' +
+        '<span class="end-arrow" aria-hidden="true">' + (open ? '▲' : '▼') + '</span></button>';
+      if (open) {
+        h += '<div class="ending" id="end-' + esc(d.id) + '">' +
+          (d.endTag ? '<span class="end-tag">' + esc(d.endTag) + '</span>' : '') +
+          '<p class="end-text">' + esc(d.ending) + '</p></div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function cardHTML(d) {
+    var badges = '<span class="kind">' + esc(d.kind) + '</span>';
+    if (d.ott) badges += '<span class="chip">' + esc(d.ott) + '</span>';
+    if (d.total > 0 && d.status === 'done') badges += '<span class="chip">총 ' + d.total + '화</span>';
+
+    var sub = d.tagline
+      ? '<p class="sub"><span class="tagline">' + esc(d.tagline) + '</span></p>'
+      : '';
+
+    var body = d.status === 'watching' ? watchingBody(d) : d.status === 'wish' ? wishBody(d) : doneBody(d);
+
+    return '<article class="ticket" data-id="' + esc(d.id) + '">' +
+      '<div class="t-top">' +
+        '<div class="badges">' + badges + '</div>' +
+        (d.status === 'done' ? '<span class="stamp" aria-hidden="true">완주</span>' : '') +
+      '</div>' +
+      '<div class="d-head">' +
+        posterHTML(d) +
+        '<div class="d-head-text">' +
+          '<h2 class="d-title">' + esc(d.title) + '</h2>' +
+          castHTML(d) +
+          sub +
+        '</div>' +
+      '</div>' +
+      '<div class="tear" aria-hidden="true"></div>' +
+      storyHTML(d) +
+      body +
+      footHTML(d) +
+      '</article>';
+  }
+
+  function emptyHTML(tab) {
+    var map = {
+      watching: ['지금 보는 드라마가 없어요', '위의 ‘새 드라마 추가’를 눌러 한 편 담아 보세요.'],
+      wish: ['보고 싶은 드라마를 모아 두는 곳이에요', '위의 ‘새 드라마 추가’로 한 편 담아 보세요.'],
+      done: ['완주한 드라마가 아직 없어요', '본 드라마를 ‘다 봄’으로 옮기면 여기에 쌓여요.'],
+      quotes: ['아직 모은 명대사가 없어요', '드라마 카드의 ‘명대사 담기’를 누르면 여기에 책갈피처럼 모여요.']
+    };
+    var m = map[tab] || ['', ''];
+    return '<div class="empty"><p class="em-title">' + m[0] + '</p><p>' + m[1] + '</p></div>';
+  }
+
+  function renderQuotesTab() {
+    var groups = state.dramas.filter(function (d) { return d.quotes.length > 0; });
+    if (!groups.length) return emptyHTML('quotes');
+    return '<div class="quote-grid">' + groups.map(function (d) {
+      return '<section class="q-group">' +
+        '<div class="q-group-head"><h2 class="q-drama">《' + esc(d.title) + '》</h2>' +
+        '<span class="q-drama-meta">' + esc(d.kind) + ' · ' + LABEL[d.status] + '</span></div>' +
+        d.quotes.map(function (q) { return quoteItemHTML(d, q, true); }).join('') +
+        '</section>';
+    }).join('') + '</div>';
+  }
+
+  function render() {
+    var watching = state.dramas.filter(function (d) { return d.status === 'watching'; });
+    var wish = state.dramas.filter(function (d) { return d.status === 'wish'; });
+    var done = state.dramas.filter(function (d) { return d.status === 'done'; });
+    var quoteCount = state.dramas.reduce(function (n, d) { return n + d.quotes.length; }, 0);
+    var tab = state.tab;
+
+    var bodyHTML;
+    if (tab === 'quotes') {
+      bodyHTML = renderQuotesTab();
+    } else {
+      var list = tab === 'watching' ? watching : tab === 'wish' ? wish : done;
+      bodyHTML = '<button class="add-btn" data-act="add-open">' + glyph('plus') + ' 새 드라마 추가</button>' +
+        (list.length ? '<div class="list">' + list.map(cardHTML).join('') + '</div>' : emptyHTML(tab));
+    }
+
+    appEl.innerHTML =
+      '<header class="masthead">' +
+        '<div class="mast-top">' +
+          '<img class="pop" src="_platform/pictures/popcorn.png" alt="">' +
+          '<div>' +
+            '<h1>내 드라마 기록장</h1>' +
+            '<p class="mast-sub">한 편씩 쌓이는 나의 드라마 기록</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="summary" role="group" aria-label="요약">' +
+          '<button class="sum" data-act="jump" data-jump="watching"><span class="sum-n">' + watching.length + '</span><span class="sum-l">보는 중</span></button>' +
+          '<button class="sum" data-act="jump" data-jump="done"><span class="sum-n">' + done.length + '</span><span class="sum-l">다 봄</span></button>' +
+          '<button class="sum" data-act="jump" data-jump="quotes"><span class="sum-n">' + quoteCount + '</span><span class="sum-l">명대사</span></button>' +
+        '</div>' +
+      '</header>' +
+      '<nav class="tabbar" aria-label="드라마 분류">' +
+        '<div class="tabs" role="tablist">' +
+          tabBtn('watching', '보는 중', watching.length, tab) +
+          tabBtn('wish', '보고 싶음', wish.length, tab) +
+          tabBtn('done', '다 봄', done.length, tab) +
+          tabBtn('quotes', '명대사', quoteCount, tab) +
+        '</div>' +
+      '</nav>' +
+      '<main class="main">' + bodyHTML + '</main>';
+
+    var pop = appEl.querySelector('.pop');
+    if (pop) {
+      pop.addEventListener('error', function () { pop.style.display = 'none'; });
+    }
+    /* 포스터를 못 불러오면 숨기고 이니셜 썸네일을 보여 준다 */
+    var posters = appEl.querySelectorAll('img.poster');
+    for (var pi = 0; pi < posters.length; pi++) {
+      var pimg = posters[pi];
+      (function (img) {
+        function fail() {
+          img.hidden = true;
+          var fb = img.parentNode ? img.parentNode.querySelector('.poster-fb') : null;
+          if (fb) fb.hidden = false;
+        }
+        img.addEventListener('error', fail);
+        if (img.complete && img.naturalWidth === 0) fail();
+      })(pimg);
+    }
+    autosize();
+    if (state.focusQuote) {
+      var inp = appEl.querySelector('.q-form .text-in');
+      if (inp) inp.focus();
+      state.focusQuote = false;
+    }
+  }
+
+  function autosize() {
+    var nodes = appEl.querySelectorAll('textarea.memo');
+    for (var i = 0; i < nodes.length; i++) {
+      var t = nodes[i];
+      t.style.height = 'auto';
+      var h = t.scrollHeight;
+      t.style.height = Math.max(46, h + 2) + 'px';
+    }
+  }
+
+  /* ── 동작들 ─────────────────────────────────────────────── */
+  function setTab(tab) {
+    if (tab !== 'watching' && tab !== 'wish' && tab !== 'done' && tab !== 'quotes') return;
+    state.tab = tab;
+    saveTab();
+    state.deleteDrama = null;
+    state.deleteQuote = null;
+    state.quoteForm = null;
+    state.quoteDraft = { text: '', ko: '' };
+    state.endOpen = {};
+    render();
+  }
+
+  function stepEp(d, delta) {
+    var max = d.total > 0 ? d.total : Infinity;
+    var next = Math.min(max, Math.max(0, d.ep + delta));
+    if (next === d.ep) return;
+    d.ep = next;
+    commit(d);
+    render();
+  }
+
+  function startDrama(d) {
+    d.status = 'watching';
+    d.ep = Math.max(1, d.ep || 0);
+    commit(d);
+    state.deleteDrama = null;
+    render();
+    toast('‘' + d.title + '’ ' + d.ep + '화부터 보기 시작!');
+  }
+
+  function setStatus(d, status) {
+    if (STATUS_ORDER.indexOf(status) < 0 || d.status === status) return;
+    d.status = status;
+    commit(d);
+    state.deleteDrama = null;
+    state.quoteForm = null;
+    state.quoteDraft = { text: '', ko: '' };
+    render();
+    toast('‘' + d.title + '’ → ' + LABEL[status]);
+  }
+
+  function rateDrama(d, val) {
+    if (!(val >= 1 && val <= 5)) return;
+    d.rating = d.rating === val ? 0 : val;
+    commit(d);
+    render();
+  }
+
+  function deleteQuote(dramaId, quoteId) {
+    var d = findDrama(dramaId);
+    if (!d) return;
+    d.quotes = d.quotes.filter(function (q) { return q.id !== quoteId; });
+    commit(d);
+    state.deleteQuote = null;
+    render();
+    toast('명대사를 지웠어요');
+  }
+
+  function deleteDrama(d) {
+    if (state.memoTimers[d.id]) { clearTimeout(state.memoTimers[d.id]); delete state.memoTimers[d.id]; }
+    if (isBuiltin(d.id)) {
+      writeJSON(K_OVERRIDE + d.id, { deleted: true });
+    } else {
+      removeKey(K_CUSTOM + d.id);
+      var ids = readJSON(K_IDS, []);
+      if (!Array.isArray(ids)) ids = [];
+      writeJSON(K_IDS, ids.filter(function (x) { return x !== d.id; }));
+    }
+    state.dramas = state.dramas.filter(function (x) { return x.id !== d.id; });
+    state.deleteDrama = null;
+    if (state.quoteForm === d.id) { state.quoteForm = null; state.quoteDraft = { text: '', ko: '' }; }
+    render();
+    toast('‘' + d.title + '’ 삭제했어요');
+  }
+
+  /* 메모는 타이핑이 멈추면 400ms 뒤에, 그리고 칸을 벗어나면 바로 저장 */
+  function queueMemoSave(d) {
+    if (state.memoTimers[d.id]) clearTimeout(state.memoTimers[d.id]);
+    state.memoTimers[d.id] = setTimeout(function () {
+      delete state.memoTimers[d.id];
+      commit(d);
+      flashSaved(d.id);
+    }, 400);
+  }
+  function flushMemo(id) {
+    if (!state.memoTimers[id]) return;
+    clearTimeout(state.memoTimers[id]);
+    delete state.memoTimers[id];
+    var d = findDrama(id);
+    if (d) { commit(d); flashSaved(id); }
+  }
+  function flashSaved(id) {
+    var el = appEl.querySelector('.ticket[data-id="' + id + '"] .saved');
+    if (!el) return;
+    el.classList.add('show');
+    if (el._t) clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, 1400);
+  }
+
+  /* ── 시트 ───────────────────────────────────────────────── */
+  function setChoice(key, val) {
+    var grp = sheetEl.querySelector('.choice-row[data-choice="' + key + '"]');
+    if (!grp) return;
+    var btns = grp.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.val === val;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  function getChoice(key) {
+    var on = sheetEl.querySelector('.choice-row[data-choice="' + key + '"] .seg-btn.on');
+    return on ? on.dataset.val : '';
+  }
+
+  function openSheet(mode, id) {
+    var d = id ? findDrama(id) : null;
+    if (mode === 'edit' && !d) return;
+    state.sheet = { mode: mode, id: id || null };
+    document.getElementById('sheetTitle').textContent = mode === 'edit' ? '드라마 고치기' : '새 드라마 추가';
+    document.getElementById('sheetSubmit').textContent = mode === 'edit' ? '저장하기' : '추가하기';
+    document.getElementById('err-title').hidden = true;
+
+    var fTitle = document.getElementById('f-title');
+    var fOtt = document.getElementById('f-ott');
+    var fTotal = document.getElementById('f-total');
+    fTitle.classList.remove('bad');
+
+    if (mode === 'edit' && d) {
+      fTitle.value = d.title;
+      fOtt.value = d.ott;
+      fTotal.value = d.total > 0 ? String(d.total) : '';
+      setChoice('kind', KINDS.indexOf(d.kind) >= 0 ? d.kind : '중드');
+      setChoice('status', d.status);
+    } else {
+      fTitle.value = '';
+      fOtt.value = '';
+      fTotal.value = '';
+      setChoice('kind', '중드');
+      var st = (state.tab === 'watching' || state.tab === 'wish' || state.tab === 'done') ? state.tab : 'wish';
+      setChoice('status', st);
+    }
+
+    lastFocus = document.activeElement;
+    sheetBackEl.hidden = false;
+    sheetEl.hidden = false;
+    document.body.classList.add('sheet-open');
+    setTimeout(function () { if (!sheetEl.hidden) fTitle.focus(); }, 280);
+  }
+
+  function closeSheet() {
+    if (!state.sheet) return;
+    state.sheet = null;
+    sheetEl.hidden = true;
+    sheetBackEl.hidden = true;
+    document.body.classList.remove('sheet-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  function submitSheet() {
+    if (!state.sheet) return;
+    var titleEl = document.getElementById('f-title');
+    var title = titleEl.value.trim();
+    var errEl = document.getElementById('err-title');
+    if (!title) {
+      errEl.hidden = false;
+      titleEl.classList.add('bad');
+      titleEl.focus();
+      return;
+    }
+    var kind = getChoice('kind') || '중드';
+    var status = getChoice('status') || 'wish';
+    var ott = document.getElementById('f-ott').value.trim();
+    var totalRaw = document.getElementById('f-total').value.replace(/[^0-9]/g, '');
+    var total = totalRaw ? Math.min(9999, Math.max(0, parseInt(totalRaw, 10))) : 0;
+
+    if (state.sheet.mode === 'edit') {
+      var d = findDrama(state.sheet.id);
+      if (!d) { closeSheet(); return; }
+      var oldStatus = d.status;
+      d.title = title;
+      d.kind = kind;
+      d.ott = ott;
+      d.total = total;
+      d.status = status;
+      if (d.total > 0 && d.ep > d.total) d.ep = d.total;
+      commit(d);
+      closeSheet();
+      render();
+      toast(oldStatus !== status ? '‘' + title + '’ → ' + LABEL[status] : '고쳤어요');
+      return;
+    }
+
+    var id = makeCustomId();
+    var nd = normalize({
+      id: id, title: title, kind: kind, ott: ott, total: total, status: status,
+      ep: status === 'done' ? total : 0, rating: 0, cast: '', tagline: '', memo: '', quotes: [],
+      createdAt: Date.now()
+    });
+    writeJSON(K_CUSTOM + id, nd);
+    var ids = readJSON(K_IDS, []);
+    if (!Array.isArray(ids)) ids = [];
+    ids.push(id);
+    writeJSON(K_IDS, ids);
+    state.dramas.push(nd);
+    closeSheet();
+    state.tab = status;
+    saveTab();
+    state.deleteDrama = null;
+    render();
+    toast('‘' + title + '’ 추가했어요');
+  }
+
+  /* ── 이벤트 ─────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t === sheetBackEl) { closeSheet(); return; }
+    var btn = t.closest ? t.closest('[data-act]') : null;
+    if (!btn) return;
+    var act = btn.dataset.act;
+    var cardEl = btn.closest('.ticket');
+    var d = cardEl ? findDrama(cardEl.dataset.id) : null;
+    var qEl = btn.closest('.q-item');
+
+    switch (act) {
+      case 'tab':
+        setTab(btn.dataset.tab);
+        break;
+      case 'jump':
+        setTab(btn.dataset.jump);
+        try { window.scrollTo(0, 0); } catch (err) {}
+        break;
+      case 'add-open':
+        openSheet('add', null);
+        break;
+      case 'edit':
+        if (d) openSheet('edit', d.id);
+        break;
+      case 'delete':
+        if (d) { state.deleteDrama = d.id; state.deleteQuote = null; render(); }
+        break;
+      case 'delete-cancel':
+        state.deleteDrama = null;
+        render();
+        break;
+      case 'delete-confirm':
+        if (d) deleteDrama(d);
+        break;
+      case 'ep-plus':
+        if (d) stepEp(d, 1);
+        break;
+      case 'ep-minus':
+        if (d) stepEp(d, -1);
+        break;
+      case 'finish':
+        if (d) setStatus(d, 'done');
+        break;
+      case 'start':
+        if (d) startDrama(d);
+        break;
+      case 'rate':
+        if (d) rateDrama(d, Number(btn.dataset.val));
+        break;
+      case 'status':
+        if (d) setStatus(d, btn.dataset.status);
+        break;
+      case 'end-toggle':
+        if (d) {
+          state.endOpen[d.id] = !state.endOpen[d.id];
+          render();
+        }
+        break;
+      case 'quote-open':
+        if (d) {
+          state.quoteForm = d.id;
+          state.quoteDraft = { text: '', ko: '' };
+          state.focusQuote = true;
+          state.deleteQuote = null;
+          render();
+        }
+        break;
+      case 'quote-cancel':
+        state.quoteForm = null;
+        state.quoteDraft = { text: '', ko: '' };
+        render();
+        break;
+      case 'quote-del':
+        if (qEl) {
+          state.deleteQuote = { dramaId: qEl.dataset.did, quoteId: qEl.dataset.qid };
+          state.deleteDrama = null;
+          render();
+        }
+        break;
+      case 'quote-del-cancel':
+        state.deleteQuote = null;
+        render();
+        break;
+      case 'quote-del-confirm':
+        if (qEl) deleteQuote(qEl.dataset.did, qEl.dataset.qid);
+        break;
+      case 'sheet-close':
+        closeSheet();
+        break;
+      case 'choice': {
+        var grp = btn.closest('.choice-row');
+        if (grp) {
+          var btns = grp.querySelectorAll('.seg-btn');
+          for (var i = 0; i < btns.length; i++) {
+            var on = btns[i] === btn;
+            btns[i].classList.toggle('on', on);
+            btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+          }
+        }
+        break;
+      }
+      default:
+        break;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el) return;
+    if (el.matches && el.matches('textarea.memo')) {
+      var d = findDrama(el.dataset.memo);
+      if (!d) return;
+      d.memo = el.value;
+      el.style.height = 'auto';
+      el.style.height = Math.max(46, el.scrollHeight + 2) + 'px';
+      queueMemoSave(d);
+      return;
+    }
+    if (el.classList && el.classList.contains('text-in') && el.closest('.q-form')) {
+      state.quoteDraft.text = el.value;
+      var form = el.closest('.q-form');
+      var err = form.querySelector('.f-err');
+      if (err) err.hidden = true;
+      el.classList.remove('bad');
+      return;
+    }
+    if (el.classList && el.classList.contains('ko-in') && el.closest('.q-form')) {
+      state.quoteDraft.ko = el.value;
+      return;
+    }
+    if (el.id === 'f-title') {
+      document.getElementById('err-title').hidden = true;
+      el.classList.remove('bad');
+      return;
+    }
+    if (el.id === 'f-total') {
+      var v = el.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (v !== el.value) el.value = v;
+      return;
+    }
+  });
+
+  document.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (el && el.matches && el.matches('textarea.memo')) flushMemo(el.dataset.memo);
+  });
+
+  document.addEventListener('submit', function (e) {
+    if (e.target === sheetForm) {
+      e.preventDefault();
+      submitSheet();
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('q-form')) {
+      e.preventDefault();
+      var form = e.target;
+      var d = findDrama(form.dataset.qform);
+      if (!d) return;
+      var textEl = form.querySelector('.text-in');
+      var koEl = form.querySelector('.ko-in');
+      var errEl = form.querySelector('.f-err');
+      var text = textEl.value.trim();
+      if (!text) {
+        if (errEl) errEl.hidden = false;
+        textEl.classList.add('bad');
+        textEl.focus();
+        return;
+      }
+      d.quotes.push({ id: makeQuoteId(), text: text, ko: koEl.value.trim() });
+      commit(d);
+      state.quoteForm = null;
+      state.quoteDraft = { text: '', ko: '' };
+      render();
+      toast('명대사에 담았어요');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && state.sheet) closeSheet();
+  });
+
+  window.addEventListener('pagehide', function () {
+    Object.keys(state.memoTimers).forEach(flushMemo);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) Object.keys(state.memoTimers).forEach(flushMemo);
+  });
+
+  /* ── 시작: 저장된 값은 읽기만 한다 (기본값을 덮어쓰지 않음) ──── */
+  state.dramas = loadDramas();
+  render();
+})();
+</script>
+</body>
+</html>
