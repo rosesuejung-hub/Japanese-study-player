@@ -284,7 +284,7 @@ function renderList() {
     li.className = i === cur ? 'cur' : '';
     const num = document.createElement('span');
     num.className = 'num';
-    num.textContent = String(i + 1);
+    num.textContent = String(data[cat].length - i);
     num.setAttribute('aria-hidden', 'true');
     if (i === editing) {
       // 인라인 제목 편집: 입력창 + 저장/취소
