@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>나고야 여행 2027 가이드</title>
+<meta name="description" content="인천 → 나고야 4박 5일 여행 가이드 · 여행지 추천 37곳(실제 사진·구글 평점·후기 요약), 일정 초안, 준비물 체크, 메모">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나고야 여행 2027 가이드">
+<meta property="og:title" content="나고야 여행 2027 가이드">
+<meta property="og:description" content="인천 → 나고야 4박 5일 · 여행지 추천 37곳(사진·구글 평점·후기 요약) + 일정 초안 + 준비물 체크 + 메모">
+<meta property="og:url" content="https://rosesuejung-hub.github.io/Japanese-study-player/nagoya-2027.html">
+<meta property="og:image" content="https://rosesuejung-hub.github.io/Japanese-study-player/nagoya-photos/nagoyajo.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나고야 여행 2027 가이드">
+<meta name="twitter:description" content="인천 → 나고야 4박 5일 · 여행지 추천 37곳(사진·평점·후기 요약) + 일정 초안 + 준비물 체크 + 메모">
+<meta name="twitter:image" content="https://rosesuejung-hub.github.io/Japanese-study-player/nagoya-photos/nagoyajo.jpg">
+<style>
+  :root{
+    --bg: #f2e9d8;
+    --paper: #fffdf6;
+    --ink: #17202f;
+    --ink-soft: #5b6479;
+    --line: #d9cdb6;
+    --navy: #1b2a44;
+    --navy-ink: #f7f1e2;
+    --navy-soft: #93a4c2;
+    --accent: #c2402b;
+    --accent-ink: #fff7f2;
+    --accent-soft: #f7ded6;
+    --teal: #0d6a5e;
+    --teal-soft: #dcece7;
+    --shadow: 0 10px 24px rgba(23,32,47,.12), 0 2px 4px rgba(23,32,47,.06);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0c131c;
+      --paper: #17202e;
+      --ink: #f2ece0;
+      --ink-soft: #a3aec1;
+      --line: #2d3b4e;
+      --navy: #22304a;
+      --navy-ink: #f7f1e2;
+      --navy-soft: #9db0cd;
+      --accent: #ff8168;
+      --accent-ink: #26130e;
+      --accent-soft: #3a241d;
+      --teal: #5cc9b4;
+      --teal-soft: #162f2c;
+      --shadow: 0 10px 24px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+    }
+  }
+
+  *{box-sizing: border-box;}
+  html{ -webkit-text-size-adjust: 100%; }
+  body{
+    margin:0;
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(23,32,47,.055) 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  @media (prefers-color-scheme: dark){
+    body{ background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); }
+  }
+  h1,h2,h3{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; margin: 0; line-height: 1.25; }
+  p{ margin: 0; }
+  a{ color: inherit; }
+  svg{ max-width: 100%; display: block; }
+
+  .wrap{ max-width: 520px; margin: 0 auto; }
+  .col{ min-width: 0; }
+  .col > * + *, .stack > * + *{ margin-top: 16px; }
+
+  /* ── 머리말 ───────────────────────────── */
+  .hero{ padding: 4px 2px 0; }
+  .eyebrow{
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .hero h1{ font-size: 30px; letter-spacing: -.01em; margin-top: 2px; }
+  .hero-sub{ color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
+
+  .status{
+    margin-top: 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .status .dot{
+    flex: none; width: 9px; height: 9px; margin-top: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(194,64,43,.16);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  .status b{ display: block; font-size: 14.5px; color: var(--accent); }
+  .status span{ display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin-top: 2px; }
+
+  /* ── 탑승권 ───────────────────────────── */
+  .ticket{
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+  }
+  .ticket-head{
+    background: var(--navy);
+    color: var(--navy-ink);
+    padding: 14px 16px 12px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .ticket-kicker{
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--navy-soft);
+  }
+  .ticket-route{ font-size: 21px; margin-top: 2px; }
+  .ticket-route em{ font-style: normal; color: #ffb4a2; padding: 0 2px; }
+  .ticket-sub{ font-size: 12px; color: var(--navy-soft); margin-top: 3px; letter-spacing: .01em; }
+  .stamp{
+    flex: none;
+    font-family: Jua, sans-serif;
+    font-size: 12px;
+    color: #ffd9cf;
+    border: 1.5px solid #ff9d8a;
+    border-radius: 6px;
+    padding: 3px 7px;
+    transform: rotate(-7deg);
+    letter-spacing: .04em;
+    margin-top: 2px;
+  }
+
+  .legs{ padding: 4px 16px 0; }
+  .leg{ padding: 12px 0 4px; }
+  .leg-head{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip{
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    color: var(--teal); background: var(--teal-soft);
+    border-radius: 999px; padding: 2px 8px;
+  }
+  .chip.ret{ color: var(--accent); background: var(--accent-soft); }
+  .leg-date{ font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .leg-air{ font-size: 12.5px; font-weight: 700; margin-left: auto; }
+
+  .route{
+    display: flex; align-items: stretch; gap: 6px; margin-top: 8px;
+  }
+  .pt{ display: flex; flex-direction: column; flex: none; }
+  .pt .time{ font-family: "JetBrains Mono", Pretendard, monospace; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .pt .code{ font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 12px; letter-spacing: .16em; color: var(--ink-soft); margin-top: -2px; }
+  .pt .city{ font-size: 11.5px; color: var(--ink-soft); }
+  .pt.right{ text-align: right; align-items: flex-end; }
+  .arc{ flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 4px; }
+  .arc svg{ width: 100%; height: 22px; color: var(--ink-soft); }
+  .arc .dur{ font-size: 10.5px; color: var(--ink-soft); white-space: nowrap; margin-top: -2px; }
+
+  .perf{
+    position: relative; height: 0;
+    border-top: 2px dashed var(--line);
+    margin: 12px 0;
+  }
+  .perf::before, .perf::after{
+    content: ""; position: absolute; top: -11px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+  }
+  .perf::before{ left: -27px; }
+  .perf::after{ right: -27px; }
+
+  .stub{
+    border-top: 0;
+    background:
+      linear-gradient(180deg, rgba(13,106,94,.05), rgba(13,106,94,0));
+    padding: 12px 16px 0;
+  }
+  .stub-row{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .stub-label{ font-size: 12px; color: var(--ink-soft); letter-spacing: .02em; }
+  .total{ font-family: "JetBrains Mono", Pretendard, monospace; font-size: 27px; font-weight: 700; letter-spacing: -.03em; }
+  .total .won{ font-family: Pretendard, sans-serif; font-size: 15px; font-weight: 700; margin-left: 1px; }
+  .stub-row.small{ font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .stub-row.small b{ color: var(--ink); font-weight: 700; }
+  .stub-note{
+    font-size: 11.5px; color: var(--ink-soft); line-height: 1.55;
+    border-top: 1px dotted var(--line); margin-top: 10px; padding-top: 8px;
+  }
+  .barcode{
+    height: 34px; margin: 10px -16px 0;
+    background-image: repeating-linear-gradient(90deg,
+      var(--ink) 0 1px, transparent 1px 4px,
+      var(--ink) 4px 6px, transparent 6px 9px,
+      var(--ink) 9px 10px, transparent 10px 15px);
+    opacity: .8;
+  }
+
+  /* ── 확인할 것 ────────────────────────── */
+  .sec-head{ display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .sec-head h2{ font-size: 19px; }
+  .sec-head .hint{ font-size: 11.5px; color: var(--ink-soft); margin-left: auto; letter-spacing: .02em; }
+
+  .cautions{ list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .cautions li{
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .cautions li b{ display: block; font-size: 13.5px; }
+  .cautions li span{ color: var(--ink-soft); }
+  .cautions .n{
+    flex: none; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+    color: var(--accent); padding-top: 2px;
+  }
+
+  .actions{ display: grid; gap: 8px; margin-top: 14px; }
+  .btn{
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 13px;
+    font-size: 14px; font-weight: 700;
+    border: 1.5px solid var(--ink);
+    background: var(--paper); color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn.primary{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn:active{ transform: translateY(1px); }
+  .btn .ic{ font-size: 15px; line-height: 1; }
+
+  /* ── 일정 ─────────────────────────────── */
+  .days{ list-style: none; margin: 0; padding: 0; }
+  .day{ display: flex; gap: 12px; padding-bottom: 14px; position: relative; }
+  .day:last-child{ padding-bottom: 0; }
+  .day::before{
+    content: ""; position: absolute; left: 16px; top: 34px; bottom: 4px;
+    border-left: 2px dotted var(--line);
+  }
+  .day:last-child::before{ display: none; }
+  .day-mark{
+    flex: none; width: 32px; height: 32px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--paper); border: 1.5px solid var(--ink);
+    font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700;
+    line-height: 1; position: relative; z-index: 1;
+  }
+  .day:first-child .day-mark{ background: var(--navy); border-color: var(--navy); color: var(--navy-ink); }
+  .day-body{ min-width: 0; flex: 1; padding-top: 1px; }
+  .day-body h3{ font-size: 15.5px; }
+  .day-date{
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 11px; color: var(--ink-soft); letter-spacing: -.01em;
+  }
+  .day-body p{ font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin-top: 2px; }
+  .day-tag{
+    display: inline-block; font-size: 10px; letter-spacing: .06em;
+    color: var(--teal); background: var(--teal-soft); border-radius: 4px;
+    padding: 0 5px; margin-left: 4px; vertical-align: 2px;
+  }
+
+  /* ── 준비물 ───────────────────────────── */
+  .progress{ display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .bar{ flex: 1; height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar i{ display: block; height: 100%; width: 0; border-radius: 999px; background: var(--teal); transition: width .3s ease; }
+  .progress .count{ font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-soft); }
+
+  .todos{ display: grid; gap: 8px; }
+  .todo{
+    display: flex; gap: 11px; align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 11px 12px;
+    cursor: pointer;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .todo input{ position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .box{
+    flex: none; width: 22px; height: 22px; margin-top: 1px;
+    border: 1.8px solid var(--ink); border-radius: 6px;
+    background: transparent; position: relative;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .box::after{
+    content: ""; position: absolute; left: 6.5px; top: 2px;
+    width: 6px; height: 11px;
+    border: solid var(--paper); border-width: 0 2.4px 2.4px 0;
+    transform: rotate(42deg) scale(.4); opacity: 0;
+    transition: transform .18s ease, opacity .12s ease;
+  }
+  .todo input:checked + .box{ background: var(--teal); border-color: var(--teal); transform: scale(1.04); }
+  .todo input:checked + .box::after{ transform: rotate(42deg) scale(1); opacity: 1; }
+  .todo input:focus-visible + .box{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  .todo-text{ min-width: 0; }
+  .todo-text b{ display: block; font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .todo-text small{ display: block; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+  .todo:has(input:checked){ background: var(--teal-soft); border-color: var(--teal); }
+  .todo:has(input:checked) .todo-text b{ color: var(--teal); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+  /* ── 메모 ─────────────────────────────── */
+  .memos{ display: grid; gap: 10px; }
+  .memo{ background: var(--paper); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px 4px; }
+  .memo-top{ display: flex; align-items: center; gap: 6px; }
+  .memo-top label{ font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .save-flag{
+    margin-left: auto; font-size: 10.5px; color: var(--teal);
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .save-flag.on{ opacity: 1; }
+  .memo textarea{
+    width: 100%; border: 0; background: transparent; resize: vertical;
+    color: var(--ink); font-family: Pretendard, sans-serif; font-size: 13.5px;
+    line-height: 28px; min-height: 56px; padding: 0 0 6px;
+    background-image: repeating-linear-gradient(180deg, transparent 0 27px, var(--line) 27px 28px);
+    background-position: 0 3px;
+  }
+  .memo textarea:focus{ outline: none; }
+  .memo textarea::placeholder{ color: var(--ink-soft); opacity: .75; }
+  .memo:focus-within{ border-color: var(--teal); }
+
+  .foot{
+    margin-top: 22px; padding-top: 12px; border-top: 1px dotted var(--line);
+    font-size: 11.5px; color: var(--ink-soft); line-height: 1.65;
+  }
+  .foot b{ color: var(--ink); font-weight: 700; }
+
+  /* ── 넓은 화면 ────────────────────────── */
+  @media (min-width: 780px){
+    body{ padding-left: 28px; padding-right: 28px; }
+    .wrap{ max-width: 1000px; }
+    .hero h1{ font-size: 36px; }
+    .cols{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .col-b{ display: grid; gap: 22px; }
+    .col-b > * + *{ margin-top: 0; }
+    .wide-hide{ display: none; }
+  }
+  @media (min-width: 1180px){
+    .wrap{ max-width: 1120px; }
+  }
+
+  /* ── 여행지 추천 · 같이 고르기 ──────────── */
+  .spot-note{
+    background: var(--accent-soft);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .spot-note b{ color: var(--accent); }
+  .spot-tabs{
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .spot-tab{
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .spot-tab.active{
+    background: var(--navy);
+    color: var(--navy-ink);
+    border-color: var(--navy);
+  }
+  .spot-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .spot-card{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .spot-card[hidden]{ display: none; }
+  .spot-card input{ position: absolute; opacity: 0; pointer-events: none; }
+  .spot-card .box{
+    margin-top: 2px;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+  }
+  .spot-card input:checked + .box{
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .spot-card input:checked + .box::after{
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid #fff;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(42deg) translateY(-1px);
+  }
+  .spot-card.picked{ border-color: var(--teal); }
+  .spot-body{ flex: 1; min-width: 0; }
+  .spot-head{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .spot-name{ font-weight: 700; font-size: 15px; color: var(--ink); }
+  .spot-tag{
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .spot-meta{ font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 3px; }
+  .spot-desc{ font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+  .spot-pick-count{ font-size: 12px; font-weight: 700; color: var(--teal); }
+
+  .spot-card.picked{ border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+  .price-note{
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ── 여행지 실제 사진 + 상세 안내 ──── */
+  .spot-card{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .spot-photo-wrap{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .spot-photo{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .spot-rating{
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 25, 38, .76);
+    color: #fff;
+  }
+  .spot-row{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .spot-tip{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(13, 106, 94, .06);
+    line-height: 1.45;
+  }
+  .spot-actions{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .spot-map-link{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    text-decoration: none;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    display: inline-flex;
+    align-items: center;
+  }
+
+
+  /* ── 추천 순위 배지 ──── */
+  .spot-rank{
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 25, 38, .82);
+    color: #fff;
+    letter-spacing: -0.02em;
+    box-shadow: 0 2px 6px rgba(0,0,0,.22);
+  }
+  .spot-rank.top1{ background: #c98a00; color: #fff; }
+  .spot-rank.top2{ background: #64748b; color: #fff; }
+  .spot-rank.top3{ background: #9a5b32; color: #fff; }
+  .spot-rank.unrated{ background: rgba(100,116,139,.75); font-weight: 600; font-size: 11px; }
+  .rank-note{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+    line-height: 1.45;
+  }
+
+
+  .spot-review{
+    font-size: 12px;
+    color: var(--ink);
+    margin-top: 5px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(194, 64, 43, .055);
+    line-height: 1.45;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Trip plan · 2027</div>
+    <h1>나고야 여행 2027</h1>
+    <p class="hero-sub">인천 → 나고야 · 4박 5일 · 어른 2명</p>
+
+    <div class="status" role="note">
+      <i class="dot" aria-hidden="true"></i>
+      <div>
+        <b>항공권 후보 · 아직 예약 전</b>
+        <span>지금 보이는 건 확정된 예약이 아니라, 찾아 둔 가장 싼 후보예요. 좌석과 최종 금액은 결제 직전에 꼭 다시 확인해야 해요.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="cols" style="margin-top:16px">
+    <div class="col col-a stack">
+
+      <!-- 여행지 추천 -->
+      <section aria-labelledby="spots">
+        <div class="sec-head">
+          <h2 id="spots">여행지 추천 · 같이 고르기</h2>
+          <span class="spot-pick-count" id="spotCount">0곳 선택</span>
+        </div>
+        <div class="spot-note">
+          <b>1월 체크 포인트:</b> 나고야성 천수각 내부는 폐관 중(혼마루 어전만 관람), 나바나노사토는 <b>1/6·7 휴장</b>, <b>시라카와고 라이트업은 1/11·17·24·31</b> 한정, 도쿠가와·도요타·노리타케·과학관은 <b>월요일 휴관</b>이에요. 가고 싶은 곳을 누르면 체크되고, 체크한 곳은 이 브라우저에만 저장돼요!
+        </div>
+        <div class="spot-tabs" role="tablist" aria-label="여행지 분류">
+          <button type="button" class="spot-tab active" data-cat="all">전체</button>
+          <button type="button" class="spot-tab" data-cat="city">시내</button>
+          <button type="button" class="spot-tab" data-cat="daytrip">근교</button>
+          <button type="button" class="spot-tab" data-cat="winter">야경·실내</button>
+          <button type="button" class="spot-tab" data-cat="food">먹거리</button>
+        </div>
+        <p class="rank-note">⭐ 구글 평점 · 리뷰 수 순으로 정렬했어요 (대표 명소·가게 기준, 미집계 3곳은 맨 아래).</p>
+        <div class="spot-list" id="spotList">
+<label class="spot-card" data-cat="winter">
+<div class="spot-photo-wrap"><span class="spot-rank top1">🥇 1위</span><img class="spot-photo" src="nagoya-photos/toyota.jpg" alt="toyota" loading="lazy"><span class="spot-rating">★ 4.6 (14,541)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.toyota">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">도요타 산업기술기념관</span><span class="spot-tag">야경·실내</span></span>
+              <div class="spot-meta">09:30~17:00 (입장 16:30) · 월요일 휴관 · 성인 1,000엔</div>
+              <div class="spot-desc">메이테쓰 사코역 도보 3분. 실제 방직기계·자동차 시연이 볼 만한 실내 코스.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 실제 방직기·자동차 공정이 움직여 볼거리가 꽉 차 있다는 호평 다수. 최소 2~3시간 넉넉히 잡으라는 평.</div><div class="spot-tip">💡 나고야역 도보 20분 / 사코역 도보 3분 · 실제 방직기·로봇 시연 재미있어 어른도 만족</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=11805139369241827115&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank top2">🥈 2위</span><img class="spot-photo" src="nagoya-photos/hitsumabushi.jpg" alt="hitsumabushi" loading="lazy"><span class="spot-rating">★ 4.5 (8,038)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.hitsumabushi">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">히츠마부시 (장어덮밥)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">그냥 → 파·와사비 양념 → 육수 부어 오차즈케, 3단계로 나눠 먹어요. (아쓰타 호라이켄 등)</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 겉바속촉 장어와 3가지(그대로·양념·오차즈케) 먹는 재미가 압도적이라는 평. 웨이팅 길어 일찍 가라는 팁 많음.</div><div class="spot-tip">💡 대표 가게: 아쓰타 호라이켄 본점/마쓰자카야점 · 웨이팅 길어 식사 시간 피해 방문 추천</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=16130495074951860438&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank top3">🥉 3위</span><img class="spot-photo" src="nagoya-photos/takayama.jpg" alt="takayama" loading="lazy"><span class="spot-rating">★ 4.5 (1,468)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.takayama">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">히다 타카야마 옛 거리</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">시라카와고와 묶어 당일치기 인기</div>
+              <div class="spot-desc">에도 시대 목조 거리가 그대로 남은 소도시. 히다 소고기 초밥·미타라시 당고 간식이 유명해요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 눈 내린 옛 목조 거리와 히다규 스시·당고 조합이 최고라는 후기. 오후 4~5시 지나면 가게가 빨리 닫는다는 점 주의.</div><div class="spot-tip">💡 시라카와고와 묶어 당일 투어로 많이 방문 · 히다 규 스시·미타라시 당고 간식 추천</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=9208866768243964046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">4위</span><img class="spot-photo" src="nagoya-photos/tenmusu.jpg" alt="tenmusu" loading="lazy"><span class="spot-rating">★ 4.5 (533)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.tenmusu">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">텐무스 (새우튀김 주먹밥)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">한입 크기 주먹밥 속에 바삭한 새우튀김. 근교 이동할 때 도시락·간식으로 최고!</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 새우튀김이 고소하고 짭조름해 간식·기차 도시락으로 계속 손이 간다는 평. 양은 작아 여럿 사라는 의견.</div><div class="spot-tip">💡 대표 가게: 센주(오스) · 한입에 쏙 들어가 이동할 때 도시락·간식으로 최고</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=17425243770505302340&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="winter">
+<div class="spot-photo-wrap"><span class="spot-rank">5위</span><img class="spot-photo" src="nagoya-photos/aquarium.jpg" alt="aquarium" loading="lazy"><span class="spot-rating">★ 4.4 (24,559)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.aquarium">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야항 수족관</span><span class="spot-tag">야경·실내</span></span>
+              <div class="spot-meta">통상 09:30~17:30 · 성인 2,030엔 · 월요일 휴관</div>
+              <div class="spot-desc">대형 수조와 돌고래 쇼로 유명한 수족관. 폐관 1시간 전 입장 마감.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 범고래·돌고래 스케일이 크고 실내라 겨울에 쾌적하다는 호평. 주말엔 쇼 자리를 미리 잡아야 한다는 평.</div><div class="spot-tip">💡 나고야코역 3번 출구 도보 5분 · 범고래·돌고래 쇼 시간표 먼저 확인!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=11648950608865910462&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank">6위</span><img class="spot-photo" src="nagoya-photos/inuyama.jpg" alt="inuyama" loading="lazy"><span class="spot-rating">★ 4.4 (20,220)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.inuyama">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">국보 이누야마성 &amp; 성하마을</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">09:00~17:00 (입장 16:30) · 메이테쓰 직통 약 25분</div>
+              <div class="spot-desc">원형 목조 천수각이 남은 국보 성. 아래 옛 거리에서 꼬치·당고 먹으며 산책하기 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 현존 최조기 천수각 계단이 가파르지만 꼭대기 강 뷰가 멋지다는 후기. 성하마을 간식 코스와 같이 보면 만족도 높음.</div><div class="spot-tip">💡 메이테쓰 나고야역 특급 직통 약 25분 · 성 아래 옛 거리(조카마치) 간식 투어 포함</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=2907911676265494069&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="winter">
+<div class="spot-photo-wrap"><span class="spot-rank">7위</span><img class="spot-photo" src="nagoya-photos/science.jpg" alt="science" loading="lazy"><span class="spot-rating">★ 4.4 (14,327)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.science">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야시 과학관 (플라네타륨)</span><span class="spot-tag">야경·실내</span></span>
+              <div class="spot-meta">월요일·셋째 금요일 휴관 · 상영 시작 후 입장 불가</div>
+              <div class="spot-desc">대형 은색 돔이 상징인 실내 과학관. 춥거나 눈·비 오는 날 반나절 코스로 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 거대한 플라네타륨이 황홀하고 체험 전시가 알차다는 평. 인기 회차는 오전에 매진되니 서두르라는 후기.</div><div class="spot-tip">💡 후시미역 4·5번 출구 도보 5분 · 대형 은색 돔 플라네타륨은 오전 입장 후 현장 예매</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=4127506311404377875&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank">8위</span><img class="spot-photo" src="nagoya-photos/higashiyama.jpg" alt="higashiyama" loading="lazy"><span class="spot-rating">★ 4.4 (9,578)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.higashiyama">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">히가시야마 동식물원 &amp; 스카이타워</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">지하철로 간편 이동 · 코알라 &amp; 온실</div>
+              <div class="spot-desc">나고야 대표 동식물원. 추운 겨울엔 따뜻한 대온실과 전망대 코스가 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 규모가 넓고 코알라·대온실이 인기라는 평. 다 둘러보면 꽤 많이 걸어야 하니 편한 신발 추천.</div><div class="spot-tip">💡 히가시야마선 히가시야마코엔역 3번 출구 · 코알라관+대온실(겨울엔 따뜻해요!)</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=8072374090636924269&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="winter">
+<div class="spot-photo-wrap"><span class="spot-rank">9위</span><img class="spot-photo" src="nagoya-photos/nabana.jpg" alt="nabana" loading="lazy"><span class="spot-rating">★ 4.4 (7,160)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.nabana">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나바나노사토 일루미네이션</span><span class="spot-tag">야경·실내</span></span>
+              <div class="spot-meta">2027.1.6·7 휴장 · 1월 점등 17:20~17:40 · 막차 21:05</div>
+              <div class="spot-desc">메이테쓰 버스센터 4층 22번 직통 약 35분(편도 1,200엔). 겨울 빛 터널이 장관이에요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 빛의 터널이 사진보다 실제가 더 장관이라는 호평. 1월 밤엔 꽤 춥고 귀국 버스 줄이 길 수 있다는 팁.</div><div class="spot-tip">💡 메이테쓰 버스센터 직행 고속버스 약 35분 · 1월 점등 17:20~40, 막차 시간 미리 체크!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=17139254563124567852&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">10위</span><img class="spot-photo" src="nagoya-photos/tokugawa.jpg" alt="tokugawa" loading="lazy"><span class="spot-rating">★ 4.3 (6,997)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.tokugawa">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">도쿠가와 미술관 &amp; 도쿠가와엔</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">정원 09:30~17:30(300엔) · 미술관 10:00~17:00 · 월요일 휴관</div>
+              <div class="spot-desc">고즈넉한 일본 전통 정원과 도쿠가와 가문 유물. 미술관은 2027년 1월 4일까지 휴관하니 1월 5일 이후 방문 추천.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 정원 산책로가 차분하고 미술관 전시 품질이 높다는 평. 북적이는 명소보다 조용한 곳 좋아하는 분께 인기.</div><div class="spot-tip">💡 나고야역에서 시버스/관광버스(메구루) 약 25분 · 정원만 1/5 이전에도 먼저 볼 수 있음</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=1946457785494895523&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">11위</span><img class="spot-photo" src="nagoya-photos/shirotori.jpg" alt="shirotori" loading="lazy"><span class="spot-rating">★ 4.3 (3,271)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.shirotori">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">시라토리 정원</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">아쓰타 신궁 근처 · 고즈넉한 일본 정원</div>
+              <div class="spot-desc">넓은 연못과 찻집이 있는 회유식 정원. 겨울 조용히 산책하며 차 한잔하기 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 도심 한복판인데 정말 조용하고 겨울 연못·차실 풍경이 예쁘다는 후기. 아쓰타 신궁과 묶으면 동선 좋다는 평.</div><div class="spot-tip">💡 진구니시역 4번 출구 도보 10분 · 아쓰타 신궁 갔다가 걸어서 묶으면 동선 딱!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=722940793377007189&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">12위</span><img class="spot-photo" src="nagoya-photos/morning.jpg" alt="morning" loading="lazy"><span class="spot-rating">★ 4.3 (445)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.morning">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야 모닝 서비스 &amp; 오구라 토스트</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">커피 한 잔 시키면 두꺼운 토스트·달걀·단팥이 나오는 나고야식 아침 카페 문화.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 오전 11시 전 커피 가격에 두툼한 토스트·달걀이 공짜라 만족도 높음. 인기 지점은 아침에도 줄이 있음.</div><div class="spot-tip">💡 대표 가게: 코메다 커피 본점·지점 · 오전 11시 전 커피 시키면 토스트·달걀 무료!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=17420842870463248140&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">13위</span><img class="spot-photo" src="nagoya-photos/onimanju.jpg" alt="onimanju" loading="lazy"><span class="spot-rating">★ 4.3 (402)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.onimanju">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">오니만주 (고구마 떡 간식)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">달달한 고구마를 깍둑 썰어 쫄깃한 떡 반죽에 넣은 나고야 전통 겨울 간식.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 갓 찐 따끈하고 쫄깃한 떡에 달달한 고구마가 가득해 어른·아이 다 좋아한다는 평. 당일 먹는 게 가장 맛있음.</div><div class="spot-tip">💡 대표 가게: 우메가오카 모치분(오스) · 갓 찐 따끈한 고구마 떡은 겨울에 진리!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=6125085487963970194&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">14위</span><img class="spot-photo" src="nagoya-photos/nagoyajo.jpg" alt="castle" loading="lazy"><span class="spot-rating">★ 4.2 (46,780)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.castle">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야성 (혼마루 어전)</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">09:00~16:30 (어전 입장 16:00 마감) · 성인 1,000엔 · 12/29~1/1 휴관</div>
+              <div class="spot-desc">천수각 내부는 내진 문제로 폐관 중이라 금빛 병풍이 화려한 혼마루 어전 위주로 관람해요. 정문에서 어전까지 도보 약 10분.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 혼마루 어전 금빛 병풍과 천장이 화려해 볼 가치가 크다는 평. 다만 천수각 내부 입장이 막힌 점은 아쉽다는 의견.</div><div class="spot-tip">💡 지하철 메이조선 나고야조역 7번 출구 도보 5분 · 혼마루 어전 금빛 병풍 필수 관람</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=13390302821165147767&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">15위</span><img class="spot-photo" src="nagoya-photos/osukannon.jpg" alt="osukannon" loading="lazy"><span class="spot-rating">★ 4.2 (12,510)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.osukannon">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">오스 칸논 &amp; 만쇼지 절</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">오스 상점가 중심 · 산책 필수</div>
+              <div class="spot-desc">붉은 본당이 인상적인 사찰. 오스 상점가랑 바로 이어져 묶어 보기 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 붉은 본당이 웅장하고 상점가 바로 앞이라 들르기 편하다는 평. 비둘기가 많아 싫어하는 분은 살짝 주의.</div><div class="spot-tip">💡 오스칸논역 2번 출구 바로 앞 · 오스 상점가 들어가는 관문, 아침·낮 방문 추천</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=2881118202202290152&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">16위</span><img class="spot-photo" src="nagoya-photos/osu.jpg" alt="osu" loading="lazy"><span class="spot-rating">★ 4.2 (10,849)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.osu">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">오스 상점가 &amp; 오스 관음</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">월요일도 운영 · 실내 아케이드</div>
+              <div class="spot-desc">지붕 있는 아케이드라 겨울에도 따뜻하게 걷기 좋아요. 잡화·빈티지·간식 거리가 쭉 이어져 있어요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 먹거리·소품·빈티지숍이 몰려 구경하는 재미가 크고 지붕 있어 비·눈 와도 좋다는 후기. 오후엔 꽤 붐빔.</div><div class="spot-tip">💡 쓰루마이선 오스칸논역·가미마에즈역 도보 3분 · 아케이드 지붕 있어 추운 날도 쾌적</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=630004074376698532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">17위</span><img class="spot-photo" src="nagoya-photos/osufood.jpg" alt="osufood" loading="lazy"><span class="spot-rating">★ 4.2 (10,849)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.osufood">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">오스 상점가 길거리 간식</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">닭튀김(가라아게)·당고·말차 젤라또·타코야키까지 걸어 다니며 하나씩!</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 길거리 간식 종류가 많고 가격도 부담 없어 조금씩 나눠 먹기 최고라는 평. 현금 조금 챙기면 편하다는 후기.</div><div class="spot-tip">💡 오스 상점가 골목 곳곳 · 작은 현금(동전·천엔) 챙기면 간식 사 먹기 훨씬 편해요</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=630004074376698532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">18위</span><img class="spot-photo" src="nagoya-photos/miraitower.jpg" alt="miraitower" loading="lazy"><span class="spot-rating">★ 4.2 (8,857)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.miraitower">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">추부 전력 미라이 타워 &amp; 히사야오도리 공원</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">사카에 중심 · 낮 산책 &amp; 밤 야경</div>
+              <div class="spot-desc">오아시스21 바로 옆 잔디 공원과 전망 타워. 예쁜 카페 테라스가 쭉 모여 있어요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 밤에 켜진 타워와 앞 잔디 공원 카페 분위기가 깔끔하고 예쁘다는 평. 전망대는 해 질 녘 야경 시간대 추천.</div><div class="spot-tip">💡 사카에역·히사야오도리역 직결 · 저녁 야경과 1층 테라스 카페 거리가 인기</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=16888877478615489730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">19위</span><img class="spot-photo" src="nagoya-photos/noritake.jpg" alt="noritake" loading="lazy"><span class="spot-rating">★ 4.2 (8,384)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.noritake">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">노리타케의 숲</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">숍 10:00~18:00 · 뮤지엄 10:00~17:00 · 월요일 휴관</div>
+              <div class="spot-desc">나고야역 근처 붉은 벽돌 정원과 도자기 공원. 예쁜 그릇 구경하고 카페에서 쉬어가기 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 붉은 벽돌 건물과 초록 정원이 사진 맛집이고 도자기 숍 구경이 즐겁다는 평. 나고야역 근처 쉬어가기 딱 좋음.</div><div class="spot-tip">💡 나고야역 도보 15분 / 가메지마역 도보 5분 · 아울렛·도자기 박물관·예쁜 벽돌 포토존</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=16165763352278226642&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">20위</span><img class="spot-photo" src="nagoya-photos/ebisand.jpg" alt="ebisand" loading="lazy"><span class="spot-rating">★ 4.2 (2,264)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.ebisand">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">에비후라이 샌드 (콤파루 카페)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">바삭한 왕새우튀김 3개와 아삭한 양배추·달걀을 듬뿍 끼운 나고야 명물 샌드위치.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 왕새우튀김이 바삭하고 소스가 고소해 또 생각난다는 후기. 식사 대용으로도 든든하다는 평.</div><div class="spot-tip">💡 대표 가게: 콤파루(오스 본점·사카에 지하) · 포장해서 신칸센·버스에서 먹어도 굿</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=12588659716066530604&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">21위</span><img class="spot-photo" src="nagoya-photos/oasis21.jpg" alt="sakae" loading="lazy"><span class="spot-rating">★ 4.1 (13,154)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.sakae">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">사카에 &amp; 오아시스21</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">저녁 야경 산책 추천</div>
+              <div class="spot-desc">나고야 최대 번화가. 밤에 오아시스21 옥상(물의 우주선)과 미라이 타워 조명이 예뻐요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 물의 우주선 옥상 야경이 나고야 대표 포토존이라는 평. 바람 많이 부는 날엔 꽤 추우니 짧게 보고 내려오라는 팁.</div><div class="spot-tip">💡 사카에역 직결 · 밤 조명 켜진 물의 우주선 옥상에서 미라이 타워 야경 인생샷</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=6106570356913046486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank">22위</span><img class="spot-photo" src="nagoya-photos/ghibli.jpg" alt="ghibli" loading="lazy"><span class="spot-rating">★ 4.1 (9,313)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.ghibli">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">지브리 파크 (나가쿠테)</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">사전 예약 필수 · 화요일 휴관 · 평일 10시 / 주말 9시~17시</div>
+              <div class="spot-desc">현장 매표 없음. 히가시야마선→리니모 환승 또는 메이테쓰 버스센터 직통 버스로 이동해요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 디테일과 세계관 구현이 감동적이라는 팬 후기. 구역 간 거리가 꽤 멀고 티켓팅이 어렵다는 점 참고.</div><div class="spot-tip">💡 아이치 고속교통 리니모 아이치큐하쿠키넨코엔역 하차 · 사전 티켓 없으면 입장 불가</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=3897385516668359307&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">23위</span><img class="spot-photo" src="nagoya-photos/misokatsu.jpg" alt="misokatsu" loading="lazy"><span class="spot-rating">★ 4.1 (6,661)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.misokatsu">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">미소카츠 (된장 돈카츠)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">달큰하고 진한 붉은 된장 소스를 듬뿍 올린 나고야 대표 돈카츠.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 달콤 짭조름한 붉은 된장 소스가 밥도둑이라는 평. 다소 진하고 짜게 느껴질 수 있어 철판·양배추와 같이 먹는 걸 추천.</div><div class="spot-tip">💡 대표 가게: 야바톤(야바초 본점·나고야역 에스카) · 철판 미소카츠 강추</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=998878612653937480&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">24위</span><img class="spot-photo" src="nagoya-photos/piyorin.jpg" alt="piyorin" loading="lazy"><span class="spot-rating">★ 4.1 (696)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.piyorin">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">피요링 (병아리 푸딩 케이크)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">나고야역에서 줄 서서 사 가는 귀여운 병아리 디저트. 부드러운 푸딩·바바루아 맛!</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 비주얼이 너무 귀엽고 푸딩 식감이 부드럽다는 후기. 흔들리면 망가져서 들고 이동하기 조심스럽다는 웃픈 평.</div><div class="spot-tip">💡 판매처: 나고야역 피요링 숍 · 오전·오후 입고 시간 맞춰 줄 서는 초인기 디저트</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=9033897483046779146&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">25위</span><img class="spot-photo" src="nagoya-photos/uiro.jpg" alt="uiro" loading="lazy"><span class="spot-rating">★ 4.1 (284)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.uiro">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">우이로 (전통 쌀떡 선물)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">말차·팥·흑설탕 등 다양한 맛의 쫄깃한 쌀떡. 나고야역에서 선물용으로 인기예요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 부드럽고 은은하게 달아 차랑 잘 어울리고 개별 포장돼 선물로 반응 좋다는 평. 유통기한은 길지 않으니 마지막 날 구매 추천.</div><div class="spot-tip">💡 대표 가게: 아오야기 소혼케(오스·나고야역) · 한입 낱개 포장이라 선물 나누기 편함</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=17126903284138365644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">26위</span><img class="spot-photo" src="nagoya-photos/meieki.jpg" alt="meieki" loading="lazy"><span class="spot-rating">★ 4 (11,398)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.meieki">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야역 지하상가(에스카) &amp; 다카시마야</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">비·추위 걱정 없는 실내 쇼핑</div>
+              <div class="spot-desc">나고야 로컬 맛집 지점부터 백화점·드럭스토어·기념품까지 한 번에 해결할 수 있어요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 공항철도 내리자마자 쇼핑·식사·선물을 한 번에 끝낼 수 있어 편하다는 평. 다만 지하상가 길이 복잡해 초행길엔 헤맴 주의.</div><div class="spot-tip">💡 공항철도(뮤스카이) 내리면 바로! · 마지막 날 쇼핑·선물·식사 몰아 보기 최고</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=9500254849627796144&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">27위</span><img class="spot-photo" src="nagoya-photos/taiwanramen.jpg" alt="taiwanramen" loading="lazy"><span class="spot-rating">★ 4 (3,496)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.taiwanramen">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">타이완 라멘</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">이름과 달리 나고야에서 탄생한 얼큰한 고기 고명 라멘. 매운 국물 생각날 때 딱!</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 마늘·고추·다진 고기 풍미가 얼큰해 추운 날 최고라는 평. 기본 맛이 상당히 매워 못 드시는 분은 순한맛('아메리칸') 필수.</div><div class="spot-tip">💡 대표 가게: 미센(이마이케 본점·나고야역점) · 맵기 조절('아메리칸'=순한맛) 가능!</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=15334420507011898991&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">28위</span><img class="spot-photo" src="nagoya-photos/ankake.jpg" alt="ankake" loading="lazy"><span class="spot-rating">★ 4 (1,201)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.ankake">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">안카케 스파게티</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">후추 향 걸쭉한 토마토 소스에 굵은 면을 비벼 먹는 나고야만의 이색 양식.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 후추 향이 톡 쏘는 걸쭉한 소스가 처음엔 낯설지만 은근 중독성 있다는 호불호 갈리는 로컬 후기.</div><div class="spot-tip">💡 대표 가게: 스파게티 하우스 요코이 · 소스가 후추 향 알싸하게 진한 로컬 소울푸드</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=13560274134948850216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank">29위</span><img class="spot-photo" src="nagoya-photos/shikemichi.jpg" alt="shikemichi" loading="lazy"><span class="spot-rating">★ 4 (731)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.shikemichi">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">시케미치 거리 &amp; 엔도지 상점가</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">나고야역 도보권 · 조용한 옛 골목</div>
+              <div class="spot-desc">에도 시대 흙벽 창고(쿠라)가 이어진 감성 골목과 레트로 카페·소품가게가 많아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 관광객이 적어 조용히 옛 골목 사진 찍고 카페 들르기 좋다는 평. 월요일·저녁엔 닫는 가게가 많음.</div><div class="spot-tip">💡 고쿠사이센터역 도보 5분 · 주말엔 작은 카페·갤러리 분위기 최고, 조용한 산책 코스</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=18368573390334750266&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">30위</span><img class="spot-photo" src="nagoya-photos/tebasaki.jpg" alt="tebasaki" loading="lazy"><span class="spot-rating">★ 3.9 (1,736)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.tebasaki">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">테바사키 (닭날개 튀김)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">바삭하게 튀긴 닭날개에 짭조름한 간장과 후추 향을 입힌 야식·맥주 안주 명물.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 후추 향 짭조름하고 바삭해 맥주 안주로 최고라는 평. 간이 센 편이라 싱겁게 드시는 분은 '후라이보' 추천.</div><div class="spot-tip">💡 대표 가게: 세카이노 야마짱(매콤 후추향) / 후라이보(달콤 짭조름) · 야식·포장 인기</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=6247528068591419659&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">31위</span><img class="spot-photo" src="nagoya-photos/kishimen.jpg" alt="kishimen" loading="lazy"><span class="spot-rating">★ 3.9 (1,352)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.kishimen">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">키시멘 (납작 우동)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">넓적하고 부드러운 면에 가쓰오부시 국물을 얹어 가볍게 먹기 좋아요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 납작하고 부드러운 면발과 가쓰오 국물이 깔끔해 기차 타기 전 한 그릇 뚝딱하기 좋다는 후기.</div><div class="spot-tip">💡 대표 가게: 스미요시(나고야역 신칸센/재래선 승강장) · 기차 타기 전 5분 컷 별미</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=12505513970436649952&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">32위</span><img class="spot-photo" src="nagoya-photos/cochin.jpg" alt="cochin" loading="lazy"><span class="spot-rating">★ 3.9 (331)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.cochin">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">나고야 코친 오야코동</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">쫄깃하고 고소한 일본 3대 토종닭에 부드러운 반숙 달걀을 얹은 든든한 덮밥.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 닭고기가 탱글탱글하고 반숙 달걀이 부드럽다는 평. 역 안 지점이라 접근성은 좋으나 양은 적당하다는 의견.</div><div class="spot-tip">💡 대표 가게: 토리카이 소혼케(나고야역 에스카) · 폭신한 계란+진한 닭 육수</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=9040321965979937824&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">33위</span><img class="spot-photo" src="nagoya-photos/misonikomi.jpg" alt="misonikomi" loading="lazy"><span class="spot-rating">★ 3.8 (826)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.misonikomi">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">미소니코미 우동 (겨울 강추)</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">진한 붉은 된장 육수에 쫄깃·꼬들한 면을 보글보글 뚝배기에 끓여 내는 겨울 별미.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 뜨끈한 뚝배기 진한 된장 국물이 겨울에 몸 녹이기 좋다는 평. 기본 면이 꽤 설익은 듯 꼬들해 호불호 갈림.</div><div class="spot-tip">💡 대표 가게: 야마모토야 본가/소혼케 · 꼬들한 면이 특징(부드러운 면 요청 가능)</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=15861995165375423154&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="food">
+<div class="spot-photo-wrap"><span class="spot-rank">34위</span><img class="spot-photo" src="nagoya-photos/napolitan.jpg" alt="napolitan" loading="lazy"><span class="spot-rating">★ 3.6 (363)</span></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.napolitan">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">철판 나폴리탄</span><span class="spot-tag">먹거리</span></span>
+              <div class="spot-desc">뜨겁게 달군 무쇠 팬에 계란을 얇게 깔고 그 위에 올린 옛날 감성 케첩 파스타.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 달군 철판에 계란을 곁들인 추억의 맛이라는 평. 특별히 화려하진 않지만 한 번쯤 로컬 경험으로 무난하다는 의견.</div><div class="spot-tip">💡 대표 가게: 카페 리옹(나고야역 근처) · 모닝 세트랑 같이 주문해도 좋아요</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=14700785371122845393&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="city">
+<div class="spot-photo-wrap"><span class="spot-rank unrated">후기 미집계</span><img class="spot-photo" src="nagoya-photos/atsuta.jpg" alt="atsuta" loading="lazy"></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.atsuta">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">아쓰타 신궁</span><span class="spot-tag">시내</span></span>
+              <div class="spot-meta">경내 24시간 개방 · 보물관 09:00~16:30 (월요일 가능)</div>
+              <div class="spot-desc">숲이 깊은 유서 깊은 신사. 보물관·구사나기관 입장은 16:00 마감이에요.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 도심 속 울창한 숲길 공기가 맑고 경건한 분위기라 산책하기 좋다는 후기 (구글 지도 평점 미표시).</div><div class="spot-tip">💡 메이테쓰 진구마에역 도보 3분 · 참배길 울창한 삼나무 숲, 옆 호라이켄 본점과 세트</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=3190678897083822754&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank unrated">후기 미집계</span><img class="spot-photo" src="nagoya-photos/shirakawa.jpg" alt="shirakawa" loading="lazy"></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.shirakawa">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">시라카와고 (메모 반영 · 겨울 설경)</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">라이트업: 2027.1.11·17·24·31 한정 · 사전 예약 필수</div>
+              <div class="spot-desc">나고야역 메이테쓰 버스센터 4층 출발 당일 버스 투어 이용(타카야마 포함 코스 많음, 1인 약 26,000엔). 미끄럼 방지 신발 필수!</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 겨울 설경 속 합장촌 풍경이 동화 같다는 후기 다수. 성수기엔 사람이 많고 방한화가 필수라는 팁 (구글 지도 평점 미표시).</div><div class="spot-tip">💡 나고야역 메이테쓰 버스센터 4F 출발 투어(사전 예약 필수) · 방한화·핫팩 꼭 챙기기</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=17181835077060011481&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+<label class="spot-card" data-cat="daytrip">
+<div class="spot-photo-wrap"><span class="spot-rank unrated">후기 미집계</span><img class="spot-photo" src="nagoya-photos/gero.jpg" alt="gero" loading="lazy"></div>
+<div class="spot-row">
+<input type="checkbox" data-key="pub_nagoya_spot.gero">
+<span class="box" aria-hidden="true"></span>
+<span class="spot-body">
+              <span class="spot-head"><span class="spot-name">게로 온천 (겨울 당일·1박 추천)</span><span class="spot-tag">근교</span></span>
+              <div class="spot-meta">나고야역 JR 특급 약 1시간 30분 · 일본 3대 명천</div>
+              <div class="spot-desc">부드러운 온천수와 강가 노천탕, 무료 족욕이 유명한 겨울 힐링 코스.</div>
+            <div class="spot-review">🗣️ <b>후기 요약</b> · 물 매끈하고 온천 마을 분위기가 한적해 하루 푹 쉬기 좋다는 평. 겨울 밤엔 기온이 크게 내려감 (구글 지도 평점 미표시).</div><div class="spot-tip">💡 나고야역 JR 특급 히다(Hida) 약 1시간 30분 · 강가 무료 족욕·온천 푸딩 인기</div><div class="spot-actions"><a class="spot-map-link" href="https://maps.google.com/?cid=680547362840891704&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" onclick="event.stopPropagation();">지도에서 보기 ↗</a></div></span>
+</div>
+</label>
+        </div>
+      </section>
+
+      <section aria-labelledby="plan">
+        <div class="sec-head">
+          <h2 id="plan">일정 초안</h2>
+          <span class="hint">예약 아님 · 조정 가능</span>
+        </div>
+        <ol class="days">
+          <li class="day">
+            <div class="day-mark">1</div>
+            <div class="day-body">
+              <h3>인천 출발 · 나고야 도착</h3>
+              <div class="day-date">1/9 (토)</div>
+              <p>17:10 인천 출발, 19:00 츄부 도착. 숙소 체크인하고 근처에서 첫 저녁.</p>
+            </div>
+          </li>
+          <li class="day">
+            <div class="day-mark">2</div>
+            <div class="day-body">
+              <h3>나고야 시내</h3>
+              <div class="day-date">1/10 (일)</div>
+              <p>나고야성과 오스 상점가. 오후엔 사카에 쪽을 천천히 걸어 보기.</p>
+            </div>
+          </li>
+          <li class="day">
+            <div class="day-mark">3</div>
+            <div class="day-body">
+              <h3>근교 나들이 또는 미술관</h3>
+              <div class="day-date">1/11 (월)</div>
+              <p>이누야마·기후 같은 근교나, 시내 미술관·박물관 중에서 그날 마음대로.</p>
+            </div>
+          </li>
+          <li class="day">
+            <div class="day-mark">4</div>
+            <div class="day-body">
+              <h3>시내 쇼핑과 맛집</h3>
+              <div class="day-date">1/12 (화)</div>
+              <p>나고야역·사카에에서 쇼핑. 미소카츠나 히츠마부시 같은 나고야 음식 도전.</p>
+            </div>
+          </li>
+          <li class="day">
+            <div class="day-mark">5</div>
+            <div class="day-body">
+              <h3>공항 이동 · 귀국</h3>
+              <div class="day-date">1/13 (수)</div>
+              <p>10:55 츄부 출발이라 아침은 넉넉히. 13:05 인천 도착.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+            
+
+      <section aria-labelledby="todo">
+        <div class="sec-head">
+          <h2 id="todo">준비물 체크</h2>
+        </div>
+        <div class="progress">
+          <div class="bar"><i id="bar"></i></div>
+          <span class="count" id="count" aria-live="polite">0 / 6</span>
+        </div>
+        <div class="todos">
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.flight">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>2인 항공권 최종 확인</b><small>2자리와 최종 금액을 결제 전에 다시 보기</small></span>
+          </label>
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.stay">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>숙소 예약</b><small>1월 9일~13일, 4박</small></span>
+          </label>
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.passport">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>여권 확인</b><small>두 사람 모두 유효기간 남았는지</small></span>
+          </label>
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.transfer">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>공항 이동 계획</b><small>귀국편이 10:55 출발이라 아침 이동 시간부터</small></span>
+          </label>
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.insurance">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>여행자보험</b><small>출발 전에 가입</small></span>
+          </label>
+          <label class="todo">
+            <input type="checkbox" data-key="pub_nagoya_check.packing">
+            <span class="box" aria-hidden="true"></span>
+            <span class="todo-text"><b>짐 싸기</b><small>기내수하물 1개씩, 위탁은 따로 결제</small></span>
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="memo">
+        <div class="sec-head">
+          <h2 id="memo">메모</h2>
+          <span class="hint">이 브라우저에만 저장돼요</span>
+        </div>
+        <div class="memos">
+          <div class="memo">
+            <div class="memo-top"><label for="mStay">숙소 후보</label><span class="save-flag" data-flag="pub_nagoya_memo.stay">저장됨</span></div>
+            <textarea id="mStay" rows="1" data-key="pub_nagoya_memo.stay" placeholder="예: 나고야역 근처 / 사카에 …"></textarea>
+          </div>
+          <div class="memo">
+            <div class="memo-top"><label for="mSee">가고 싶은 곳</label><span class="save-flag" data-flag="pub_nagoya_memo.see">저장됨</span></div>
+            <textarea id="mSee" rows="1" data-key="pub_nagoya_memo.see" placeholder="예: 나고야성, 오스 상점가 …"></textarea>
+          </div>
+          <div class="memo">
+            <div class="memo-top"><label for="mEat">먹고 싶은 것</label><span class="save-flag" data-flag="pub_nagoya_memo.eat">저장됨</span></div>
+            <textarea id="mEat" rows="1" data-key="pub_nagoya_memo.eat" placeholder="예: 히츠마부시, 미소카츠 …"></textarea>
+          </div>
+          <div class="memo">
+            <div class="memo-top"><label for="mEtc">기타 할 일</label><span class="save-flag" data-flag="pub_nagoya_memo.etc">저장됨</span></div>
+            <textarea id="mEtc" rows="1" data-key="pub_nagoya_memo.etc" placeholder="예: 엔화 환전, 유심/eSIM …"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="caution">
+        <div class="sec-head">
+          <h2 id="caution">결제 전에 확인할 것</h2>
+        </div>
+        <ul class="cautions">
+          <li>
+            <span class="n">01</span>
+            <div>
+              <b>두 장의 편도권을 묶은 상품</b>
+              <span>가는 편과 오는 편이 서로 다른 항공사예요. 한 구간이 지연·결항돼도 다른 구간이 자동으로 보호되지 않고, 각 항공사 규정이 따로 적용돼요.</span>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div>
+              <b>잔여 좌석 수는 표시되지 않음</b>
+              <span>검색 화면에 “남은 좌석 2석” 같은 표기가 없었어요. 실제 좌석은 결제 단계에서 확정되니, 2자리가 함께 잡히는지 확인해야 해요.</span>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div>
+              <b>가격은 금방 바뀔 수 있음</b>
+              <span>여행사 묶음 최저가는 빨리 소진돼요. 결제 화면에서 최종 금액에 추가 수수료가 붙지 않는지도 확인해 주세요.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn" href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA5KABqBwgBEgNJQ05yBwgBEgNOR08aIBIKMjAyNy0wMS0xMygAagcIARIDTkdPcgcIARIDSUNOQAFAAUgBcAGCAQsI____________AZgBAQ&amp;hl=ko&amp;curr=KRW">
+            <span class="ic" aria-hidden="true">✈️</span> Google Flights에서 직접 보기
+          </a>
+        </div>
+        <p class="price-note">※ 2026. 12. 15 16:40 기준 참고 가격이며 변동될 수 있어요. (2026. 12. 21 16:45 재확인 시 4박 5일 1/2~1/6 최저가는 668,800원부터)</p>
+      </section>
+
+      <section class="ticket" aria-labelledby="tk">
+        <div class="ticket-head">
+          <div>
+            <div class="ticket-kicker">Boarding pass · 후보</div>
+            <h2 class="ticket-route" id="tk">인천 <em>→</em> 나고야</h2>
+            <div class="ticket-sub">CHUBU CENTRAIR · 직항 · 왕복</div>
+          </div>
+          <div class="stamp">예약 전</div>
+        </div>
+
+        <div class="legs">
+          <div class="leg">
+            <div class="leg-head">
+              <span class="chip">가는 편</span>
+              <span class="leg-date">2027. 1. 9 (토)</span>
+              <span class="leg-air">진에어 LJ291</span>
+            </div>
+            <div class="route">
+              <div class="pt">
+                <span class="time">17:10</span>
+                <span class="code">ICN</span>
+                <span class="city">인천</span>
+              </div>
+              <div class="arc" aria-hidden="true">
+                <svg viewBox="0 0 120 26" fill="none">
+                  <path d="M2 21C24 4 96 4 118 21" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+                  <g transform="translate(60 5) rotate(4)">
+                    <path d="M0 0 13 4.5 0 9 3 4.5Z" fill="currentColor"/>
+                  </g>
+                </svg>
+                <span class="dur">1시간 50분</span>
+              </div>
+              <div class="pt right">
+                <span class="time">19:00</span>
+                <span class="code">NGO</span>
+                <span class="city">나고야 츄부</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="perf"></div>
+
+          <div class="leg">
+            <div class="leg-head">
+              <span class="chip ret">오는 편</span>
+              <span class="leg-date">2027. 1. 13 (수)</span>
+              <span class="leg-air">트리니티항공 TW342</span>
+            </div>
+            <div class="route">
+              <div class="pt">
+                <span class="time">10:55</span>
+                <span class="code">NGO</span>
+                <span class="city">나고야 츄부</span>
+              </div>
+              <div class="arc" aria-hidden="true">
+                <svg viewBox="0 0 120 26" fill="none">
+                  <path d="M2 21C24 4 96 4 118 21" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+                  <g transform="translate(60 5) rotate(4)">
+                    <path d="M0 0 13 4.5 0 9 3 4.5Z" fill="currentColor"/>
+                  </g>
+                </svg>
+                <span class="dur">2시간 10분</span>
+              </div>
+              <div class="pt right">
+                <span class="time">13:05</span>
+                <span class="code">ICN</span>
+                <span class="city">인천</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stub">
+          <div class="stub-row">
+            <span class="stub-label">어른 2명 왕복 총액</span>
+            <span class="total"><b>664,660</b><span class="won">원</span></span>
+          </div>
+          <div class="stub-row small">
+            <span>1인당 <b>332,330</b>원</span>
+            <span>세금·수수료 포함</span>
+          </div>
+          <p class="stub-note">
+            Agoda 판매가 · <span>2026. 12. 15 16:40</span> 확인<br>
+            기내수하물 1인 1개 포함, 위탁수하물은 별도예요.
+          </p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    항공권은 <b>2026년 12월 15일</b>, 여행지 안내(휴관·운영시간)는 <b>2026년 12월 21일 공식 안내 기준</b>이에요. 가격·좌석·시간은 언제든 바뀔 수 있어요.<br>
+    여행지 체크, 준비물 체크, 메모는 보는 사람의 브라우저에만 저장돼요. (친구끼리 실시간으로 같이 바뀌지는 않아요.)
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var store = {
+    get: function (k) {
+      try { return window.localStorage.getItem(k); } catch (e) { return null; }
+    },
+    set: function (k, v) {
+      try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+    }
+  };
+
+  /* 준비물 체크 */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.todos input[type="checkbox"][data-key]'));
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
+
+  function refresh() {
+    var done = 0;
+    for (var j = 0; j < boxes.length; j++) { if (boxes[j].checked) { done++; } }
+    count.textContent = done + " / " + boxes.length;
+    bar.style.width = boxes.length ? (done / boxes.length * 100) + "%" : "0%";
+  }
+
+  boxes.forEach(function (el) {
+    if (store.get(el.getAttribute("data-key")) === "1") { el.checked = true; }
+    el.addEventListener("change", function () {
+      store.set(el.getAttribute("data-key"), el.checked ? "1" : "0");
+      refresh();
+    });
+  });
+  refresh();
+
+  /* 여행지 추천 — 분류 필터 & 체크 저장 (이 브라우저에만 저장) */
+  var spotBoxes = Array.prototype.slice.call(document.querySelectorAll('.spot-list input[type="checkbox"][data-key]'));
+  var spotCount = document.getElementById("spotCount");
+
+  function refreshSpots() {
+    var totalPicked = 0;
+    spotBoxes.forEach(function (el) {
+      var card = el.closest(".spot-card");
+      el.checked = store.get(el.getAttribute("data-key")) === "1";
+      if (card) { card.classList.toggle("picked", el.checked); }
+      if (el.checked) { totalPicked++; }
+    });
+    if (spotCount) { spotCount.textContent = totalPicked + "곳 선택"; }
+  }
+
+  spotBoxes.forEach(function (el) {
+    el.addEventListener("change", function () {
+      store.set(el.getAttribute("data-key"), el.checked ? "1" : "0");
+      refreshSpots();
+    });
+  });
+  refreshSpots();
+
+  var spotTabs = Array.prototype.slice.call(document.querySelectorAll(".spot-tab"));
+  var spotCards = Array.prototype.slice.call(document.querySelectorAll(".spot-card"));
+  spotTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cat = btn.getAttribute("data-cat");
+      spotTabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      spotCards.forEach(function (card) {
+        card.hidden = (cat !== "all" && card.getAttribute("data-cat") !== cat);
+      });
+    });
+  });
+
+  /* 메모 — 입력을 멈추면 저장 */
+  var timers = {};
+  function flash(key) {
+    var flag = document.querySelector('[data-flag="' + key + '"]');
+    if (!flag) { return; }
+    flag.classList.add("on");
+    window.clearTimeout(flag._t);
+    flag._t = window.setTimeout(function () { flag.classList.remove("on"); }, 1400);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("textarea[data-key]"), function (el) {
+    var key = el.getAttribute("data-key");
+    var saved = store.get(key);
+    if (saved !== null) { el.value = saved; }
+
+    var save = function () {
+      store.set(key, el.value);
+      flash(key);
+    };
+    el.addEventListener("input", function () {
+      window.clearTimeout(timers[key]);
+      timers[key] = window.setTimeout(save, 450);
+    });
+    el.addEventListener("blur", function () {
+      window.clearTimeout(timers[key]);
+      save();
+    });
+    el.addEventListener("change", function () {
+      window.clearTimeout(timers[key]);
+      save();
+    });
+  });
+})();
+</script>
+</body>
+</html>
