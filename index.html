@@ -15,8 +15,15 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
 #share{flex:0 0 auto;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13px;margin-left:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
-.tabs button{min-height:44px;padding:0 4px;font-size:13.5px;letter-spacing:-.2px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs button{min-height:46px;padding:4px 6px;font-size:14px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2}
+.tabs button.on{font-weight:800;box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs button .tsub{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0}
+.tabs button.on .tsub{color:#fff;opacity:.92}
+.tabs button:last-child{grid-column:1/-1}
+.tabgrp{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.2px;margin:4px 0 -3px}
+.tabgrp:first-child{margin-top:0}
+.tabgrp::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
 .recbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 0;min-width:0}
@@ -64,7 +71,7 @@ li.editing input{flex:1 1 120px;min-width:0;min-height:38px;padding:0 10px;font-
 li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
 @media (max-width:430px){
-  .tabs button{font-size:12.5px;padding:0 2px}
+  .tabs button{font-size:13.5px;padding:0 4px}
   li{gap:8px;padding:11px 2px}
   li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
   li .acts{gap:4px}
@@ -178,6 +185,8 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
       <select id="inCat">
         <option value="일본어 회화">일본어 회화</option>
         <option value="일본어 기초편">일본어 기초편</option>
+        <option value="일본어 기초단어">일본어 기초단어</option>
+        <option value="일본어회화-기초편">일본어회화-기초편</option>
       </select>
     </label>
     <div class="row">
@@ -222,7 +231,18 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const KEY = 'study-yt-player-v1';
-const CATS = ['일본어 회화', '일본어 기초편'];
+const CATS = ['일본어 회화', '일본어 기초편', '일본어 기초단어', '일본어회화-기초편'];
+// 탭 묶음 라벨: 윗줄은 로즈쑤야(자체 제작), 아랫줄은 유(유튜브 참고)
+const TAB_GROUPS = [
+  { label: '로즈쑤야', cats: ['일본어 회화', '일본어 기초편'] },
+  { label: '유', cats: ['일본어 기초단어', '일본어회화-기초편'] }
+];
+const TAB_SUB = { '일본어 기초단어': '묭짱일본어', '일본어회화-기초편': '일본어는내친구' };
+// 아직 영상이 없는 새 탭에 보여 줄 안내 (유튜브에 올리면 자동으로 쌓여요)
+const CAT_EMPTY_MSG = {
+  '일본어 기초단어': '유튜브에 일본어 기초단어 영상을 올리시면 자동으로 여기에 쌓여요.',
+  '일본어회화-기초편': '유튜브에 일본어회화 기초편 영상을 올리시면 자동으로 여기에 쌓여요.'
+};
 const OLD_CAT = { '일본어 기본': '일본어 기초편' }; // 예전 이름으로 저장된 폰 목록을 새 이름으로 옮길 때 씀
 const REMOVED = ['B9vHnYYYP7Q'];
 // 전체 문장 복습 탭 원본 데이터 — 플레이어에 올라간 21편의 문장·단어·글자를 영상 회차순으로 누적.
@@ -255,7 +275,10 @@ const seed = {
     { id: 'nu78IFOd5go', title: '일본어 기본 #3/기본단어10개' },
     { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
     { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' }
-  ]
+  ],
+  // 유튜브에 올리면 자동으로 쌓이는 새 탭 (아직 올라온 영상 없음)
+  '일본어 기초단어': [],
+  '일본어회화-기초편': []
 };
 const SEED_IDS = new Set(CATS.flatMap(c => seed[c].map(x => x.id)));
 // 예전 버전 seed에 있던 제목 (사용자가 '수정'한 제목과 seed 자체가 바뀐 것을 구분하려고)
@@ -375,14 +398,28 @@ function save() {
 function renderTabs() {
   const el = document.getElementById('tabs');
   el.innerHTML = '';
-  CATS.forEach(c => {
+  const addCatBtn = (c) => {
     const b = document.createElement('button');
+    b.type = 'button';
     const on = view === 'player' && c === cat;
     b.className = on ? 'on' : '';
     b.textContent = c;
+    if (TAB_SUB[c]) {
+      const s = document.createElement('small');
+      s.className = 'tsub';
+      s.textContent = TAB_SUB[c];
+      b.appendChild(s);
+    }
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.onclick = () => selectCatTab(c);
     el.appendChild(b);
+  };
+  TAB_GROUPS.forEach(g => {
+    const d = document.createElement('div');
+    d.className = 'tabgrp';
+    d.textContent = g.label;
+    el.appendChild(d);
+    g.cats.forEach(addCatBtn);
   });
   const rb = document.createElement('button');
   rb.type = 'button';
@@ -599,7 +636,7 @@ function renderList() {
   if (!data[cat].length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = '아직 이 탭에 등록된 영상이 없어요. 아래에 유튜브 링크를 추가해 보세요.';
+    li.textContent = CAT_EMPTY_MSG[cat] || '아직 이 탭에 등록된 영상이 없어요. 아래에 유튜브 링크를 추가해 보세요.';
     ol.appendChild(li);
     return;
   }
@@ -752,7 +789,16 @@ function validIdxs() {
 
 function cueFirst() {
   const arr = validIdxs();
-  if (!arr.length) return;
+  if (!arr.length) {
+    // 빈 탭: 이전 영상 제목·재생이 남지 않게 정리하고 안내 문구를 보여 줘요
+    if (loadedId !== '') { discardRecordingForTrackChange(); loadedId = ''; }
+    cur = -1;
+    document.getElementById('now').textContent = CAT_EMPTY_MSG[cat] || '이 탭에는 아직 영상이 없어요.';
+    document.getElementById('play').textContent = '▶ 재생';
+    if (ready && player) { try { player.stopVideo(); } catch (e) {} }
+    renderList();
+    return;
+  }
   const i = arr[0];
   const item = data[cat][i];
   if (item.id !== loadedId) discardRecordingForTrackChange();

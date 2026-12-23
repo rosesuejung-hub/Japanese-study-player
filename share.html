@@ -17,6 +17,13 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs button{min-height:46px;padding:4px 4px;font-size:14px;font-weight:700;line-height:1.2;word-break:keep-all;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tabs button.on{box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs button .tsub{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0}
+.tabs button.on .tsub{color:#fff;opacity:.92}
+.tabgrp{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.2px;margin:4px 0 -3px}
+.tabgrp:first-child{margin-top:0}
+.tabgrp::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
 .now{margin:10px 0 4px;font-weight:700}
@@ -60,14 +67,25 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 
 <ol id="list"></ol>
 
-<p class="tip">탭에서 일본어 회화와 일본어 기초편을 골라 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
+<p class="tip">탭에서 일본어 회화 · 일본어 기초편 · 일본어 기초단어 · 일본어회화-기초편을 골라 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // 공유 전용 페이지: 편집·저장 없이 항상 최신 목록(seed, #1부터 회차 순)을 그대로 보여 줍니다.
-const CATS = ['일본어 회화', '일본어 기초편'];
+const CATS = ['일본어 회화', '일본어 기초편', '일본어 기초단어', '일본어회화-기초편'];
+// 탭 묶음 라벨: 윗줄은 로즈쑤야(자체 제작), 아랫줄은 유(유튜브 참고)
+const TAB_GROUPS = [
+  { label: '로즈쑤야', cats: ['일본어 회화', '일본어 기초편'] },
+  { label: '유', cats: ['일본어 기초단어', '일본어회화-기초편'] }
+];
+const TAB_SUB = { '일본어 기초단어': '묭짱일본어', '일본어회화-기초편': '일본어는내친구' };
+// 아직 영상이 없는 새 탭에 보여 줄 안내 (유튜브에 올리면 자동으로 쌓여요)
+const EMPTY_MSG = {
+  '일본어 기초단어': '유튜브에 일본어 기초단어 영상을 올리시면 자동으로 여기에 쌓여요.',
+  '일본어회화-기초편': '유튜브에 일본어회화 기초편 영상을 올리시면 자동으로 여기에 쌓여요.'
+};
 // 친구 공유 목록은 첫 편(#1)부터 회차 순서대로(#1 → #2 → #3)예요 (최신순의 역순).
 const seed = {
   '일본어 회화': [
@@ -94,7 +112,10 @@ const seed = {
     { id: '6kpimlSo8CQ', title: '일본어 기초' },
     { id: 'mOnjdWzvRwg', title: '일본 여행과 식탁에서 바로 쓰는 양념·음료·음식 단어 10개' },
     { id: 'MB0pOujZHDI', title: '일본어 기본 #10｜기초 형용사 8개 (크다·싸다·비싸다·새롭다·오래되다·가깝다·멀다·예쁘다)' }
-  ]
+  ],
+  // 유튜브에 올리면 자동으로 쌓이는 새 탭 (아직 올라온 영상 없음)
+  '일본어 기초단어': [],
+  '일본어회화-기초편': []
 };
 const data = JSON.parse(JSON.stringify(seed));
 
@@ -127,12 +148,24 @@ window.onYouTubeIframeAPIReady = () => {
 function renderTabs() {
   const el = document.getElementById('tabs');
   el.innerHTML = '';
-  CATS.forEach(c => {
+  const addCatBtn = (c) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = c === cat ? 'on' : '';
-    b.textContent = c + ' (' + data[c].length + '편)';
+    b.textContent = c;
+    const s = document.createElement('small');
+    s.className = 'tsub';
+    s.textContent = (TAB_SUB[c] ? TAB_SUB[c] + ' · ' : '') + data[c].length + '편';
+    b.appendChild(s);
     b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
     el.appendChild(b);
+  };
+  TAB_GROUPS.forEach(g => {
+    const d = document.createElement('div');
+    d.className = 'tabgrp';
+    d.textContent = g.label;
+    el.appendChild(d);
+    g.cats.forEach(addCatBtn);
   });
 }
 
@@ -142,7 +175,7 @@ function renderList() {
   if (!data[cat].length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = '아직 이 탭에 준비된 영상이 없어요.';
+    li.textContent = EMPTY_MSG[cat] || '아직 이 탭에 준비된 영상이 없어요.';
     ol.appendChild(li);
     return;
   }
@@ -171,7 +204,14 @@ function validIdxs() {
 
 function cueFirst() {
   const arr = validIdxs();
-  if (!arr.length) return;
+  if (!arr.length) {
+    // 빈 탭: 이전 영상 제목·재생이 남지 않게 정리하고 안내 문구를 보여 줘요
+    cur = -1;
+    if (loadedId !== '') { loadedId = ''; if (ready && player) { try { player.stopVideo(); } catch (e) {} } }
+    document.getElementById('now').textContent = EMPTY_MSG[cat] || '이 탭에는 아직 영상이 없어요.';
+    renderList();
+    return;
+  }
   const i = arr[0];
   const item = data[cat][i];
   cur = i;
