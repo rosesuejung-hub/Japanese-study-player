@@ -135,6 +135,21 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 #rvList.hide-kr .rv-kr,#rvList.hide-kr .rv-exkr,#rvList.hide-rd .rv-rd,#rvList.hide-rd .rv-exr{filter:blur(6px);user-select:none}
 #rvList.hide-kr .rv-item.open .rv-kr,#rvList.hide-kr .rv-item.open .rv-exkr,#rvList.hide-rd .rv-item.open .rv-rd,#rvList.hide-rd .rv-item.open .rv-exr{filter:none;user-select:auto}
 .rv-empty{text-align:center;color:var(--mute);font-size:14px;padding:24px 8px;margin:0}
+.rv-acts{display:flex;align-items:center;gap:6px;margin-top:7px;min-width:0;flex-wrap:nowrap}
+.rv-a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 9px;font-size:13px;font-weight:700;line-height:1.1;border-radius:9px;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.rv-a.tts,.rv-a.play,.rv-a.restart{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.rv-a.mic{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.rv-a.ico{width:34px;padding:0}
+.rv-a.playing{background:var(--acc);border-color:var(--acc);color:#fff}
+.rv-a.recstat,.rv-a.stoprec{background:#d93d42;border-color:#d93d42;color:#fff;font-weight:800}
+.rv-a.del{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b);background:var(--card)}
+@media (max-width:430px){
+  .rv-item{padding:10px 10px;gap:8px}
+  .rv-no{width:22px;height:22px;font-size:11.5px}
+  .rv-acts{gap:5px;margin-top:6px}
+  .rv-a{min-height:36px;padding:0 7px;font-size:12.5px}
+  .rv-a.ico{width:30px;padding:0}
+}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -253,7 +268,6 @@ const REVIEW = [{"id":"Z6tPRkG1Ooo","cat":"일본어 회화","title":"여행시 
 const seed = {
   '일본어 회화': [
     { id: 'S3I7R_PWEuE', title: '여행시 바로 사용하는 일본어 회화 #8｜택시 타기 6문장 (나고야성까지 부탁합니다)' },
-    { id: 'sabp0Y3WUS0', title: '일본 식당에서 주문하기! 여행 일본어 30문장' },
     { id: 'eqX8PvmdBqs', title: '여행시 바로 사용하는 일본어회화 #5/전철. 버스타기' },
     { id: 'S6fYkWN-r_s', title: '여행시 바로 사용하는 일본어회화 #4/공항 입국심사' },
     { id: 'zI21_KEwzHE', title: '여행시 바로 사용하는 일본어 회화 #3/호텔체크인' },
@@ -262,13 +276,6 @@ const seed = {
   ],
   '일본어 기초편': [
     { id: 'MB0pOujZHDI', title: '일본어 기본 #10｜기초 형용사 8개 (크다·싸다·비싸다·새롭다·오래되다·가깝다·멀다·예쁘다)' },
-    { id: 'mOnjdWzvRwg', title: '일본 여행과 식탁에서 바로 쓰는 양념·음료·음식 단어 10개' },
-    { id: '6kpimlSo8CQ', title: '일본어 기초' },
-    { id: 'sxindtreHO0', title: '일본어 기본단어연습 #3' },
-    { id: 'QNhdURSBqys', title: '일본어 기본 단어 연습 #2' },
-    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' },
-    { id: '9UnozV_mrnk', title: '일본어 왕초보 기초단어 #Day2/물건  소지품' },
-    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' },
     { id: 'Mo8cBo0tCxc', title: '일본어 기본#7/숫자. 시간' },
     { id: 'KvbC9m0Vfrc', title: '일본어 기본 #5/까페와 식당에서 쓰는 회화' },
     { id: 'jr1Zsr6AZgI', title: '일본어기본#4/여행에서 바로 쓰는 8문장' },
@@ -276,9 +283,19 @@ const seed = {
     { id: 'bIiJNoL0Dvk', title: '일본어 기본#2/가타카나' },
     { id: 'WSboKqoQElQ', title: '일본어 기본 #1/히라가나' }
   ],
-  // 유튜브에 올리면 자동으로 쌓이는 새 탭 (아직 올라온 영상 없음)
-  '일본어 기초단어': [],
-  '일본어회화-기초편': []
+  // 유(유튜브 참고) 탭: 단어·묭짱일본어 DAY 계열은 기초단어, 회화 문장은 일본어회화-기초편
+  '일본어 기초단어': [
+    { id: 'mOnjdWzvRwg', title: '일본 여행과 식탁에서 바로 쓰는 양념·음료·음식 단어 10개' },
+    { id: 'sxindtreHO0', title: '일본어 기본단어연습 #3' },
+    { id: 'QNhdURSBqys', title: '일본어 기본 단어 연습 #2' },
+    { id: '-ySVzafsyBQ', title: '일본어 기초단어 #3Day3/집. 동물. 꽃' },
+    { id: '9UnozV_mrnk', title: '일본어 왕초보 기초단어 #Day2/물건  소지품' },
+    { id: 'XG4Orjx5hmM', title: '일본어 기초단어 Day1/학교.공부' }
+  ],
+  '일본어회화-기초편': [
+    { id: '6kpimlSo8CQ', title: '일본어 기초' },
+    { id: 'sabp0Y3WUS0', title: '일본 식당에서 주문하기! 여행 일본어 30문장' }
+  ]
 };
 const SEED_IDS = new Set(CATS.flatMap(c => seed[c].map(x => x.id)));
 // 예전 버전 seed에 있던 제목 (사용자가 '수정'한 제목과 seed 자체가 바뀐 것을 구분하려고)
@@ -434,6 +451,7 @@ function renderTabs() {
 function selectCatTab(c) {
   const wasReview = view === 'review';
   if (wasReview) {
+    rvPauseForLeaveReview();
     view = 'player';
     document.getElementById('playerView').hidden = false;
     document.getElementById('reviewView').hidden = true;
@@ -489,6 +507,7 @@ function goToReviewVideo(id) {
   const f = findVideo(id);
   if (!f) { showToast('영상을 찾을 수 없어요'); return; }
   if (f.i < 0) { showToast('이 영상은 지금 목록에 없어요'); return; }
+  rvPauseForLeaveReview();
   view = 'player';
   document.getElementById('playerView').hidden = false;
   document.getElementById('reviewView').hidden = true;
@@ -570,10 +589,12 @@ function renderReview() {
     out.push('<h3 class="rv-title">' + escHtml(title) + '</h3>');
     out.push('<button class="rv-go" type="button">▶ 이 영상 보기</button></header><ol class="rv-items">');
     matched.forEach(({ s, i }) => {
+      const key = rvKeyOf(g.id, i);
       out.push('<li class="rv-item" data-i="' + i + '"><span class="rv-no">' + (i + 1) + '</span><div class="rv-body">'
         + '<div class="rv-jp">' + escHtml(s.jp) + (s.role ? '<span class="rv-role">' + escHtml(s.role) + '</span>' : '') + (s.tag ? '<span class="rv-tag">' + escHtml(s.tag) + '</span>' : '') + '</div>'
         + (s.reading ? '<div class="rv-rd">' + escHtml(s.reading) + '</div>' : '')
-        + (s.kr ? '<div class="rv-kr">' + escHtml(s.kr) + '</div>' : '') + '</div></li>');
+        + (s.kr ? '<div class="rv-kr">' + escHtml(s.kr) + '</div>' : '')
+        + '<div class="rv-acts" data-k="' + escHtml(key) + '">' + rvActsHtml(key) + '</div></div></li>');
     });
     out.push('</ol></article>');
   });
@@ -588,6 +609,17 @@ function renderReview() {
 }
 
 document.getElementById('rvList').addEventListener('click', (e) => {
+  // 문장별 인라인 버튼(읽어주기·녹음·듣기·삭제)은 여기서 처리하고, 문장 가림 토글로 번지지 않게 해요.
+  const actEl = e.target && e.target.closest ? e.target.closest('[data-rvact]') : null;
+  if (actEl) {
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    const box = actEl.closest ? actEl.closest('.rv-acts') : null;
+    const key = actEl.getAttribute('data-k') || (box ? box.getAttribute('data-k') : null);
+    rvHandleAct(key, actEl.getAttribute('data-rvact'));
+    return;
+  }
+  if (e.target && e.target.closest && e.target.closest('.rv-acts')) return;
   const head = e.target.closest ? e.target.closest('.rv-head') : null;
   if (head) {
     const grp = head.closest('.rv-group');
@@ -1143,6 +1175,7 @@ function createRecorder(stream) {
 }
 async function startRecording() {
   if (recState === 'requesting' || recState === 'recording' || recState === 'stopping') return;
+  rvStopAllInline();
   recMaxMs = currentRecMaxMs();
   purgeRecording();
   resetRecNotice();
@@ -1344,6 +1377,7 @@ function discardRecordingForTrackChange() {
   if (recState === 'playing') pausePlayback();
 }
 function discardRecordingOnHidden() {
+  rvPurgeAll();
   if (!hasRecordingData()) return;
   purgeRecording();
   setRecNotice('화면을 벗어나 녹음을 지웠어요.', '녹음은 저장되지 않고 바로 삭제돼요.', '');
@@ -1352,7 +1386,10 @@ function discardRecordingOnHidden() {
 recBtn.onclick = () => {
   if (recState === 'idle') startRecording();
   else if (recState === 'recording') stopRecording(false);
-  else if (recState === 'ready' || recState === 'playing' || recState === 'paused') toggleRecPlayback();
+  else if (recState === 'ready' || recState === 'playing' || recState === 'paused') {
+    rvStopOtherInline(null, false);
+    toggleRecPlayback();
+  }
 };
 recRestart.onclick = restartPlayback;
 recDel.onclick = deleteRecording;
@@ -1360,7 +1397,403 @@ recDel.onclick = deleteRecording;
 // 페이지를 떠날 때(pagehide/beforeunload)만 녹음을 지우고 마이크도 정리해요.
 window.addEventListener('pagehide', discardRecordingOnHidden);
 window.addEventListener('beforeunload', discardRecordingOnHidden);
-window.addEventListener('pageshow', (e) => { if (e.persisted) renderRecUI(); });
+window.addEventListener('pageshow', (e) => {
+  if (!e || !e.persisted) return;
+  renderRecUI();
+  if (view === 'review') renderReview();
+});
+
+// ── 전체 문장 탭: 문장별 인라인 읽어주기(TTS) · 녹음 · 듣기 · 삭제 ────────────
+// 문장별 녹음은 이 화면의 메모리 Map에만 머물러요. 어디에도 저장하지 않고,
+// pagehide/beforeunload에서 전부 파기하며 마이크 트랙도 해제해요.
+const RV_REC_MAX_MS = 60000; // 문장별 녹음 안전 상한 60초
+const rvRecs = new Map(); // key(gid#i) -> { blob, url, audio, state, stream, recorder, chunks, startedAt, epoch, timer, autoTimer }
+let rvPlayKey = null;   // 지금 재생 중이거나 일시정지된 문장 key
+let rvTtsKey = null;    // 지금 읽어 주고 있는 문장 key
+let rvTtsUtter = null;  // 현재 발화 객체
+let rvTtsSeq = 0;       // 발화 순번(늦게 도착한 onend 무시용)
+let rvRecEpoch = 0;     // 문장별 녹음 요청 순번
+const rvSynth = (typeof window !== 'undefined' && window.speechSynthesis) ? window.speechSynthesis : null;
+let rvVoicesCache = [];
+function rvTtsSupported() {
+  return !!(rvSynth && typeof window !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function');
+}
+function rvRefreshVoices() {
+  try { rvVoicesCache = rvSynth && typeof rvSynth.getVoices === 'function' ? (rvSynth.getVoices() || []) : []; }
+  catch (e) { rvVoicesCache = []; }
+  return rvVoicesCache;
+}
+function rvPickJaVoice() {
+  const list = rvRefreshVoices();
+  let v = null;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] && /^ja[-_]jp$/i.test(String(list[i].lang || ''))) { v = list[i]; break; }
+  }
+  if (!v) {
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && /^ja\b/i.test(String(list[i].lang || ''))) { v = list[i]; break; }
+    }
+  }
+  return v;
+}
+if (rvSynth && typeof rvSynth.addEventListener === 'function') {
+  try { rvSynth.addEventListener('voiceschanged', rvRefreshVoices); } catch (e) {}
+}
+rvRefreshVoices();
+
+function rvKeyOf(gid, i) { return String(gid) + '#' + String(i); }
+function rvSentenceByKey(key) {
+  const p = String(key || '').split('#');
+  const idx = Number(p[1]);
+  const g = RV_GROUPS.find(x => x.id === p[0]);
+  if (!g || !isFinite(idx) || idx < 0 || idx >= g.sents.length) return null;
+  return g.sents[idx];
+}
+function fmtRvSec(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+// 문장 줄 오른쪽 아래에 붙는 인라인 버튼들(현재 상태를 그대로 그려요).
+function rvActsHtml(key) {
+  const e = rvRecs.get(key);
+  const st = e ? e.state : 'idle';
+  const dk = ' data-k="' + escHtml(key) + '"';
+  const out = [];
+  if (st === 'requesting') {
+    out.push('<span class="rv-a recstat">🎙️ 준비 중…</span>');
+    return out.join('');
+  }
+  if (st === 'recording' || st === 'stopping') {
+    const sec = st === 'recording' && e.startedAt ? Math.max(0, Date.now() - e.startedAt) / 1000 : 0;
+    out.push('<span class="rv-a recstat" role="status">● 녹음 중 ' + fmtRvSec(sec) + '</span>');
+    if (st === 'recording') out.push('<button type="button" class="rv-a stoprec" data-rvact="stoprec"' + dk + '>⏹ 완료</button>');
+    return out.join('');
+  }
+  if (rvTtsSupported()) {
+    const speaking = rvTtsKey === key;
+    out.push('<button type="button" class="rv-a tts' + (speaking ? ' playing' : '') + '" data-rvact="tts" aria-pressed="' + (speaking ? 'true' : 'false') + '"' + dk + '>' + (speaking ? '⏹ 멈춤' : '🔊 읽어주기') + '</button>');
+  }
+  if (!e || st === 'idle' || !e.blob) {
+    out.push('<button type="button" class="rv-a mic" data-rvact="mic" aria-label="이 문장 따라 녹음"' + dk + '>🎙️ 녹음</button>');
+    return out.join('');
+  }
+  if (st === 'playing') out.push('<button type="button" class="rv-a play playing" data-rvact="play"' + dk + '>⏸ 일시정지</button>');
+  else if (st === 'paused') out.push('<button type="button" class="rv-a play" data-rvact="play"' + dk + '>▶ 이어서 듣기</button>');
+  else out.push('<button type="button" class="rv-a play" data-rvact="play"' + dk + '>▶ 듣기</button>');
+  if (st === 'paused') out.push('<button type="button" class="rv-a restart" data-rvact="restart"' + dk + '>↺ 처음부터</button>');
+  out.push('<button type="button" class="rv-a del" data-rvact="del"' + dk + '>🗑 삭제</button>');
+  out.push('<button type="button" class="rv-a ico mic" data-rvact="mic" aria-label="다시 녹음" title="다시 녹음"' + dk + '>🎙️</button>');
+  return out.join('');
+}
+function rvBox(key) {
+  try {
+    const list = document.getElementById('rvList');
+    if (!list || typeof list.querySelector !== 'function') return null;
+    return list.querySelector('.rv-acts[data-k="' + key + '"]');
+  } catch (e) { return null; }
+}
+function rvSyncRow(key) {
+  const box = rvBox(key);
+  if (box) box.innerHTML = rvActsHtml(key);
+}
+
+function rvDisposeEntryAudio(e) {
+  if (!e) return;
+  if (e.audio) {
+    const a = e.audio;
+    e.audio = null;
+    a.onended = null; a.onpause = null; a.onerror = null;
+    try { a.pause(); } catch (err) {}
+    try { a.removeAttribute('src'); } catch (err) {}
+    try { a.src = ''; } catch (err) {}
+    try { a.load(); } catch (err) {}
+  }
+  if (e.url) {
+    const u = e.url; e.url = '';
+    try { URL.revokeObjectURL(u); } catch (err) {}
+  }
+}
+function rvClearEntryTimers(e) {
+  if (!e) return;
+  if (e.timer) { clearInterval(e.timer); e.timer = null; }
+  if (e.autoTimer) { clearTimeout(e.autoTimer); e.autoTimer = null; }
+}
+
+// 다른 문장의 재생·읽어주기·녹음(및 원하면 상단 녹음)을 안전하게 멈춰요.
+function rvStopOtherInline(keepKey, stopTop) {
+  if (rvTtsKey && rvTtsKey !== keepKey) rvStopTts();
+  Array.from(rvRecs.keys()).forEach(k => {
+    if (k === keepKey) return;
+    const e = rvRecs.get(k);
+    if (!e) return;
+    if (e.state === 'recording') { rvStopRec(k, false); }
+    else if (e.state === 'requesting') {
+      e.epoch = -1; rvClearEntryTimers(e); rvRecs.delete(k); rvSyncRow(k);
+    } else if (e.state === 'playing' || e.state === 'paused') {
+      rvDisposeEntryAudio(e);
+      e.state = e.blob ? 'ready' : 'idle';
+      if (!e.blob) rvRecs.delete(k);
+      if (rvPlayKey === k) rvPlayKey = null;
+      rvSyncRow(k);
+    }
+  });
+  if (stopTop) {
+    if (recState === 'recording') stopRecording(false);
+    else if (recState === 'requesting') purgeRecording();
+    else if (recState === 'playing') pausePlayback();
+  }
+}
+function rvStopAllInline() { rvStopOtherInline(null, false); }
+function rvPauseForLeaveReview() {
+  if (rvTtsKey) rvStopTts();
+  Array.from(rvRecs.keys()).forEach(k => {
+    const e = rvRecs.get(k);
+    if (e && e.state === 'playing') {
+      e.state = 'paused';
+      try { e.audio.pause(); } catch (err) {}
+    }
+  });
+}
+function rvPurgeEntry(key) {
+  const e = rvRecs.get(key);
+  if (!e) return;
+  e.epoch = -1;
+  rvClearEntryTimers(e);
+  const rec = e.recorder;
+  e.recorder = null;
+  if (rec) {
+    rec.ondataavailable = null; rec.onstop = null; rec.onerror = null;
+    try { if (rec.state !== 'inactive') rec.stop(); } catch (err) {}
+  }
+  stopTracks(e.stream);
+  e.stream = null;
+  e.chunks = [];
+  rvDisposeEntryAudio(e);
+  e.blob = null;
+  rvRecs.delete(key);
+  if (rvPlayKey === key) rvPlayKey = null;
+}
+function rvPurgeAll() {
+  rvTtsSeq++;
+  rvTtsKey = null; rvTtsUtter = null;
+  if (rvSynth) { try { if (typeof rvSynth.cancel === 'function') rvSynth.cancel(); } catch (e) {} }
+  Array.from(rvRecs.keys()).forEach(k => { rvPurgeEntry(k); });
+  rvRecs.clear();
+  rvPlayKey = null;
+}
+
+// ── 읽어주기(TTS) ──
+function rvStopTts() {
+  const k = rvTtsKey;
+  rvTtsKey = null; rvTtsUtter = null; rvTtsSeq++;
+  if (rvSynth) { try { if (typeof rvSynth.cancel === 'function') rvSynth.cancel(); } catch (e) {} }
+  if (k) rvSyncRow(k);
+}
+function rvSpeakToggle(key) {
+  if (!rvTtsSupported()) return;
+  if (rvTtsKey === key) { rvStopTts(); return; }
+  const s = rvSentenceByKey(key);
+  if (!s || !s.jp) return;
+  rvStopOtherInline(key, true);
+  try { if (typeof rvSynth.cancel === 'function') rvSynth.cancel(); } catch (e) {}
+  let u;
+  try { u = new window.SpeechSynthesisUtterance(String(s.jp)); }
+  catch (e) { showToast('읽어주기를 사용할 수 없어요.'); return; }
+  u.lang = 'ja-JP';
+  u.rate = 0.9;
+  const v = rvPickJaVoice();
+  if (v) { try { u.voice = v; } catch (e) {} }
+  const seq = ++rvTtsSeq;
+  const prevKey = rvTtsKey;
+  rvTtsKey = key; rvTtsUtter = u;
+  const done = () => {
+    if (seq !== rvTtsSeq || rvTtsUtter !== u) return;
+    rvTtsKey = null; rvTtsUtter = null;
+    rvSyncRow(key);
+  };
+  u.onend = done;
+  u.onerror = done;
+  if (prevKey && prevKey !== key) rvSyncRow(prevKey);
+  rvSyncRow(key);
+  try { rvSynth.speak(u); }
+  catch (e) { done(); showToast('읽어주기를 시작하지 못했어요.'); }
+}
+
+// ── 문장별 녹음 ──
+async function rvStartRec(key) {
+  const cur = rvRecs.get(key);
+  if (cur && (cur.state === 'requesting' || cur.state === 'recording' || cur.state === 'stopping')) return;
+  if (rvTtsKey) rvStopTts(); // 같은 문장이 읽어 주고 있어도 녹음 전에 멈춰요.
+  rvStopOtherInline(key, true);
+  rvPurgeEntry(key); // 같은 문장의 이전 녹음은 새 녹음으로 덮어써요.
+  if (!window.isSecureContext) { showToast('녹음은 HTTPS 보안 주소에서만 사용할 수 있어요.'); rvSyncRow(key); return; }
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') { showToast('이 브라우저에서는 마이크를 열 수 없어요.'); rvSyncRow(key); return; }
+  if (typeof window.MediaRecorder === 'undefined') { showToast('이 브라우저에서는 녹음 기능을 지원하지 않아요.'); rvSyncRow(key); return; }
+  const entry = { state: 'requesting', blob: null, url: '', audio: null, stream: null, recorder: null, chunks: [], startedAt: 0, epoch: 0, timer: null, autoTimer: null };
+  rvRecs.set(key, entry);
+  const epoch = ++rvRecEpoch;
+  entry.epoch = epoch;
+  rvSyncRow(key);
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      video: false
+    });
+  } catch (err) {
+    if (rvRecs.get(key) !== entry || entry.epoch !== epoch) return;
+    rvRecs.delete(key);
+    const name = err && err.name ? err.name : '';
+    showToast(name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError'
+      ? '마이크 권한이 거부됐어요. 주소창의 사이트 설정에서 허용으로 바꿔 주세요.'
+      : '마이크를 열지 못했어요. 잠시 후 다시 시도해 주세요.');
+    rvSyncRow(key);
+    return;
+  }
+  if (rvRecs.get(key) !== entry || entry.epoch !== epoch) { stopTracks(stream); return; }
+  entry.stream = stream;
+  const recorder = createRecorder(stream);
+  if (!recorder) { stopTracks(stream); entry.stream = null; rvRecs.delete(key); showToast('이 브라우저에서는 이 형식으로 녹음할 수 없어요.'); rvSyncRow(key); return; }
+  entry.recorder = recorder;
+  entry.chunks = [];
+  recorder.ondataavailable = (ev) => { if (entry.epoch !== epoch) return; if (ev && ev.data && ev.data.size > 0) entry.chunks.push(ev.data); };
+  recorder.onerror = () => {
+    if (entry.epoch !== epoch) return;
+    rvPurgeEntry(key);
+    showToast('녹음 중 오류가 났어요. 다시 시도해 주세요.');
+    rvSyncRow(key);
+  };
+  recorder.onstop = () => {
+    if (entry.epoch !== epoch) return;
+    rvClearEntryTimers(entry);
+    stopTracks(entry.stream);
+    entry.stream = null;
+    entry.recorder = null;
+    const chunks = entry.chunks;
+    entry.chunks = [];
+    if (!chunks.length) { rvRecs.delete(key); showToast('녹음이 너무 짧아 저장할 수 없어요. 잠시 말한 뒤 ⏹ 완료를 눌러 주세요.'); rvSyncRow(key); return; }
+    const type = recorder.mimeType || (chunks[0] && chunks[0].type) || 'audio/webm';
+    let blob = null;
+    try { blob = new Blob(chunks, { type }); } catch (err) {}
+    if (!blob || !blob.size) { rvRecs.delete(key); showToast('녹음이 너무 짧아 저장할 수 없어요.'); rvSyncRow(key); return; }
+    entry.blob = blob;
+    entry.state = 'ready';
+    rvSyncRow(key);
+  };
+  try { recorder.start(250); }
+  catch (err) { stopTracks(stream); entry.stream = null; entry.recorder = null; rvRecs.delete(key); showToast('녹음을 시작하지 못했어요.'); rvSyncRow(key); return; }
+  entry.state = 'recording';
+  entry.startedAt = Date.now();
+  rvSyncRow(key);
+  entry.timer = setInterval(() => { if (entry.state === 'recording') rvSyncRow(key); }, 250);
+  entry.autoTimer = setTimeout(() => {
+    if (entry.state === 'recording' && entry.epoch === epoch && rvRecs.get(key) === entry) rvStopRec(key, true);
+  }, RV_REC_MAX_MS);
+}
+function rvStopRec(key, auto) {
+  const e = rvRecs.get(key);
+  if (!e || e.state !== 'recording' || !e.recorder) return;
+  rvClearEntryTimers(e);
+  e.state = 'stopping';
+  e.limitHit = !!auto;
+  rvSyncRow(key);
+  try { e.recorder.stop(); }
+  catch (err) { rvPurgeEntry(key); showToast('녹음을 마무리하지 못했어요. 다시 녹음해 주세요.'); rvSyncRow(key); }
+}
+
+// ── 문장별 녹음 듣기 ──
+// 처음부터 들을 때/끝난 뒤 다시 들을 때는 새 Audio + 새 Object URL(안드로이드 크롬 seek 버그 회피).
+function rvPlayFromStart(key) {
+  const e = rvRecs.get(key);
+  if (!e || !e.blob) return;
+  rvStopOtherInline(key, true);
+  rvDisposeEntryAudio(e);
+  e.url = URL.createObjectURL(e.blob);
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = e.url;
+  e.audio = audio;
+  e.state = 'playing';
+  rvPlayKey = key;
+  rvSyncRow(key);
+  const backToReady = (msg) => {
+    if (e.audio !== audio) return;
+    rvDisposeEntryAudio(e);
+    if (e.state === 'playing' || e.state === 'paused') e.state = e.blob ? 'ready' : 'idle';
+    if (rvPlayKey === key) rvPlayKey = null;
+    rvSyncRow(key);
+    if (msg) showToast(msg);
+  };
+  audio.onended = () => backToReady('');
+  audio.onpause = () => {
+    if (audio.ended) return;
+    if (e.audio !== audio) return;
+    if (e.state === 'playing') { e.state = 'paused'; rvSyncRow(key); }
+  };
+  audio.onerror = () => backToReady('재생하지 못했어요. 다시 눌러 보세요.');
+  let p;
+  try { p = audio.play(); } catch (err) { p = Promise.reject(err); }
+  Promise.resolve(p).catch(() => {
+    if (e.audio !== audio || e.state === 'paused') return;
+    backToReady('재생하지 못했어요. 다시 눌러 보세요.');
+  });
+}
+function rvPauseKey(key) {
+  const e = rvRecs.get(key);
+  if (!e || e.state !== 'playing' || !e.audio) return;
+  e.state = 'paused';
+  try { e.audio.pause(); } catch (err) {}
+  rvSyncRow(key);
+}
+// 일시정지 → 이어서 듣기는 같은 Audio 객체를 그대로 play()해 멈춘 위치부터 재생해요.
+function rvResumeKey(key) {
+  const e = rvRecs.get(key);
+  if (!e || e.state !== 'paused' || !e.audio || !e.blob) return;
+  rvStopOtherInline(key, true);
+  const audio = e.audio;
+  e.state = 'playing';
+  rvPlayKey = key;
+  rvSyncRow(key);
+  let p;
+  try { p = audio.play(); } catch (err) { p = Promise.reject(err); }
+  Promise.resolve(p).catch(() => {
+    if (e.audio !== audio) return;
+    e.state = 'paused';
+    rvSyncRow(key);
+    showToast('이어서 재생하지 못했어요. ↺ 처음부터를 눌러 보세요.');
+  });
+}
+function rvTogglePlay(key) {
+  const e = rvRecs.get(key);
+  if (!e || !e.blob) return;
+  if (e.state === 'playing') rvPauseKey(key);
+  else if (e.state === 'paused') rvResumeKey(key);
+  else if (e.state === 'ready') rvPlayFromStart(key);
+}
+function rvRestart(key) {
+  const e = rvRecs.get(key);
+  if (!e || !e.blob) return;
+  if (e.state !== 'paused' && e.state !== 'playing' && e.state !== 'ready') return;
+  rvPlayFromStart(key);
+}
+function rvDeleteRec(key) {
+  const e = rvRecs.get(key);
+  if (!e) return;
+  if (e.state === 'requesting' || e.state === 'recording' || e.state === 'stopping') return;
+  rvPurgeEntry(key);
+  rvSyncRow(key);
+  showToast('녹음을 삭제했어요.');
+}
+function rvHandleAct(key, act) {
+  if (!key) return;
+  if (act === 'tts') rvSpeakToggle(key);
+  else if (act === 'mic') rvStartRec(key);
+  else if (act === 'stoprec') rvStopRec(key, false);
+  else if (act === 'play') rvTogglePlay(key);
+  else if (act === 'restart') rvRestart(key);
+  else if (act === 'del') rvDeleteRec(key);
+}
 
 function copyFallback(text) {
   try {
