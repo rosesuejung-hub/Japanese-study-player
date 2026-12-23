@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>390 share test</title>
+<style>html,body{margin:0;padding:0;background:#0b1018}iframe{display:block;width:390px;height:844px;border:0;margin:0 auto;background:#141E32}</style>
+</head><body>
+<iframe id="f390" src="katakana.html?v=2" title="가타카나 공유 버튼 테스트"></iframe>
+<script>
+document.getElementById('f390').addEventListener('load', function(){
+  try {
+    var w = this.contentWindow, mode = new URLSearchParams(location.search).get('mode') || 'share';
+    w.__calls = [];
+    if (mode === 'share') {
+      w.navigator.share = function (data) { w.__calls.push({kind: 'share', data: data}); return Promise.resolve(); };
+    } else if (mode === 'copy') {
+      Object.defineProperty(w.navigator, 'share', {value: undefined, configurable: true});
+      w.navigator.clipboard.writeText = function (t) { w.__calls.push({kind: 'clipboard', text: t}); return Promise.resolve(); };
+    } else if (mode === 'fail') {
+      Object.defineProperty(w.navigator, 'share', {value: undefined, configurable: true});
+      w.navigator.clipboard.writeText = function () { return Promise.reject(new Error('nope')); };
+      w.document.execCommand = function () { return false; };
+    } else if (mode === 'abort') {
+      w.navigator.share = function () { return Promise.reject(Object.assign(new Error('abort'), {name: 'AbortError'})); };
+      w.navigator.clipboard.writeText = function (t) { w.__calls.push({kind: 'clipboard', text: t}); return Promise.resolve(); };
+    }
+  } catch(e) { document.title = 'stub error: ' + e; }
+});
+</script>
+</body></html>
