@@ -9,36 +9,37 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
 main{max-width:860px;margin:auto;padding:16px}
-h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.top h1{flex:1 1 auto;margin:8px 0 4px}
-#share{min-height:38px;padding:0 12px;white-space:nowrap;font-size:13px;margin:6px 0 0 auto}
+.topacts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;min-width:0}
+#share{flex:0 0 auto;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13px;margin-left:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
-.recbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.recbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 0;min-width:0}
+.recbar[data-state="requesting"],.recbar[data-state="recording"],.recbar[data-state="stopping"],.recbar[data-state="ready"],.recbar[data-state="playing"],.recbar[data-tone="err"],.recbar[data-tone="ok"]{padding:7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .recbar[data-state="recording"]{border-color:light-dark(#e2b4ae,#5a2f2b);background:color-mix(in srgb,#e5484d 6%,var(--card))}
-.recinfo{display:flex;align-items:center;gap:7px;flex:1 1 130px;min-width:0}
-.recdot{display:none;flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.recbar[data-state="recording"] .recdot{display:inline-block;background:#e5484d;animation:recpulse 1.1s ease-in-out infinite}
-.recbar[data-state="ready"] .recdot,.recbar[data-state="playing"] .recdot{display:inline-block;background:var(--acc)}
-.recstat{font-size:13.5px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}
-.recbar[data-tone="err"] .recstat{color:light-dark(#b3261e,#ff9b8f)}
-.recbar[data-tone="ok"] .recstat{color:var(--acc)}
-.rectime{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:light-dark(#b3261e,#ff9b8f)}
-.rectime[hidden]{display:none}
-.recbtns{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
-.recbtns button{min-height:44px;padding:0 12px;font-size:13.5px;white-space:nowrap;line-height:1.2}
-#recBtn{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:var(--acc);color:var(--acc)}
+.recbar[data-tone="err"]{border-color:light-dark(#e2b4ae,#5a2f2b)}
+#recBtn{flex:0 0 auto;min-height:40px;padding:0 12px;font-size:13.5px;white-space:nowrap;line-height:1.2;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid var(--acc);color:var(--acc)}
 #recBtn:disabled{opacity:.65;cursor:default}
 #recBtn.recording{background:#d93d42;border-color:#d93d42;color:#fff}
 #recBtn.playing{background:var(--acc);border-color:var(--acc);color:#fff}
-#recDel{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
+.rectime{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:light-dark(#b3261e,#ff9b8f)}
+.rectime[hidden]{display:none}
+#recDel{flex:0 0 auto;min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap;line-height:1.2;border-radius:10px;color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
 #recDel[hidden]{display:none}
-.recnote{flex:1 0 100%;margin:0;font-size:12px;line-height:1.45;color:var(--mute);font-weight:400}
+.recinfo{display:flex;align-items:center;gap:7px;flex:1 0 100%;min-width:0}
+.recdot{display:none;flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.recbar[data-state="recording"] .recdot{display:inline-block;background:#e5484d;animation:recpulse 1.1s ease-in-out infinite}
+.recbar[data-state="requesting"] .recdot,.recbar[data-state="stopping"] .recdot,.recbar[data-state="ready"] .recdot,.recbar[data-state="playing"] .recdot,.recbar[data-tone="ok"] .recdot{display:inline-block;background:var(--acc)}
+.recbar[data-tone="err"] .recdot{display:inline-block;background:#e5484d}
+.recstat{font-size:13px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.recbar[data-tone="err"] .recstat{color:light-dark(#b3261e,#ff9b8f)}
+.recbar[data-tone="ok"] .recstat{color:var(--acc)}
+.recnote{flex:1 0 100%;margin:0;font-size:12px;line-height:1.45;color:var(--mute);font-weight:400;overflow-wrap:anywhere}
+.recbar[data-state="idle"]:not([data-tone="err"]):not([data-tone="ok"]) .recinfo,.recbar[data-state="idle"]:not([data-tone="err"]):not([data-tone="ok"]) .recnote{display:none}
 @keyframes recpulse{0%,100%{opacity:1}50%{opacity:.35}}
 .now{margin:10px 0 4px;font-weight:700}
 .ctr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
@@ -67,10 +68,11 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
   li .acts button.mv{width:26px;min-width:26px;padding:0;font-size:10px}
   li.editing{gap:4px}
   li.editing input{flex-basis:80px;min-height:36px;padding:0 8px;font-size:14px}
-  .recbar{padding:9px 10px;gap:7px 8px}
+  .recbar{gap:6px 7px}
+  .recbar[data-state="requesting"],.recbar[data-state="recording"],.recbar[data-state="stopping"],.recbar[data-state="ready"],.recbar[data-state="playing"],.recbar[data-tone="err"],.recbar[data-tone="ok"]{padding:6px 8px}
   .recinfo{flex-basis:100%}
-  .recbtns{flex:1 1 100%;margin-left:0}
-  .recbtns button{flex:1 1 0;min-height:46px;padding:0 8px;font-size:14px}
+  #recBtn{min-height:42px;padding:0 11px;font-size:13.5px}
+  #recDel{min-height:42px;padding:0 9px}
 }
 .addbar{margin:16px 0 4px}
 #addToggle{display:block;width:100%;min-height:46px;font-size:15px;border-style:dashed;color:var(--acc);border-color:var(--acc)}
@@ -90,24 +92,24 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 <main>
 <div class="top">
   <h1>여행에서 바로 사용하는 일본어 회화</h1>
-  <button id="share" type="button">🔗 친구에게 공유</button>
+  <div class="topacts">
+    <div class="recbar" id="recbar" data-state="idle">
+      <button id="recBtn" type="button">🎙️ 내 발음 녹음</button>
+      <span class="rectime" id="rectime" aria-label="녹음 시간" hidden>0:00</span>
+      <button id="recDel" type="button" hidden>🗑 삭제</button>
+      <div class="recinfo">
+        <span class="recdot" aria-hidden="true"></span>
+        <span class="recstat" id="recstat" role="status" aria-live="polite">내 발음을 녹음해 들어 보세요</span>
+      </div>
+      <p class="recnote" id="recnote">녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요.</p>
+    </div>
+    <button id="share" type="button">🔗 친구에게 공유</button>
+  </div>
 </div>
 <p class="sub">유튜브 영상을 한 화면에 모아 골라 보는 플레이어</p>
 
 <div class="tabs" id="tabs"></div>
 <div class="vid"><div id="player"></div></div>
-<div class="recbar" id="recbar" data-state="idle">
-  <div class="recinfo">
-    <span class="recdot" aria-hidden="true"></span>
-    <span class="recstat" id="recstat" role="status" aria-live="polite">내 발음을 녹음해 들어 보세요</span>
-    <span class="rectime" id="rectime" aria-label="녹음 시간" hidden>0:00</span>
-  </div>
-  <div class="recbtns">
-    <button id="recBtn" type="button">🎙️ 내 발음 녹음</button>
-    <button id="recDel" type="button" hidden>🗑 삭제</button>
-  </div>
-  <p class="recnote" id="recnote">녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요.</p>
-</div>
 <div class="now" id="now">아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요</div>
 
 <div class="ctr">
