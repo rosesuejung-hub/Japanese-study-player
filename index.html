@@ -121,10 +121,10 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 .rv-title{font-size:15px;line-height:1.35;margin:0 0 8px;font-weight:800;overflow-wrap:anywhere}
 .rv-go{width:100%;min-height:40px;font-size:13.5px;border-radius:10px;color:var(--acc);border-color:var(--acc);background:var(--card)}
 .rv-items{list-style:none;margin:0;padding:0}
-.rv-item{display:flex;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rv-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:7px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:start}
 .rv-item:last-child{border-bottom:0}
-.rv-no{flex:0 0 auto;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.rv-body{flex:1 1 auto;min-width:0}
+.rv-no{grid-column:1;grid-row:1;flex:0 0 auto;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.rv-body{grid-column:2;grid-row:1;flex:1 1 auto;min-width:0}
 .rv-jp{font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
 .rv-role,.rv-tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 6px;vertical-align:2px;white-space:nowrap}
 .rv-rd{font-size:13.5px;color:var(--acc);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
@@ -135,7 +135,7 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 #rvList.hide-kr .rv-kr,#rvList.hide-kr .rv-exkr,#rvList.hide-rd .rv-rd,#rvList.hide-rd .rv-exr{filter:blur(6px);user-select:none}
 #rvList.hide-kr .rv-item.open .rv-kr,#rvList.hide-kr .rv-item.open .rv-exkr,#rvList.hide-rd .rv-item.open .rv-rd,#rvList.hide-rd .rv-item.open .rv-exr{filter:none;user-select:auto}
 .rv-empty{text-align:center;color:var(--mute);font-size:14px;padding:24px 8px;margin:0}
-.rv-acts{display:flex;align-items:center;gap:6px;margin-top:7px;min-width:0;flex-wrap:nowrap}
+.rv-acts{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
 .rv-a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 9px;font-size:13px;font-weight:700;line-height:1.1;border-radius:9px;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
 .rv-a.tts,.rv-a.play,.rv-a.restart{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 .rv-a.mic{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
@@ -144,9 +144,9 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 .rv-a.recstat,.rv-a.stoprec{background:#d93d42;border-color:#d93d42;color:#fff;font-weight:800}
 .rv-a.del{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b);background:var(--card)}
 @media (max-width:430px){
-  .rv-item{padding:10px 10px;gap:8px}
+  .rv-item{padding:10px 10px;column-gap:8px;row-gap:6px}
   .rv-no{width:22px;height:22px;font-size:11.5px}
-  .rv-acts{gap:5px;margin-top:6px}
+  .rv-acts{gap:5px}
   .rv-a{min-height:36px;padding:0 7px;font-size:12.5px}
   .rv-a.ico{width:30px;padding:0}
 }
@@ -593,8 +593,8 @@ function renderReview() {
       out.push('<li class="rv-item" data-i="' + i + '"><span class="rv-no">' + (i + 1) + '</span><div class="rv-body">'
         + '<div class="rv-jp">' + escHtml(s.jp) + (s.role ? '<span class="rv-role">' + escHtml(s.role) + '</span>' : '') + (s.tag ? '<span class="rv-tag">' + escHtml(s.tag) + '</span>' : '') + '</div>'
         + (s.reading ? '<div class="rv-rd">' + escHtml(s.reading) + '</div>' : '')
-        + (s.kr ? '<div class="rv-kr">' + escHtml(s.kr) + '</div>' : '')
-        + '<div class="rv-acts" data-k="' + escHtml(key) + '">' + rvActsHtml(key) + '</div></div></li>');
+        + (s.kr ? '<div class="rv-kr">' + escHtml(s.kr) + '</div>' : '') + '</div>'
+        + '<div class="rv-acts" data-k="' + escHtml(key) + '">' + rvActsHtml(key) + '</div></li>');
     });
     out.push('</ol></article>');
   });
@@ -1470,7 +1470,8 @@ function rvActsHtml(key) {
     if (st === 'recording') out.push('<button type="button" class="rv-a stoprec" data-rvact="stoprec"' + dk + '>⏹ 완료</button>');
     return out.join('');
   }
-  if (rvTtsSupported()) {
+  // 일시정지 상태에는 ▶ 이어서 듣기·↺ 처음부터·🗑 삭제·🎙️가 한 줄에 다 들어가도록 읽어주기 버튼을 잠시 숨겨요(ready/playing이면 보여요).
+  if (rvTtsSupported() && st !== 'paused') {
     const speaking = rvTtsKey === key;
     out.push('<button type="button" class="rv-a tts' + (speaking ? ' playing' : '') + '" data-rvact="tts" aria-pressed="' + (speaking ? 'true' : 'false') + '"' + dk + '>' + (speaking ? '⏹ 멈춤' : '🔊 읽어주기') + '</button>');
   }
