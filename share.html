@@ -21,6 +21,7 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
 .tabs button.on{box-shadow:inset 0 0 0 1px var(--acc)}
 .tabs button .tsub{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0}
 .tabs button.on .tsub{color:#fff;opacity:.92}
+.tabs a.tablink{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:4px 8px;border-radius:10px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-weight:800;font-size:clamp(12.5px,3.6vw,14px);letter-spacing:-.2px;text-decoration:none;white-space:nowrap}
 .tabgrp{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.2px;margin:4px 0 -3px}
 .tabgrp:first-child{margin-top:0}
 .tabgrp::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
@@ -168,6 +169,16 @@ function renderTabs() {
     d.textContent = g.label;
     el.appendChild(d);
     g.cats.forEach(addCatBtn);
+  });
+  [
+    { href: 'hiragana.html?v=1', text: '✨ 히라가나 46자 · 손으로 골라 배우기' },
+    { href: 'katakana.html?v=2', text: '✨ 가타카나 46자 · 손으로 골라 배우기' }
+  ].forEach(l => {
+    const a = document.createElement('a');
+    a.className = 'tablink';
+    a.href = l.href;
+    a.textContent = l.text;
+    el.appendChild(a);
   });
 }
 
