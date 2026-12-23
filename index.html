@@ -141,7 +141,7 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
         <span class="recdot" aria-hidden="true"></span>
         <span class="recstat" id="recstat" role="status" aria-live="polite">내 발음을 녹음해 들어 보세요</span>
       </div>
-      <p class="recnote" id="recnote">녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요. 이 영상 길이까지 녹음할 수 있어요.</p>
+      <p class="recnote" id="recnote">녹음은 저장되지 않고, 원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요. 이 영상 길이까지 녹음할 수 있어요.</p>
     </div>
     <button id="share" type="button">🔗 친구에게 공유</button>
   </div>
@@ -859,8 +859,9 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
 }
 
-// ── 내 발음 녹음 · 듣고 나면 즉시 삭제 ─────────────────────────────
-// 녹음 오디오는 이 화면의 메모리(Blob + Object URL)에만 잠깐 머물러요.
+// ── 내 발음 녹음 · 원하는 만큼 다시 듣고, 삭제 버튼으로 지우기 ─────────────
+// 녹음 오디오는 이 화면의 메모리(Blob)에만 머물러요. 재생이 끝나도 지우지 않고,
+// 🗑 삭제 버튼을 누르거나 새로 녹음을 시작할 때만 지워요.
 // localStorage/sessionStorage/IndexedDB/서버/다운로드 어디에도 저장하지 않아요.
 const REC_MAX_CAP_MS = 1800 * 1000; // 안전 상한 30분
 const REC_FALLBACK_MS = 600 * 1000; // 영상 길이를 못 읽으면 기본 10분
@@ -921,6 +922,35 @@ function setRecNotice(msg, sub, tone) {
 function resetRecNotice() {
   recMsg = ''; recSub = ''; recTone = '';
 }
+// 재생 중인 Audio와 그 Object URL만 정리해요(녹음 Blob은 그대로 둬요).
+function disposeRecAudio() {
+  if (recAudio) {
+    const a = recAudio;
+    recAudio = null;
+    a.onended = null;
+    a.onpause = null;
+    a.onerror = null;
+    try { a.pause(); } catch (e) {}
+    try { a.removeAttribute('src'); } catch (e) {}
+    try { a.src = ''; } catch (e) {}
+    try { a.load(); } catch (e) {}
+  }
+  if (recUrl) {
+    const u = recUrl;
+    recUrl = '';
+    try { URL.revokeObjectURL(u); } catch (e) {}
+  }
+}
+// 재생만 멈추고 녹음은 남겨 둬요. 🗑 삭제 전까지 몇 번이든 다시 들을 수 있어요.
+function stopPlayback() {
+  if (recState !== 'playing' && !recAudio) return;
+  disposeRecAudio();
+  if (recState === 'playing') recState = recBlob ? 'ready' : 'idle';
+  if (recState === 'ready') {
+    setRecNotice('재생을 멈췄어요 · 다시 듣거나 삭제할 수 있어요', '원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요', '');
+  }
+  renderRecUI();
+}
 function purgeRecording() {
   recEpoch++;
   clearRecTimers();
@@ -934,20 +964,9 @@ function purgeRecording() {
   }
   releaseRecMic();
   recChunks = [];
-  if (recAudio) {
-    const a = recAudio;
-    recAudio = null;
-    a.onended = null;
-    a.onerror = null;
-    try { a.pause(); } catch (e) {}
-    try { a.removeAttribute('src'); a.load(); } catch (e) {}
-  }
-  if (recUrl) {
-    const u = recUrl;
-    recUrl = '';
-    try { URL.revokeObjectURL(u); } catch (e) {}
-  }
+  disposeRecAudio();
   recBlob = null;
+  recLimitHit = false;
   recState = 'idle';
 }
 function updateRecTime() {
@@ -967,21 +986,21 @@ function renderRecUI() {
     btn = '🎙️ 마이크 확인 중…'; btnDisabled = true;
   } else if (recState === 'recording') {
     msg = '녹음 중';
-    sub = '이 영상 길이(' + fmtRecTime(recMaxMs / 1000) + ')까지 녹음돼요 · 화면을 벗어나면 자동으로 지워져요.';
+    sub = '이 영상 길이(' + fmtRecTime(recMaxMs / 1000) + ')까지 녹음돼요 · 저장되지 않고 화면을 닫으면 지워져요.';
     btn = '⏹ 녹음 끝'; recordingCls = true; showTime = true;
   } else if (recState === 'stopping') {
     msg = '녹음 마무리 중…'; sub = '잠시만요.'; btn = '마무리 중…'; btnDisabled = true;
   } else if (recState === 'ready') {
-    msg = recLimitHit ? '녹음 완료 (' + fmtRecTime(recMaxMs / 1000) + ') · 아직 메모리에만 있어요' : '녹음 완료 · 아직 메모리에만 있어요';
-    sub = '다 들으면 바로 자동 삭제돼요';
+    msg = recMsg || (recLimitHit ? '녹음 완료 (' + fmtRecTime(recMaxMs / 1000) + ') · 아직 메모리에만 있어요' : '녹음 완료 · 아직 메모리에만 있어요');
+    sub = recSub || '원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요';
     btn = '▶ 내 음성 듣기'; showDel = true;
   } else if (recState === 'playing') {
     msg = '내 음성 재생 중';
-    sub = '다 들으면 바로 자동 삭제돼요 · 멈추면 다시 듣거나 삭제할 수 있어요';
+    sub = '원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요';
     btn = '⏹ 정지'; playingCls = true; showDel = true;
   } else {
     msg = recMsg || '내 발음을 녹음해 들어 보세요';
-    sub = recSub || '녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요. 이 영상 길이까지 녹음할 수 있어요.';
+    sub = recSub || '녹음은 저장되지 않고, 원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요. 이 영상 길이까지 녹음할 수 있어요.';
   }
   recStat.textContent = msg;
   recNote.textContent = sub;
@@ -1091,24 +1110,9 @@ async function startRecording() {
       renderRecUI();
       return;
     }
-    recUrl = URL.createObjectURL(recBlob);
-    const audio = new Audio();
-    audio.preload = 'auto';
-    audio.src = recUrl;
-    recAudio = audio;
-    audio.onended = () => {
-      if (recAudio !== audio) return;
-      purgeRecording();
-      setRecNotice('재생 완료 · 자동 삭제됨', '녹음이 메모리에서 바로 지워졌어요.', 'ok');
-      renderRecUI();
-    };
-    audio.onerror = () => {
-      if (recAudio !== audio) return;
-      purgeRecording();
-      setRecNotice('재생할 수 없어요 · 녹음을 지웠어요.', '잠시 후 다시 녹음해 주세요.', 'err');
-      renderRecUI();
-    };
+    // 재생이 끝나도 지우지 않아요. ▶을 누를 때마다 recBlob으로 새 Object URL과 새 Audio를 만들어요.
     recState = 'ready';
+    resetRecNotice();
     renderRecUI();
   };
   try {
@@ -1138,29 +1142,42 @@ function stopRecording(auto) {
     showRecError('녹음을 마무리하지 못했어요.', '다시 녹음해 주세요.');
   }
 }
-async function toggleRecPlayback() {
-  if (recState === 'playing' && recAudio) {
-    recAudio.pause();
-    try { recAudio.currentTime = 0; } catch (e) {}
-    recState = 'ready';
+// ▶을 누를 때마다 이전 Audio를 완전히 정리(pause → src 비움 → load)하고,
+// recBlob에서 새 Object URL을 만들어 새 Audio로 재생해요.
+// (안드로이드 크롬에서 같은 blob: 오디오를 pause() 후 currentTime=0으로 다시 틀면 소리가 나지 않던 문제를 피해요.)
+function playRecording() {
+  if (recState !== 'ready' || !recBlob) return;
+  disposeRecAudio();
+  recUrl = URL.createObjectURL(recBlob);
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = recUrl;
+  recAudio = audio;
+  recState = 'playing';
+  resetRecNotice();
+  renderRecUI();
+  const backToReady = (msg, sub, tone) => {
+    if (recAudio !== audio) return;
+    disposeRecAudio();
+    if (recState === 'playing') recState = recBlob ? 'ready' : 'idle';
+    setRecNotice(msg, sub, tone);
     renderRecUI();
-    return;
-  }
-  if (recState === 'ready' && recAudio && recUrl) {
-    const audio = recAudio;
-    recState = 'playing';
-    renderRecUI();
-    try {
-      audio.currentTime = 0;
-      await audio.play();
-    } catch (e) {
-      if (recAudio === audio && recState === 'playing') {
-        purgeRecording();
-        setRecNotice('재생을 시작할 수 없어요 · 녹음을 지웠어요.', '다시 녹음해 주세요.', 'err');
-        renderRecUI();
-      }
-    }
-  }
+  };
+  audio.onended = () => backToReady('재생 완료 · 다시 듣거나 삭제할 수 있어요', '원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요', 'ok');
+  audio.onpause = () => {
+    if (audio.ended) return; // 끝난 경우는 onended에서 처리해요
+    backToReady('재생을 멈췄어요 · 다시 듣거나 삭제할 수 있어요', '원하는 만큼 다시 듣고, 끝나면 삭제 버튼을 눌러 주세요', '');
+  };
+  audio.onerror = () => backToReady('재생하지 못했어요. 다시 눌러 보세요.', '녹음은 그대로 남아 있어요.', 'err');
+  let p;
+  try { p = audio.play(); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).catch(() => {
+    backToReady('재생하지 못했어요. 다시 눌러 보세요.', '녹음은 그대로 남아 있어요.', 'err');
+  });
+}
+function toggleRecPlayback() {
+  if (recState === 'playing') { stopPlayback(); return; }
+  if (recState === 'ready') playRecording();
 }
 function deleteRecording() {
   if (recState === 'requesting' || recState === 'recording' || recState === 'stopping') return;
@@ -1168,11 +1185,9 @@ function deleteRecording() {
   setRecNotice('녹음을 삭제했어요.', '메모리에서 바로 지워졌어요.', 'ok');
   renderRecUI();
 }
+// 다른 영상으로 옮겨도 녹음은 🗑 삭제 전까지 그대로 둬요. 재생 중이면 정지만 해요.
 function discardRecordingForTrackChange() {
-  if (!hasRecordingData()) return;
-  purgeRecording();
-  setRecNotice('다른 영상을 선택해 녹음을 지웠어요.', '녹음은 저장되지 않고 바로 삭제돼요.', '');
-  renderRecUI();
+  if (recState === 'playing') stopPlayback();
 }
 function discardRecordingOnHidden() {
   if (!hasRecordingData()) return;
@@ -1186,9 +1201,8 @@ recBtn.onclick = () => {
   else if (recState === 'ready' || recState === 'playing') toggleRecPlayback();
 };
 recDel.onclick = deleteRecording;
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') discardRecordingOnHidden();
-});
+// 앱을 잠깐 전환해도 녹음은 지우지 않아요(visibilitychange에서는 정리하지 않음).
+// 페이지를 떠날 때(pagehide/beforeunload)만 녹음을 지우고 마이크도 정리해요.
 window.addEventListener('pagehide', discardRecordingOnHidden);
 window.addEventListener('beforeunload', discardRecordingOnHidden);
 window.addEventListener('pageshow', (e) => { if (e.persisted) renderRecUI(); });
