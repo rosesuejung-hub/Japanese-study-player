@@ -1058,12 +1058,12 @@ function renderRecUI() {
     btn = '▶ 내 음성 듣기'; showDel = true;
   } else if (recState === 'playing') {
     msg = '내 음성 재생 중';
-    sub = '⏸ 일시정지를 누르면 멈춘 곳부터 이어서 들을 수 있어요 · 🗑 삭제 전까지 녹음은 메모리에만 있어요';
+    sub = '⏸ 일시정지하면 멈춘 곳부터 이어서 들을 수 있어요';
     btn = '⏸ 일시정지'; playingCls = true; showDel = true; showTime = true;
   } else if (recState === 'paused') {
     const cur = recAudio ? Math.max(0, Number(recAudio.currentTime) || 0) : 0;
     msg = recMsg || ('일시정지 (' + fmtRecTime(cur) + ') · 이어서 듣거나 처음부터 볼 수 있어요');
-    sub = recSub || '▶ 이어서 듣기: 멈춘 곳부터 · ↺ 처음부터: 처음부터 다시 · 🗑 삭제 전까지 녹음은 메모리에만 있어요';
+    sub = recSub || '▶ 이어서 듣기 · ↺ 처음부터 · 🗑 삭제 전까지는 메모리에만 있어요';
     btn = '▶ 이어서 듣기'; showRestart = true; showDel = true; showTime = true;
   } else {
     msg = recMsg || '내 발음을 녹음해 들어 보세요';
