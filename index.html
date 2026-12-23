@@ -15,7 +15,8 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
 #share{flex:0 0 auto;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13px;margin-left:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs button{min-height:44px;padding:0 4px;font-size:13.5px;letter-spacing:-.2px;white-space:nowrap}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
 .recbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 0;min-width:0}
@@ -26,7 +27,7 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
 #recBtn:disabled{opacity:.65;cursor:default}
 #recBtn.recording{background:#d93d42;border-color:#d93d42;color:#fff}
 #recBtn.playing{background:var(--acc);border-color:var(--acc);color:#fff}
-.rectime{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:light-dark(#b3261e,#ff9b8f)}
+.rectime{flex:0 0 auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:light-dark(#b3261e,#ff9b8f);white-space:nowrap}
 .rectime[hidden]{display:none}
 #recDel{flex:0 0 auto;min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap;line-height:1.2;border-radius:10px;color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
 #recDel[hidden]{display:none}
@@ -61,6 +62,7 @@ li.editing input{flex:1 1 120px;min-width:0;min-height:38px;padding:0 10px;font-
 li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
 @media (max-width:430px){
+  .tabs button{font-size:12.5px;padding:0 2px}
   li{gap:8px;padding:11px 2px}
   li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
   li .acts{gap:4px}
@@ -85,6 +87,44 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 .addform .row button{flex:1 1 0}
 .addnote{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute);font-weight:400}
 .addnote code{font-size:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);padding:1px 5px;border-radius:5px}
+#playerView[hidden],#reviewView[hidden]{display:none}
+.rv-sum{font-size:14px;font-weight:700;margin:0 0 2px}
+.rv-sum b{color:var(--acc);font-variant-numeric:tabular-nums}
+.rv-count{font-size:13px;color:var(--mute);margin:0 0 10px}
+.rv-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.rv-filters button{min-height:40px;font-size:13px;padding:0 4px;white-space:nowrap}
+.rv-search{display:flex;gap:6px;margin:0 0 8px}
+.rv-search input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 12px;font:inherit;font-size:15px;font-weight:500;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rv-search input::-webkit-search-cancel-button,.rv-search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#rvClear{flex:0 0 auto;width:44px;min-height:44px;padding:0;font-size:20px;line-height:1;border-radius:10px}
+#rvClear[hidden]{display:none}
+.rv-toggles{display:flex;gap:6px;margin:0 0 4px}
+.rv-toggles button{flex:1 1 0;min-height:40px;font-size:13.5px}
+.rv-toggles button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rv-hint{font-size:12.5px;color:var(--mute);margin:4px 0 0}
+.rv-hint[hidden]{display:none}
+.rv-group{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0 0;overflow:hidden}
+.rv-head{padding:12px 12px 10px;border-bottom:1px solid var(--line);cursor:pointer;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.rv-gtop{display:flex;align-items:center;gap:6px;margin:0 0 4px}
+.rv-cat{font-size:11.5px;font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);padding:2px 7px;border-radius:999px}
+.rv-n{font-size:12px;color:var(--mute);font-weight:700}
+.rv-title{font-size:15px;line-height:1.35;margin:0 0 8px;font-weight:800;overflow-wrap:anywhere}
+.rv-go{width:100%;min-height:40px;font-size:13.5px;border-radius:10px;color:var(--acc);border-color:var(--acc);background:var(--card)}
+.rv-items{list-style:none;margin:0;padding:0}
+.rv-item{display:flex;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rv-item:last-child{border-bottom:0}
+.rv-no{flex:0 0 auto;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.rv-body{flex:1 1 auto;min-width:0}
+.rv-jp{font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.rv-role,.rv-tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 6px;vertical-align:2px;white-space:nowrap}
+.rv-rd{font-size:13.5px;color:var(--acc);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.rv-kr{font-size:14px;margin-top:1px;overflow-wrap:anywhere}
+.rv-ex{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.rv-exr{font-size:12.5px;color:var(--acc);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.rv-exkr{font-size:13px;color:var(--mute);margin-top:1px;overflow-wrap:anywhere}
+#rvList.hide-kr .rv-kr,#rvList.hide-kr .rv-exkr,#rvList.hide-rd .rv-rd,#rvList.hide-rd .rv-exr{filter:blur(6px);user-select:none}
+#rvList.hide-kr .rv-item.open .rv-kr,#rvList.hide-kr .rv-item.open .rv-exkr,#rvList.hide-rd .rv-item.open .rv-rd,#rvList.hide-rd .rv-item.open .rv-exr{filter:none;user-select:auto}
+.rv-empty{text-align:center;color:var(--mute);font-size:14px;padding:24px 8px;margin:0}
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -95,13 +135,13 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
   <div class="topacts">
     <div class="recbar" id="recbar" data-state="idle">
       <button id="recBtn" type="button">🎙️ 내 발음 녹음</button>
-      <span class="rectime" id="rectime" aria-label="녹음 시간" hidden>0:00</span>
+      <span class="rectime" id="rectime" aria-label="녹음 시간 / 최대 시간" hidden>0:00 / 0:00</span>
       <button id="recDel" type="button" hidden>🗑 삭제</button>
       <div class="recinfo">
         <span class="recdot" aria-hidden="true"></span>
         <span class="recstat" id="recstat" role="status" aria-live="polite">내 발음을 녹음해 들어 보세요</span>
       </div>
-      <p class="recnote" id="recnote">녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요.</p>
+      <p class="recnote" id="recnote">녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요. 이 영상 길이까지 녹음할 수 있어요.</p>
     </div>
     <button id="share" type="button">🔗 친구에게 공유</button>
   </div>
@@ -109,6 +149,7 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 <p class="sub">유튜브 영상을 한 화면에 모아 골라 보는 플레이어</p>
 
 <div class="tabs" id="tabs"></div>
+<div id="playerView">
 <div class="vid"><div id="player"></div></div>
 <div class="now" id="now">아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요</div>
 
@@ -150,6 +191,27 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
   제목을 바꾸려면 각 줄의 '수정'을, 순서는 '▲·▼'로, 필요 없는 영상은 '삭제'를 누르세요.
   링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
 </p>
+</div>
+
+<section id="reviewView" hidden aria-label="전체 문장 복습">
+  <div class="rv-sum"><b id="rvTotItems">0</b>개 문장 · <b id="rvTotGroups">0</b>편 영상 누적</div>
+  <div class="rv-count" id="rvCount"></div>
+  <div class="rv-filters" id="rvFilters" role="group" aria-label="카테고리 필터">
+    <button type="button" data-f="전체" class="on">전체</button>
+    <button type="button" data-f="일본어 회화">일본어 회화</button>
+    <button type="button" data-f="일본어 기초편">일본어 기초편</button>
+  </div>
+  <div class="rv-search">
+    <input id="rvSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="일본어 · 한글 발음 · 뜻 · 제목 검색" aria-label="문장 검색">
+    <button id="rvClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+  </div>
+  <div class="rv-toggles">
+    <button id="rvHideKr" type="button" aria-pressed="false">뜻 가리기</button>
+    <button id="rvHideRd" type="button" aria-pressed="false">발음 가리기</button>
+  </div>
+  <p class="rv-hint" id="rvHint" hidden>가린 부분은 문장을 누르면 하나씩 볼 수 있어요.</p>
+  <div id="rvList"></div>
+</section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -159,6 +221,9 @@ const KEY = 'study-yt-player-v1';
 const CATS = ['일본어 회화', '일본어 기초편'];
 const OLD_CAT = { '일본어 기본': '일본어 기초편' }; // 예전 이름으로 저장된 폰 목록을 새 이름으로 옮길 때 씀
 const REMOVED = ['B9vHnYYYP7Q'];
+// 전체 문장 복습 탭 데이터 — 플레이어에 올라간 21편의 문장·단어·글자를 영상 회차순으로 누적.
+// 출처: work/*/content.py(일본어·한글 발음·뜻·예문), 유튜브 공식 설명(식당 주문 30문장).
+const REVIEW = [{"id":"Z6tPRkG1Ooo","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어회화 #1/편의점. 쇼핑 8문장","items":[{"jp":"コンビニ","reading":"콘비니","kr":"편의점","ex":"コンビニは どこですか？","exR":"콘비니와 도코데스카?","exKr":"편의점은 어디인가요?"},{"jp":"おべんとう","reading":"오벤토-","kr":"도시락","ex":"この おべんとうを ください。","exR":"코노 오벤토-오 쿠다사이.","exKr":"이 도시락을 주세요."},{"jp":"あたためる","reading":"아타타메루","kr":"데우다","ex":"おべんとうを あたためますか？","exR":"오벤토-오 아타타메마스카?","exKr":"도시락을 데워 드릴까요?"},{"jp":"おはし","reading":"오하시","kr":"젓가락","ex":"おはしを ください。","exR":"오하시오 쿠다사이.","exKr":"젓가락을 주세요."},{"jp":"ビニールぶくろ","reading":"비니-루부쿠로","kr":"비닐봉투","ex":"ビニールぶくろは いりません。","exR":"비니-루부쿠로와 이리마센.","exKr":"비닐봉투는 필요 없어요."},{"jp":"カード","reading":"카-도","kr":"카드","ex":"クレジットカードで はらいます。","exR":"쿠레짓토카-도데 하라이마스.","exKr":"신용카드로 계산할게요."},{"jp":"レシート","reading":"레시-토","kr":"영수증","ex":"レシートを ください。","exR":"레시-토오 쿠다사이.","exKr":"영수증을 주세요."},{"jp":"おつり","reading":"오츠리","kr":"거스름돈","ex":"おつりと レシートです。","exR":"오츠리토 레시-토데스.","exKr":"거스름돈과 영수증입니다."}]},{"id":"IZ9rHQoOImE","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어회화 #2/식당 실전 회화 10문장","items":[{"jp":"いらっしゃいませ。なんめいさまですか？","reading":"이랏샤이마세. 난메이사마데스카?","kr":"어서 오세요. 몇 분이세요?","role":"점원"},{"jp":"ふたりです。あいていますか？","reading":"후타리데스. 아이테이마스카?","kr":"두 명이에요. 자리 있나요?","role":"손님"},{"jp":"はい、こちらへ どうぞ。","reading":"하이, 코치라에 도-조.","kr":"네, 이쪽으로 오세요.","role":"점원"},{"jp":"おすすめは なんですか？","reading":"오스스메와 난데스카?","kr":"추천 메뉴가 뭐예요?","role":"손님"},{"jp":"これが いちばん にんきです。","reading":"코레가 이치방 닌키데스.","kr":"이게 제일 인기 있어요.","role":"점원"},{"jp":"じゃあ、これと ビールを ください。","reading":"자-, 코레토 비-루오 쿠다사이.","kr":"그럼 이거랑 맥주 주세요.","role":"손님"},{"jp":"かしこまりました。しょうしょう おまちください。","reading":"카시코마리마시타. 쇼-쇼- 오마치쿠다사이.","kr":"알겠습니다. 잠시만 기다려 주세요.","role":"점원"},{"jp":"すみません、おみずを もう いっぱい ください。","reading":"스미마센, 오미즈오 모- 잇파이 쿠다사이.","kr":"저기요, 물 한 잔 더 주세요.","role":"손님"},{"jp":"ごちそうさまでした。おかいけい おねがいします。","reading":"고치소-사마데시타. 오카이케이 오네가이시마스.","kr":"잘 먹었습니다. 계산 부탁드립니다.","role":"손님"},{"jp":"ありがとうございます。また おこしください。","reading":"아리가토-고자이마스. 마타 오코시쿠다사이.","kr":"감사합니다. 또 오세요.","role":"점원"}]},{"id":"zI21_KEwzHE","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어 회화 #3/호텔체크인","items":[{"jp":"チェックイン おねがいします。","reading":"쳇쿠인 오네가이시마스.","kr":"체크인 부탁합니다.","role":"손님"},{"jp":"おなまえを おねがいします。","reading":"오나마에오 오네가이시마스.","kr":"성함을 말씀해 주시겠어요?","role":"직원"},{"jp":"チェックインの まえに にもつを あずけられますか？","reading":"쳇쿠인노 마에니 니모츠오 아즈케라레마스카?","kr":"체크인 전에 짐을 맡길 수 있나요?","role":"손님"},{"jp":"はい、おあずかりします。","reading":"하이, 오아즈카리시마스.","kr":"네, 맡아 드리겠습니다.","role":"직원"},{"jp":"ちょうしょくは なんじから ですか？","reading":"쵸-쇼쿠와 난지카라 데스카?","kr":"조식은 몇 시부터인가요?","role":"손님"},{"jp":"パスワードを おしえて ください。","reading":"파스와-도오 오시에테 쿠다사이.","kr":"비밀번호를 알려 주세요.","role":"손님"}]},{"id":"S6fYkWN-r_s","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어회화 #4/공항 입국심사","items":[{"jp":"パスポートを どうぞ。","reading":"파스포-토오 도-조.","kr":"여권 여기 있습니다.","role":"여행자"},{"jp":"りょこうの もくてきは なんですか？","reading":"료코-노 모쿠테키와 난데스카?","kr":"여행 목적이 무엇인가요?","role":"직원"},{"jp":"かんこうで きました。","reading":"칸코-데 키마시타.","kr":"관광하러 왔습니다.","role":"여행자"},{"jp":"なんにちかん たいざい しますか？","reading":"난니치칸 타이자이 시마스카?","kr":"며칠 동안 체류하시나요?","role":"직원"},{"jp":"よっかかん います。","reading":"욧카칸 이마스.","kr":"4일간 있습니다.","role":"여행자"},{"jp":"にもつの うけとりは どこですか？","reading":"니모츠노 우케토리와 도코데스카?","kr":"짐 찾는 곳은 어디인가요?","role":"여행자"}]},{"id":"eqX8PvmdBqs","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어회화 #5/전철. 버스타기","items":[{"jp":"なごやえきへ いきたいです。","reading":"나고야에키에 이키타이데스.","kr":"나고야역에 가고 싶습니다.","role":"여행자"},{"jp":"にばんせんに のって ください。","reading":"니반센니 놋테 쿠다사이.","kr":"2번 승강장에서 타 주세요.","role":"직원"},{"jp":"どのくらい かかりますか？","reading":"도노쿠라이 카카리마스카?","kr":"얼마나 걸리나요?","role":"여행자"},{"jp":"じゅっぷんぐらい です。","reading":"쥿푼구라이 데스.","kr":"10분 정도입니다.","role":"직원"},{"jp":"のりかえは ありますか？","reading":"노리카에와 아리마스카?","kr":"환승이 있나요?","role":"여행자"},{"jp":"いいえ、ちょくつう です。","reading":"이이에, 쵸쿠츠- 데스.","kr":"아니요, 직통입니다.","role":"직원"}]},{"id":"sabp0Y3WUS0","cat":"일본어 회화","title":"일본 식당에서 주문하기! 여행 일본어 30문장","items":[{"jp":"空いていますか？","reading":"아이테 이마스카","kr":"자리 있나요?"},{"jp":"何分くらい待ちますか？","reading":"난푼 쿠라이 마치마스카","kr":"몇 분 정도 기다려야 해요?"},{"jp":"禁煙席をお願いします","reading":"킨엔세키오 오네가이시마스","kr":"금연석으로 부탁해요"},{"jp":"窓側の席がいいです","reading":"마도가와노 세키가 이이데스","kr":"창가 자리가 좋아요"},{"jp":"英語のメニューはありますか？","reading":"에이고노 메뉴와 아리마스카","kr":"영어 메뉴가 있나요?"},{"jp":"写真付きのメニューはありますか？","reading":"샤신츠키노 메뉴와 아리마스카","kr":"사진이 있는 메뉴가 있나요?"},{"jp":"注文をお願いします","reading":"츄몬오 오네가이시마스","kr":"주문할게요"},{"jp":"ラーメンを一つください","reading":"라멘오 히토츠 쿠다사이","kr":"라멘 하나 주세요"},{"jp":"辛くないのはどれですか？","reading":"카라쿠나이노와 도레데스카","kr":"안 매운 건 어느 거예요?"},{"jp":"辛さ控えめでお願いします","reading":"카라사 히카에메데 오네가이시마스","kr":"덜 맵게 부탁해요"},{"jp":"牛肉は食べられません","reading":"규니쿠와 타베라레마셍","kr":"소고기는 못 먹어요"},{"jp":"アレルギーがあります","reading":"아레루기가 아리마스","kr":"알레르기가 있어요"},{"jp":"ご飯は大盛りでお願いします","reading":"고항와 오모리데 오네가이시마스","kr":"밥은 곱빼기로 부탁해요"},{"jp":"ご飯は少なめでお願いします","reading":"고항와 스쿠나메데 오네가이시마스","kr":"밥은 적게 부탁해요"},{"jp":"麺は硬めでお願いします","reading":"멘와 카타메데 오네가이시마스","kr":"면은 단단하게 부탁해요"},{"jp":"お水をください","reading":"오미즈오 쿠다사이","kr":"물 주세요"},{"jp":"お茶をください","reading":"오차오 쿠다사이","kr":"차 주세요"},{"jp":"ビールを一杯ください","reading":"비루오 잇파이 쿠다사이","kr":"맥주 한 잔 주세요"},{"jp":"箸をください","reading":"하시오 쿠다사이","kr":"젓가락 주세요"},{"jp":"スプーンをください","reading":"스푼오 쿠다사이","kr":"숟가락 주세요"},{"jp":"お皿をもう一つください","reading":"오사라오 모 히토츠 쿠다사이","kr":"접시 하나 더 주세요"},{"jp":"取り皿をください","reading":"토리자라오 쿠다사이","kr":"앞접시 주세요"},{"jp":"いただきます","reading":"이타다키마스","kr":"잘 먹겠습니다"},{"jp":"すごく美味しいです","reading":"스고쿠 오이시이데스","kr":"너무 맛있어요"},{"jp":"持ち帰りできますか？","reading":"모치카에리 데키마스카","kr":"포장해 갈 수 있나요?"},{"jp":"残りは包んでください","reading":"노코리와 츠츤데 쿠다사이","kr":"남은 건 포장해 주세요"},{"jp":"別々に払えますか？","reading":"베츠베츠니 하라에마스카","kr":"따로 계산할 수 있나요?"},{"jp":"現金のみですか？","reading":"겐킨노미데스카","kr":"현금만 되나요?"},{"jp":"ごちそうさまでした","reading":"고치소사마데시타","kr":"잘 먹었습니다"},{"jp":"また来ます","reading":"마타 키마스","kr":"또 올게요"}]},{"id":"S3I7R_PWEuE","cat":"일본어 회화","title":"여행시 바로 사용하는 일본어 회화 #8｜택시 타기 6문장 (나고야성까지 부탁합니다)","items":[{"jp":"なごやじょうまで おねがいします。","reading":"나고야죠-마데 오네가이시마스.","kr":"나고야성까지 부탁합니다.","role":"여행자"},{"jp":"はい、かしこまりました。","reading":"하이, 카시코마리마시타.","kr":"네, 알겠습니다.","role":"기사"},{"jp":"カードで はらえますか？","reading":"카-도데 하라에마스카?","kr":"카드로 결제할 수 있나요?","role":"여행자"},{"jp":"はい、だいじょうぶです。","reading":"하이, 다이죠-부데스.","kr":"네, 괜찮습니다.","role":"기사"},{"jp":"ここで とめて ください。","reading":"코코데 토메테 쿠다사이.","kr":"여기서 세워 주세요.","role":"여행자"},{"jp":"りょうしゅうしょを ください。","reading":"료-슈-쇼오 쿠다사이.","kr":"영수증을 주세요.","role":"여행자"}]},{"id":"WSboKqoQElQ","cat":"일본어 기초편","title":"일본어 기본 #1/히라가나","items":[{"jp":"あ","reading":"아","kr":"a"},{"jp":"い","reading":"이","kr":"i"},{"jp":"う","reading":"우","kr":"u"},{"jp":"え","reading":"에","kr":"e"},{"jp":"お","reading":"오","kr":"o"},{"jp":"か","reading":"카","kr":"ka"},{"jp":"き","reading":"키","kr":"ki"},{"jp":"く","reading":"쿠","kr":"ku"},{"jp":"け","reading":"케","kr":"ke"},{"jp":"こ","reading":"코","kr":"ko"},{"jp":"さ","reading":"사","kr":"sa"},{"jp":"し","reading":"시","kr":"shi · '시'보다 '쉬'에 가깝게"},{"jp":"す","reading":"스","kr":"su"},{"jp":"せ","reading":"세","kr":"se"},{"jp":"そ","reading":"소","kr":"so"},{"jp":"た","reading":"타","kr":"ta"},{"jp":"ち","reading":"치","kr":"chi · '치'보다 짧고 가볍게"},{"jp":"つ","reading":"츠","kr":"tsu · '츠'와 '쓰' 사이, 짧게"},{"jp":"て","reading":"테","kr":"te"},{"jp":"と","reading":"토","kr":"to"},{"jp":"な","reading":"나","kr":"na"},{"jp":"に","reading":"니","kr":"ni"},{"jp":"ぬ","reading":"누","kr":"nu"},{"jp":"ね","reading":"네","kr":"ne"},{"jp":"の","reading":"노","kr":"no"},{"jp":"は","reading":"하","kr":"ha · 조사로 쓰일 때는 '와'"},{"jp":"ひ","reading":"히","kr":"hi"},{"jp":"ふ","reading":"후","kr":"fu · '후'와 '푸' 사이, 입술 가볍게"},{"jp":"へ","reading":"헤","kr":"he · 조사로 쓰일 때는 '에'"},{"jp":"ほ","reading":"호","kr":"ho"},{"jp":"ま","reading":"마","kr":"ma"},{"jp":"み","reading":"미","kr":"mi"},{"jp":"む","reading":"무","kr":"mu"},{"jp":"め","reading":"메","kr":"me"},{"jp":"も","reading":"모","kr":"mo"},{"jp":"や","reading":"야","kr":"ya"},{"jp":"ゆ","reading":"유","kr":"yu"},{"jp":"よ","reading":"요","kr":"yo"},{"jp":"ら","reading":"라","kr":"ra · '라'와 '다' 사이, 혀를 톡"},{"jp":"り","reading":"리","kr":"ri"},{"jp":"る","reading":"루","kr":"ru"},{"jp":"れ","reading":"레","kr":"re"},{"jp":"ろ","reading":"로","kr":"ro"},{"jp":"わ","reading":"와","kr":"wa"},{"jp":"を","reading":"오","kr":"o · 조사로 쓰이는 '오' 소리"},{"jp":"ん","reading":"응","kr":"n · 입을 다물고 코로 '응'"}]},{"id":"bIiJNoL0Dvk","cat":"일본어 기초편","title":"일본어 기본#2/가타카나","items":[{"jp":"ア","reading":"아","kr":"a"},{"jp":"イ","reading":"이","kr":"i"},{"jp":"ウ","reading":"우","kr":"u · 입술을 덜 내밀고 '우'"},{"jp":"エ","reading":"에","kr":"e"},{"jp":"オ","reading":"오","kr":"o"},{"jp":"カ","reading":"카","kr":"ka"},{"jp":"キ","reading":"키","kr":"ki"},{"jp":"ク","reading":"쿠","kr":"ku · '크'가 아니라 '쿠'"},{"jp":"ケ","reading":"케","kr":"ke"},{"jp":"コ","reading":"코","kr":"ko"},{"jp":"サ","reading":"사","kr":"sa"},{"jp":"シ","reading":"시","kr":"shi · シ(시) vs ツ(츠) · 작은 획이 옆에서 아래로"},{"jp":"ス","reading":"스","kr":"su"},{"jp":"セ","reading":"세","kr":"se"},{"jp":"ソ","reading":"소","kr":"so · ソ(소) vs ン(응) · 작은 획이 위에서 아래로"},{"jp":"タ","reading":"타","kr":"ta"},{"jp":"チ","reading":"치","kr":"chi · '티'가 아니라 '치'"},{"jp":"ツ","reading":"츠","kr":"tsu · ツ(츠) vs シ(시) · 작은 획이 위에서 아래로"},{"jp":"テ","reading":"테","kr":"te"},{"jp":"ト","reading":"토","kr":"to"},{"jp":"ナ","reading":"나","kr":"na"},{"jp":"ニ","reading":"니","kr":"ni"},{"jp":"ヌ","reading":"누","kr":"nu · ヌ(누) vs ス(스) · ス에 획 하나 더"},{"jp":"ネ","reading":"네","kr":"ne"},{"jp":"ノ","reading":"노","kr":"no"},{"jp":"ハ","reading":"하","kr":"ha"},{"jp":"ヒ","reading":"히","kr":"hi"},{"jp":"フ","reading":"후","kr":"fu · '후'가 아니라 'fu' · 윗니로 아랫입술"},{"jp":"ヘ","reading":"헤","kr":"he"},{"jp":"ホ","reading":"호","kr":"ho"},{"jp":"マ","reading":"마","kr":"ma"},{"jp":"ミ","reading":"미","kr":"mi"},{"jp":"ム","reading":"무","kr":"mu"},{"jp":"メ","reading":"메","kr":"me · メ(메) vs ヌ(누) · ヌ와 닮았어요"},{"jp":"モ","reading":"모","kr":"mo"},{"jp":"ヤ","reading":"야","kr":"ya"},{"jp":"ユ","reading":"유","kr":"yu"},{"jp":"ヨ","reading":"요","kr":"yo"},{"jp":"ラ","reading":"라","kr":"ra"},{"jp":"リ","reading":"리","kr":"ri"},{"jp":"ル","reading":"루","kr":"ru"},{"jp":"レ","reading":"레","kr":"re"},{"jp":"ロ","reading":"로","kr":"ro"},{"jp":"ワ","reading":"와","kr":"wa · ワ(와) vs ヲ(오) · 획이 위로 열려요"},{"jp":"ヲ","reading":"오","kr":"wo · '을·를' 조사로도 써요 · 소리는 '오'"},{"jp":"ン","reading":"응","kr":"n · ン(응) vs ソ(소) · 단어 끝 받침 소리"}]},{"id":"nu78IFOd5go","cat":"일본어 기초편","title":"일본어 기본 #3/기본단어10개","items":[{"jp":"おはようございます","reading":"오하요오고자이마스","kr":"아침 인사 · 안녕하세요","ex":"おはようございます、田中さん。","exKr":"안녕하세요, 다나카 씨."},{"jp":"ありがとうございます","reading":"아리가토오고자이마스","kr":"고맙습니다","ex":"ありがとうございます、助かりました。","exKr":"고맙습니다, 도움이 됐어요."},{"jp":"すみません","reading":"스미마센","kr":"죄송합니다 · 저기요","ex":"すみません、ちょっといいですか。","exKr":"저기요, 잠깐 괜찮아요?"},{"jp":"はい / いいえ","reading":"하이 / 이이에","kr":"네 / 아니요","ex":"はい、わかりました。","exKr":"네, 알겠습니다."},{"jp":"みず","reading":"미즈","kr":"물 · 水","ex":"みずをください。","exKr":"물 주세요."},{"jp":"ごはん","reading":"고한","kr":"밥 · 식사 · ご飯","ex":"ごはんを食べましょう。","exKr":"밥 먹읍시다."},{"jp":"トイレ","reading":"토이레","kr":"화장실","ex":"トイレはどこですか。","exKr":"화장실이 어디예요?"},{"jp":"いくら","reading":"이쿠라","kr":"얼마예요?","ex":"これはいくらですか。","exKr":"이거 얼마예요?"},{"jp":"ここ","reading":"코코","kr":"여기","ex":"ここでいいです。","exKr":"여기면 돼요."},{"jp":"おいしい","reading":"오이시이","kr":"맛있어요","ex":"とてもおいしいです。","exKr":"아주 맛있어요."}]},{"id":"jr1Zsr6AZgI","cat":"일본어 기초편","title":"일본어기본#4/여행에서 바로 쓰는 8문장","items":[{"jp":"ふたりです。","reading":"후타리데스","kr":"두 명이에요.","tag":"식당 입장"},{"jp":"これ、ください。","reading":"코레, 쿠다사이","kr":"이거 주세요.","tag":"주문할 때"},{"jp":"おかいけい おねがいします。","reading":"오카이케이 오네가이시마스","kr":"계산 부탁드립니다.","tag":"계산할 때"},{"jp":"カード つかえますか？","reading":"카-도 츠카에마스카?","kr":"카드 쓸 수 있나요?","tag":"카드 결제"},{"jp":"ふくろ ください。","reading":"후쿠로 쿠다사이","kr":"봉투 주세요.","tag":"편의점·쇼핑"},{"jp":"トイレは どこですか？","reading":"토이레와 도코데스카?","kr":"화장실은 어디인가요?","tag":"길 찾기"},{"jp":"しゃしん とっても いいですか？","reading":"샤신 톳테모 이이데스카?","kr":"사진 찍어도 되나요?","tag":"사진 부탁"},{"jp":"おいしかったです。","reading":"오이시캇타데스","kr":"맛있었습니다.","tag":"식사 후"}]},{"id":"KvbC9m0Vfrc","cat":"일본어 기초편","title":"일본어 기본 #5/까페와 식당에서 쓰는 회화","items":[{"jp":"コーヒー","reading":"코-히-","kr":"커피","ex":"ホットコーヒーを ください。","exR":"홋토코-히-오 쿠다사이.","exKr":"핫 커피 주세요."},{"jp":"おちゃ","reading":"오차","kr":"차 · 녹차","ex":"つめたい おちゃは ありますか？","exR":"츠메타이 오차와 아리마스카?","exKr":"차가운 차 있나요?"},{"jp":"メニュー","reading":"메뉴-","kr":"메뉴판","ex":"メニューを みせて ください。","exR":"메뉴-오 미세테 쿠다사이.","exKr":"메뉴판 좀 보여 주세요."},{"jp":"おすすめ","reading":"오스스메","kr":"추천","ex":"おすすめは なんですか？","exR":"오스스메와 난데스카?","exKr":"추천 메뉴가 뭐예요?"},{"jp":"あつい","reading":"아츠이","kr":"뜨겁다 · 熱い","ex":"きをつけて、あついですよ。","exR":"키오츠케테, 아츠이데스요.","exKr":"조심하세요, 뜨거워요."},{"jp":"つめたい","reading":"츠메타이","kr":"차갑다 · 시원하다","ex":"つめたい みずが のみたいです。","exR":"츠메타이 미즈가 노미타이데스.","exKr":"시원한 물이 마시고 싶어요."},{"jp":"もう いっぱい","reading":"모- 잇파이","kr":"한 잔 더","ex":"すみません、もう いっぱい ください。","exR":"스미마센, 모- 잇파이 쿠다사이.","exKr":"저기요, 한 잔 더 주세요."},{"jp":"ごちそうさまでした","reading":"고치소-사마데시타","kr":"잘 먹었습니다","ex":"とても おいしかったです。ごちそうさまでした。","exR":"토테모 오이시캇타데스. 고치소-사마데시타.","exKr":"아주 맛있었어요. 잘 먹었습니다."}]},{"id":"Mo8cBo0tCxc","cat":"일본어 기초편","title":"일본어 기본#7/숫자. 시간","items":[{"jp":"いま","reading":"이마","kr":"지금","ex":"いま なんじですか？","exR":"이마 난지데스카?","exKr":"지금 몇 시인가요?"},{"jp":"きょう","reading":"쿄-","kr":"오늘","ex":"きょうは いいてんきです。","exR":"쿄-와 이이텐키데스.","exKr":"오늘은 좋은 날씨입니다."},{"jp":"あした","reading":"아시타","kr":"내일","ex":"あした あさ はやく いきます。","exR":"아시타 아사 하야쿠 이키마스.","exKr":"내일 아침 일찍 갑니다."},{"jp":"じかん","reading":"지칸","kr":"시간","ex":"じかんが あります。","exR":"지칸가 아리마스.","exKr":"시간이 있습니다."},{"jp":"はん","reading":"한","kr":"반, 30분","ex":"くじ はんです。","exR":"쿠지 한데스.","exKr":"9시 반입니다."},{"jp":"まいにち","reading":"마이니치","kr":"매일","ex":"まいにち べんきょう します。","exR":"마이니치 벤쿄- 시마스.","exKr":"매일 공부합니다."},{"jp":"ひとつ","reading":"히토츠","kr":"하나, 1개","ex":"これを ひとつ ください。","exR":"코레오 히토츠 쿠다사이.","exKr":"이것을 하나 주세요."},{"jp":"ふたつ","reading":"후타츠","kr":"둘, 2개","ex":"ふたつで いくらですか？","exR":"후타츠데 이쿠라데스카?","exKr":"두 개에 얼마인가요?"}]},{"id":"XG4Orjx5hmM","cat":"일본어 기초편","title":"일본어 기초단어 Day1/학교.공부","items":[{"jp":"本","reading":"혼","kr":"책","ex":"本を 読みます。","exR":"혼오 요미마스.","exKr":"책을 읽어요."},{"jp":"学校","reading":"각코-","kr":"학교","ex":"学校へ 行きます。","exR":"각코-에 이키마스.","exKr":"학교에 가요."},{"jp":"先生","reading":"센세-","kr":"선생님","ex":"先生は 親切です。","exR":"센세-와 신세츠데스.","exKr":"선생님은 친절해요."},{"jp":"学生","reading":"가쿠세-","kr":"학생","ex":"私は 学生です。","exR":"와타시와 가쿠세-데스.","exKr":"저는 학생이에요."},{"jp":"友達","reading":"토모다치","kr":"친구","ex":"友達に 会います。","exR":"토모다치니 아이마스.","exKr":"친구를 만나요."},{"jp":"教室","reading":"쿄-시츠","kr":"교실","ex":"教室は 静かです。","exR":"쿄-시츠와 시즈카데스.","exKr":"교실은 조용해요."},{"jp":"机","reading":"츠쿠에","kr":"책상","ex":"机の 上に あります。","exR":"츠쿠에노 우에니 아리마스.","exKr":"책상 위에 있어요."},{"jp":"いす","reading":"이스","kr":"의자","ex":"いすに 座ります。","exR":"이스니 스와리마스.","exKr":"의자에 앉아요."},{"jp":"鉛筆","reading":"엔피츠","kr":"연필","ex":"鉛筆で 書きます。","exR":"엔피츠데 카키마스.","exKr":"연필로 써요."},{"jp":"紙","reading":"카미","kr":"종이","ex":"紙を ください。","exR":"카미오 쿠다사이.","exKr":"종이를 주세요."}]},{"id":"9UnozV_mrnk","cat":"일본어 기초편","title":"일본어 왕초보 기초단어 #Day2/물건  소지품","items":[{"jp":"ノート","reading":"노-토","kr":"공책","ex":"ノートに 書きます。","exR":"노-토니 카키마스.","exKr":"공책에 써요."},{"jp":"辞書","reading":"지쇼","kr":"사전","ex":"辞書で 調べます。","exR":"지쇼데 시라베마스.","exKr":"사전으로 찾아봐요."},{"jp":"かばん","reading":"카방","kr":"가방","ex":"かばんに 入れます。","exR":"카방니 이레마스.","exKr":"가방에 넣어요."},{"jp":"時計","reading":"토케이","kr":"시계","ex":"時計を 見ます。","exR":"토케이오 미마스.","exKr":"시계를 봐요."},{"jp":"鍵","reading":"카기","kr":"열쇠","ex":"鍵で ドアを 開けます。","exR":"카기데 도아오 아케마스.","exKr":"열쇠로 문을 열어요."},{"jp":"眼鏡","reading":"메가네","kr":"안경","ex":"眼鏡を かけます。","exR":"메가네오 카케마스.","exKr":"안경을 껴요."},{"jp":"傘","reading":"카사","kr":"우산","ex":"傘を 持って 行きます。","exR":"카사오 못테 이키마스.","exKr":"우산을 가지고 가요."},{"jp":"靴","reading":"쿠츠","kr":"신발","ex":"靴を 履きます。","exR":"쿠츠오 하키마스.","exKr":"신발을 신어요."},{"jp":"帽子","reading":"보-시","kr":"모자","ex":"帽子を かぶります。","exR":"보-시오 카부리마스.","exKr":"모자를 써요."}]},{"id":"-ySVzafsyBQ","cat":"일본어 기초편","title":"일본어 기초단어 #3Day3/집. 동물. 꽃","items":[{"jp":"家","reading":"이에","kr":"집","ex":"家に 帰ります。","exR":"이에니 카에리마스.","exKr":"집에 돌아가요."},{"jp":"部屋","reading":"헤야","kr":"방","ex":"部屋を 掃除します。","exR":"헤야오 소-지시마스.","exKr":"방을 청소해요."},{"jp":"窓","reading":"마도","kr":"창문","ex":"窓を 開けます。","exR":"마도오 아케마스.","exKr":"창문을 열어요."},{"jp":"ドア","reading":"도아","kr":"문","ex":"ドアを 閉めます。","exR":"도아오 시메마스.","exKr":"문을 닫아요."},{"jp":"トイレ","reading":"토이레","kr":"화장실","ex":"トイレは どこですか。","exR":"토이레와 도코데스카.","exKr":"화장실은 어디예요?"},{"jp":"台所","reading":"다이도코로","kr":"부엌","ex":"台所で 料理します。","exR":"다이도코로데 료-리시마스.","exKr":"부엌에서 요리해요."},{"jp":"水","reading":"미즈","kr":"물","ex":"水を 飲みます。","exR":"미즈오 노미마스.","exKr":"물을 마셔요."},{"jp":"猫","reading":"네코","kr":"고양이","ex":"猫が 好きです。","exR":"네코가 스키데스.","exKr":"고양이를 좋아해요."},{"jp":"犬","reading":"이누","kr":"개","ex":"犬と 散歩します。","exR":"이누토 산포시마스.","exKr":"개와 산책해요."},{"jp":"花","reading":"하나","kr":"꽃","ex":"花が きれいですね。","exR":"하나가 키레이데스네.","exKr":"꽃이 예쁘네요."}]},{"id":"QNhdURSBqys","cat":"일본어 기초편","title":"일본어 기본 단어 연습 #2","items":[{"jp":"ノート","reading":"노-토","kr":"공책","ex":"ノートに 書きます。","exR":"노-토니 카키마스.","exKr":"공책에 써요."},{"jp":"辞書","reading":"지쇼","kr":"사전","ex":"辞書で 調べます。","exR":"지쇼데 시라베마스.","exKr":"사전으로 찾아봐요."},{"jp":"かばん","reading":"카방","kr":"가방","ex":"かばんに 入れます。","exR":"카방니 이레마스.","exKr":"가방에 넣어요."},{"jp":"時計","reading":"토케이","kr":"시계","ex":"時計を 見ます。","exR":"토케이오 미마스.","exKr":"시계를 봐요."},{"jp":"鍵","reading":"카기","kr":"열쇠","ex":"鍵で ドアを 開けます。","exR":"카기데 도아오 아케마스.","exKr":"열쇠로 문을 열어요."},{"jp":"眼鏡","reading":"메가네","kr":"안경","ex":"眼鏡を かけます。","exR":"메가네오 카케마스.","exKr":"안경을 껴요."},{"jp":"傘","reading":"카사","kr":"우산","ex":"傘を 持って 行きます。","exR":"카사오 못테 이키마스.","exKr":"우산을 가지고 가요."},{"jp":"靴","reading":"쿠츠","kr":"신발","ex":"靴を 履きます。","exR":"쿠츠오 하키마스.","exKr":"신발을 신어요."},{"jp":"帽子","reading":"보-시","kr":"모자","ex":"帽子を かぶります。","exR":"보-시오 카부리마스.","exKr":"모자를 써요."}]},{"id":"sxindtreHO0","cat":"일본어 기초편","title":"일본어 기본단어연습 #3","items":[{"jp":"家","reading":"이에","kr":"집","ex":"家に 帰ります。","exR":"이에니 카에리마스.","exKr":"집에 돌아가요."},{"jp":"部屋","reading":"헤야","kr":"방","ex":"部屋を 掃除します。","exR":"헤야오 소-지시마스.","exKr":"방을 청소해요."},{"jp":"窓","reading":"마도","kr":"창문","ex":"窓を 開けます。","exR":"마도오 아케마스.","exKr":"창문을 열어요."},{"jp":"ドア","reading":"도아","kr":"문","ex":"ドアを 閉めます。","exR":"도아오 시메마스.","exKr":"문을 닫아요."},{"jp":"トイレ","reading":"토이레","kr":"화장실","ex":"トイレは どこですか。","exR":"토이레와 도코데스카.","exKr":"화장실은 어디예요?"},{"jp":"台所","reading":"다이도코로","kr":"부엌","ex":"台所で 料理します。","exR":"다이도코로데 료-리시마스.","exKr":"부엌에서 요리해요."},{"jp":"水","reading":"미즈","kr":"물","ex":"水を 飲みます。","exR":"미즈오 노미마스.","exKr":"물을 마셔요."},{"jp":"猫","reading":"네코","kr":"고양이","ex":"猫が 好きです。","exR":"네코가 스키데스.","exKr":"고양이를 좋아해요."},{"jp":"犬","reading":"이누","kr":"개","ex":"犬と 散歩します。","exR":"이누토 산포시마스.","exKr":"개와 산책해요."},{"jp":"花","reading":"하나","kr":"꽃","ex":"花が きれいですね。","exR":"하나가 키레이데스네.","exKr":"꽃이 예쁘네요."}]},{"id":"6kpimlSo8CQ","cat":"일본어 기초편","title":"일본어 기초","items":[{"jp":"ふたりです。","reading":"후타리데스","kr":"두 명이에요.","tag":"식당 입장"},{"jp":"これ、ください。","reading":"코레, 쿠다사이","kr":"이거 주세요.","tag":"주문할 때"},{"jp":"おかいけい おねがいします。","reading":"오카이케이 오네가이시마스","kr":"계산 부탁드립니다.","tag":"계산할 때"},{"jp":"カード つかえますか？","reading":"카-도 츠카에마스카?","kr":"카드 쓸 수 있나요?","tag":"카드 결제"},{"jp":"ふくろ ください。","reading":"후쿠로 쿠다사이","kr":"봉투 주세요.","tag":"편의점·쇼핑"},{"jp":"トイレは どこですか？","reading":"토이레와 도코데스카?","kr":"화장실은 어디인가요?","tag":"길 찾기"},{"jp":"しゃしん とっても いいですか？","reading":"샤신 톳테모 이이데스카?","kr":"사진 찍어도 되나요?","tag":"사진 부탁"},{"jp":"おいしかったです。","reading":"오이시캇타데스","kr":"맛있었습니다.","tag":"식사 후"}]},{"id":"mOnjdWzvRwg","cat":"일본어 기초편","title":"일본 여행과 식탁에서 바로 쓰는 양념·음료·음식 단어 10개","items":[{"jp":"砂糖","reading":"사토-","kr":"설탕","ex":"コーヒーに 砂糖を 入れます。","exR":"코-히-니 사토-오 이레마스.","exKr":"커피에 설탕을 넣어요."},{"jp":"塩","reading":"시오","kr":"소금","ex":"塩を 少し 入れます。","exR":"시오오 스코시 이레마스.","exKr":"소금을 조금 넣어요."},{"jp":"牛乳","reading":"규-뉴-","kr":"우유","ex":"毎朝 牛乳を 飲みます。","exR":"마이아사 규-뉴-오 노미마스.","exKr":"매일 아침 우유를 마셔요."},{"jp":"お茶","reading":"오챠","kr":"차","ex":"お茶を 一杯 飲みます。","exR":"오챠오 잇파이 노미마스.","exKr":"차를 한 잔 마셔요."},{"jp":"コーヒー","reading":"코-히-","kr":"커피","ex":"コーヒーは 苦いです。","exR":"코-히-와 니가이데스.","exKr":"커피는 써요."},{"jp":"ジュース","reading":"쥬-스","kr":"주스","ex":"ジュースは 冷たいです。","exR":"쥬-스와 츠메타이데스.","exKr":"주스는 차가워요."},{"jp":"お酒","reading":"오사케","kr":"술","ex":"お酒は 飲みません。","exR":"오사케와 노미마센.","exKr":"술은 마시지 않아요."},{"jp":"お菓子","reading":"오카시","kr":"과자","ex":"日本の お菓子が 好きです。","exR":"니혼노 오카시가 스키데스.","exKr":"일본 과자를 좋아해요."},{"jp":"カレー","reading":"카레-","kr":"카레","ex":"カレーは 辛いです。","exR":"카레-와 카라이데스.","exKr":"카레는 매워요."},{"jp":"朝ごはん","reading":"아사고항","kr":"아침밥","ex":"朝ごはんは パンを 食べます。","exR":"아사고항와 팡오 타베마스.","exKr":"아침밥은 빵을 먹어요."}]},{"id":"MB0pOujZHDI","cat":"일본어 기초편","title":"일본어 기본 #10｜기초 형용사 8개 (크다·싸다·비싸다·새롭다·오래되다·가깝다·멀다·예쁘다)","items":[{"jp":"おおきい","reading":"오-키이","kr":"크다","ex":"この かばんは おおきいです。","exR":"코노 카반와 오-키이데스.","exKr":"이 가방은 큽니다."},{"jp":"やすい","reading":"야스이","kr":"싸다","ex":"この みせは やすいです。","exR":"코노 미세와 야스이데스.","exKr":"이 가게는 쌉니다."},{"jp":"たかい","reading":"타카이","kr":"비싸다 / 높다","ex":"この とけいは たかいです。","exR":"코노 토케이와 타카이데스.","exKr":"이 시계는 비쌉니다."},{"jp":"あたらしい","reading":"아타라시이","kr":"새롭다","ex":"あたらしい くつを かいました。","exR":"아타라시이 쿠츠오 카이마시타.","exKr":"새 신발을 샀습니다."},{"jp":"ふるい","reading":"후루이","kr":"오래되다","ex":"ふるい おてらが あります。","exR":"후루이 오테라가 아리마스.","exKr":"오래된 절이 있습니다."},{"jp":"ちかい","reading":"치카이","kr":"가깝다","ex":"えきから ちかいです。","exR":"에키카라 치카이데스.","exKr":"역에서 가깝습니다."},{"jp":"とおい","reading":"토-이","kr":"멀다","ex":"くうこうは とおいです。","exR":"쿠-코-와 토-이데스.","exKr":"공항은 멉니다."},{"jp":"きれい","reading":"키레이","kr":"예쁘다 / 깨끗하다","ex":"こうえんが きれいです。","exR":"코-엔가 키레이데스.","exKr":"공원이 깨끗합니다."}]}];
 // 목록은 최신 영상이 맨 위로 오는 순서(역순)예요.
 const seed = {
   '일본어 회화': [
@@ -259,6 +324,8 @@ try {
 } catch (e) {}
 
 let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '', editing = -1;
+let view = 'player'; // 'player' | 'review'(전체 문장 탭)
+let rvFilter = '전체', rvQuery = '', rvHideKr = false, rvHideRd = false;
 
 function parseYtId(input) {
   const s = String(input == null ? '' : input).trim();
@@ -305,15 +372,181 @@ function renderTabs() {
   el.innerHTML = '';
   CATS.forEach(c => {
     const b = document.createElement('button');
-    b.className = c === cat ? 'on' : '';
+    const on = view === 'player' && c === cat;
+    b.className = on ? 'on' : '';
     b.textContent = c;
-    b.onclick = () => {
-      if (c !== cat) discardRecordingForTrackChange();
-      cat = c; cur = -1; pendingIdx = -1; editing = -1; renderTabs(); renderList(); cueFirst();
-    };
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.onclick = () => selectCatTab(c);
     el.appendChild(b);
   });
+  const rb = document.createElement('button');
+  rb.type = 'button';
+  rb.className = view === 'review' ? 'on' : '';
+  rb.textContent = '전체 문장';
+  rb.setAttribute('aria-pressed', view === 'review' ? 'true' : 'false');
+  rb.onclick = openReview;
+  el.appendChild(rb);
 }
+
+// 카테고리 탭(일본어 회화 / 일본어 기초편)으로 플레이어 목록 보기
+function selectCatTab(c) {
+  const wasReview = view === 'review';
+  if (wasReview) {
+    view = 'player';
+    document.getElementById('playerView').hidden = false;
+    document.getElementById('reviewView').hidden = true;
+  }
+  if (c !== cat) {
+    discardRecordingForTrackChange();
+    cat = c; cur = -1; pendingIdx = -1; editing = -1;
+    renderTabs(); renderList(); cueFirst();
+  } else if (wasReview) {
+    renderTabs(); renderList();
+  }
+}
+
+// 세 번째 탭: 전체 문장 복습
+function openReview() {
+  if (view === 'review') return;
+  view = 'review';
+  if (ready && player) {
+    try {
+      if (player.getPlayerState() === 1) {
+        player.pauseVideo();
+        document.getElementById('play').textContent = '▶ 재생';
+      }
+    } catch (e) {}
+  }
+  document.getElementById('playerView').hidden = true;
+  document.getElementById('reviewView').hidden = false;
+  renderTabs();
+  renderReview();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function findVideo(id) {
+  for (let k = 0; k < CATS.length; k++) {
+    const c = CATS[k];
+    const i = data[c].findIndex(x => x.id === id);
+    if (i >= 0) return { c, i, item: data[c][i] };
+  }
+  for (let k = 0; k < CATS.length; k++) {
+    const c = CATS[k];
+    const sd = seed[c].find(x => x.id === id);
+    if (sd) return { c, i: -1, item: sd };
+  }
+  return null;
+}
+
+function reviewTitle(g) {
+  const f = findVideo(g.id);
+  return (f && f.item && f.item.title) || g.title;
+}
+
+function goToReviewVideo(id) {
+  const f = findVideo(id);
+  if (!f) { showToast('영상을 찾을 수 없어요'); return; }
+  if (f.i < 0) { showToast('이 영상은 지금 목록에 없어요'); return; }
+  view = 'player';
+  document.getElementById('playerView').hidden = false;
+  document.getElementById('reviewView').hidden = true;
+  if (f.c !== cat) discardRecordingForTrackChange();
+  cat = f.c; editing = -1; pendingIdx = -1;
+  renderTabs();
+  renderList();
+  pick(f.i);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function rvNorm(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ''); }
+
+function renderReview() {
+  const listEl = document.getElementById('rvList');
+  const totalItems = REVIEW.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById('rvTotItems').textContent = String(totalItems);
+  document.getElementById('rvTotGroups').textContent = String(REVIEW.length);
+  const q = rvNorm(rvQuery);
+  let shownItems = 0, shownGroups = 0;
+  const out = [];
+  REVIEW.forEach(g => {
+    if (rvFilter !== '전체' && g.cat !== rvFilter) return;
+    const title = reviewTitle(g);
+    const matched = [];
+    g.items.forEach((it, i) => {
+      if (!q || rvNorm([it.jp, it.reading, it.kr, it.ex, it.exR, it.exKr, it.role, it.tag, title].join(' ')).includes(q)) matched.push({ it, i });
+    });
+    if (!matched.length) return;
+    shownGroups++; shownItems += matched.length;
+    out.push('<article class="rv-group" data-id="' + escHtml(g.id) + '">');
+    out.push('<header class="rv-head"><div class="rv-gtop"><span class="rv-cat">' + escHtml(g.cat) + '</span><span class="rv-n">' + g.items.length + '개</span></div>');
+    out.push('<h3 class="rv-title">' + escHtml(title) + '</h3>');
+    out.push('<button class="rv-go" type="button">▶ 이 영상 보기</button></header><ol class="rv-items">');
+    matched.forEach(({ it, i }) => {
+      const ex = it.ex ? '<div class="rv-ex">' + escHtml(it.ex) + '</div>'
+        + (it.exR ? '<div class="rv-exr">' + escHtml(it.exR) + '</div>' : '')
+        + (it.exKr ? '<div class="rv-exkr">' + escHtml(it.exKr) + '</div>' : '') : '';
+      out.push('<li class="rv-item" data-i="' + i + '"><span class="rv-no">' + (i + 1) + '</span><div class="rv-body">'
+        + '<div class="rv-jp">' + escHtml(it.jp) + (it.role ? '<span class="rv-role">' + escHtml(it.role) + '</span>' : '') + (it.tag ? '<span class="rv-tag">' + escHtml(it.tag) + '</span>' : '') + '</div>'
+        + '<div class="rv-rd">' + escHtml(it.reading) + '</div>'
+        + '<div class="rv-kr">' + escHtml(it.kr) + '</div>' + ex + '</div></li>');
+    });
+    out.push('</ol></article>');
+  });
+  if (!shownItems) {
+    out.push('<p class="rv-empty">' + (q ? '‘' + escHtml(rvQuery.trim()) + '’ 검색 결과가 없어요.' : '이 카테고리에는 아직 문장이 없어요.') + '</p>');
+  }
+  listEl.innerHTML = out.join('');
+  listEl.classList.toggle('hide-kr', rvHideKr);
+  listEl.classList.toggle('hide-rd', rvHideRd);
+  document.getElementById('rvCount').textContent = '보이는 문장 ' + shownItems + '개 · ' + shownGroups + '편' + (q ? ' (검색 결과)' : '');
+  document.getElementById('rvHint').hidden = !(rvHideKr || rvHideRd);
+}
+
+document.getElementById('rvList').addEventListener('click', (e) => {
+  const head = e.target.closest ? e.target.closest('.rv-head') : null;
+  if (head) {
+    const grp = head.closest('.rv-group');
+    if (grp) goToReviewVideo(grp.getAttribute('data-id'));
+    return;
+  }
+  const item = e.target.closest ? e.target.closest('.rv-item') : null;
+  if (item && (rvHideKr || rvHideRd)) item.classList.toggle('open');
+});
+document.getElementById('rvFilters').addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('button[data-f]') : null;
+  if (!b) return;
+  rvFilter = b.getAttribute('data-f') || '전체';
+  document.querySelectorAll('#rvFilters button').forEach(x => x.classList.toggle('on', x === b));
+  renderReview();
+});
+const rvSearchEl = document.getElementById('rvSearch');
+const rvClearEl = document.getElementById('rvClear');
+rvSearchEl.addEventListener('input', () => {
+  rvQuery = rvSearchEl.value;
+  rvClearEl.hidden = !rvQuery;
+  renderReview();
+});
+rvClearEl.onclick = () => {
+  rvSearchEl.value = ''; rvQuery = ''; rvClearEl.hidden = true;
+  renderReview(); rvSearchEl.focus();
+};
+const rvHideKrEl = document.getElementById('rvHideKr');
+const rvHideRdEl = document.getElementById('rvHideRd');
+rvHideKrEl.onclick = () => {
+  rvHideKr = !rvHideKr;
+  rvHideKrEl.classList.toggle('on', rvHideKr);
+  rvHideKrEl.setAttribute('aria-pressed', rvHideKr ? 'true' : 'false');
+  renderReview();
+};
+rvHideRdEl.onclick = () => {
+  rvHideRd = !rvHideRd;
+  rvHideRdEl.classList.toggle('on', rvHideRd);
+  rvHideRdEl.setAttribute('aria-pressed', rvHideRd ? 'true' : 'false');
+  renderReview();
+};
 
 function renderList() {
   const ol = document.getElementById('list');
@@ -629,7 +862,22 @@ function showToast(msg) {
 // ── 내 발음 녹음 · 듣고 나면 즉시 삭제 ─────────────────────────────
 // 녹음 오디오는 이 화면의 메모리(Blob + Object URL)에만 잠깐 머물러요.
 // localStorage/sessionStorage/IndexedDB/서버/다운로드 어디에도 저장하지 않아요.
-const REC_MAX_MS = 60000;
+const REC_MAX_CAP_MS = 1800 * 1000; // 안전 상한 30분
+const REC_FALLBACK_MS = 600 * 1000; // 영상 길이를 못 읽으면 기본 10분
+let recMaxMs = REC_FALLBACK_MS; // 이번 녹음의 최대 시간(녹음 시작 시 영상 길이로 정해져요)
+function fmtRecTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+// 지금 보고 있는 유튜브 영상 길이를 최대 녹음 시간으로 써요(올림, 최대 30분). 아직 길이를 못 읽으면 10분.
+function currentRecMaxMs() {
+  let d = 0;
+  try {
+    if (ready && player && typeof player.getDuration === 'function') d = Number(player.getDuration());
+  } catch (e) {}
+  if (isFinite(d) && d > 0) return Math.min(REC_MAX_CAP_MS, Math.ceil(d) * 1000);
+  return REC_FALLBACK_MS;
+}
 let recState = 'idle'; // idle | requesting | recording | stopping | ready | playing
 let recEpoch = 0;
 let recStream = null;
@@ -704,8 +952,8 @@ function purgeRecording() {
 }
 function updateRecTime() {
   if (recState !== 'recording' || !recStartedAt) return;
-  const sec = Math.floor(Math.min(REC_MAX_MS, Math.max(0, Date.now() - recStartedAt)) / 1000);
-  recTime.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  const sec = Math.min(recMaxMs, Math.max(0, Date.now() - recStartedAt)) / 1000;
+  recTime.textContent = fmtRecTime(sec) + ' / ' + fmtRecTime(recMaxMs / 1000);
 }
 function renderRecUI() {
   if (!recBar) return;
@@ -719,12 +967,12 @@ function renderRecUI() {
     btn = '🎙️ 마이크 확인 중…'; btnDisabled = true;
   } else if (recState === 'recording') {
     msg = '녹음 중';
-    sub = '최대 60초까지 녹음돼요 · 화면을 벗어나면 자동으로 지워져요.';
+    sub = '이 영상 길이(' + fmtRecTime(recMaxMs / 1000) + ')까지 녹음돼요 · 화면을 벗어나면 자동으로 지워져요.';
     btn = '⏹ 녹음 끝'; recordingCls = true; showTime = true;
   } else if (recState === 'stopping') {
     msg = '녹음 마무리 중…'; sub = '잠시만요.'; btn = '마무리 중…'; btnDisabled = true;
   } else if (recState === 'ready') {
-    msg = recLimitHit ? '녹음 완료 (60초) · 아직 메모리에만 있어요' : '녹음 완료 · 아직 메모리에만 있어요';
+    msg = recLimitHit ? '녹음 완료 (' + fmtRecTime(recMaxMs / 1000) + ') · 아직 메모리에만 있어요' : '녹음 완료 · 아직 메모리에만 있어요';
     sub = '다 들으면 바로 자동 삭제돼요';
     btn = '▶ 내 음성 듣기'; showDel = true;
   } else if (recState === 'playing') {
@@ -733,7 +981,7 @@ function renderRecUI() {
     btn = '⏹ 정지'; playingCls = true; showDel = true;
   } else {
     msg = recMsg || '내 발음을 녹음해 들어 보세요';
-    sub = recSub || '녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요.';
+    sub = recSub || '녹음은 저장되지 않고, 다 들으면 바로 자동 삭제돼요. 이 영상 길이까지 녹음할 수 있어요.';
   }
   recStat.textContent = msg;
   recNote.textContent = sub;
@@ -761,6 +1009,7 @@ function createRecorder(stream) {
 }
 async function startRecording() {
   if (recState === 'requesting' || recState === 'recording' || recState === 'stopping') return;
+  recMaxMs = currentRecMaxMs();
   purgeRecording();
   resetRecNotice();
   if (!window.isSecureContext) {
@@ -871,9 +1120,10 @@ async function startRecording() {
   recState = 'recording';
   renderRecUI();
   recTimer = setInterval(updateRecTime, 250);
+  const maxMs = recMaxMs;
   recAutoTimer = setTimeout(() => {
     if (recState === 'recording' && recRecorder === recorder && epoch === recEpoch) stopRecording(true);
-  }, REC_MAX_MS);
+  }, maxMs);
 }
 function stopRecording(auto) {
   if (recState !== 'recording' || !recRecorder) return;
