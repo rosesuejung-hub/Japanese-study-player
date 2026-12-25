@@ -44,6 +44,33 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
   li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
 }
 .tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+.tabs button.tabwide{grid-column:1/-1}
+/* 유튜브 등록완료 탭 (읽기 전용) */
+body.done-mode .vid,body.done-mode .now,body.done-mode .ctr,body.done-mode #list,body.done-mode .tip{display:none}
+#doneView[hidden]{display:none}
+.done-sum{font-size:14px;font-weight:700;margin:0 0 2px}
+.done-sum b{color:var(--acc);font-variant-numeric:tabular-nums}
+.done-hint{font-size:12.5px;line-height:1.5;color:var(--mute);margin:0 0 8px}
+.done-list{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.done-item{display:flex;flex-direction:column;gap:8px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.done-row{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.done-no{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;margin-top:1px}
+.done-txt{flex:1 1 auto;min-width:0}
+.done-title{font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.done-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.done-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;line-height:1.2;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.done-badge.ok{color:#fff;background:var(--acc)}
+.done-badge.cat{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}
+.done-acts{display:flex;gap:6px;margin-left:36px}
+.done-acts button,.done-acts a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.2}
+.done-acts button{color:var(--acc);border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.done-acts a{color:var(--ink);border:1px solid var(--line);background:var(--card)}
+@media (max-width:430px){
+  .done-item{padding:11px 2px}
+  .done-no{width:24px;height:24px;font-size:12px;border-radius:7px}
+  .done-acts{margin-left:34px}
+  .done-acts button,.done-acts a{font-size:12.5px;padding:0 6px}
+}
 </style>
 </head>
 <body>
@@ -68,7 +95,13 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 
 <ol id="list"></ol>
 
-<p class="tip">탭에서 일본어 회화 · 일본어 기초편 · 일본어 기초단어 · 일본어회화-기초편을 골라 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
+<section id="doneView" hidden aria-label="유튜브 등록완료">
+  <p class="done-sum"><b id="doneCount">0</b>편 · 유튜브에 등록완료된 영상 전체</p>
+  <p class="done-hint">✅ 유튜브 등록완료 배지가 붙은 영상을 한곳에 모았어요. 영상을 누르면 원래 카테고리에서 바로 재생되고, ‘유튜브에서 열기’로 유튜브에서도 볼 수 있어요.</p>
+  <ol class="done-list" id="doneList"></ol>
+</section>
+
+<p class="tip">탭에서 일본어 회화 · 일본어 기초편 · 일본어 기초단어 · 일본어회화-기초편을 골라 볼 수 있어요. ‘유튜브 등록완료’ 탭에서는 유튜브에 등록된 일본어 영상 전체를 한눈에 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -120,11 +153,30 @@ const seed = {
   '일본어회화-기초편': [
     { id: 'sabp0Y3WUS0', title: '일본 식당에서 주문하기! 여행 일본어 30문장' },
     { id: '6kpimlSo8CQ', title: '일본어 기초' },
-    { id: 'S57TSLqjmRI', title: '버스 타기 일본어 단어 10개｜이거 모르면 일본에서 손짓 발짓만 합니다 (주제: 버스 타기) #shorts' }
+    { id: 'S57TSLqjmRI', title: '버스 타기 일본어 단어 10개｜이거 모르면 일본에서 손짓 발짓만 합니다 (주제: 버스 타기) #shorts' },
+    { id: 'WAbjYio2DTI', title: '일본 호텔 표지판 한자 12개｜뜻·한글발음·3회 반복 (주제: 일본 호텔 표지판) #shorts' }
   ]
 };
+// 유튜브 등록완료 탭: seed에 들어 있는 유튜브 등록 영상 전체를 최신 등록순(맨 위가 최신)으로 모아요.
+// 공유 페이지는 이 순서를 뒤집어 오래된 순으로 보여 줘요.
+const DONE_ORDER = [
+  'WAbjYio2DTI', 'XDoTqdSKwRk', 'S57TSLqjmRI', 'b3pkZIwFWMQ',
+  'S3I7R_PWEuE', 'MB0pOujZHDI', 'mOnjdWzvRwg', 'sabp0Y3WUS0',
+  '6kpimlSo8CQ', 'sxindtreHO0', 'QNhdURSBqys', 'eqX8PvmdBqs', 'S6fYkWN-r_s',
+  '-ySVzafsyBQ', '9UnozV_mrnk', 'XG4Orjx5hmM', 'Mo8cBo0tCxc',
+  'zI21_KEwzHE', 'IZ9rHQoOImE', 'Z6tPRkG1Ooo', 'KvbC9m0Vfrc', 'jr1Zsr6AZgI', 'nu78IFOd5go', 'bIiJNoL0Dvk', 'WSboKqoQElQ'
+];
+const DONE_ITEMS = (() => {
+  const byId = new Map();
+  CATS.forEach(c => seed[c].forEach(it => { if (it && it.id && !byId.has(it.id)) byId.set(it.id, { id: it.id, title: it.title, cat: c }); }));
+  const list = [];
+  DONE_ORDER.forEach(id => { if (byId.has(id)) { list.push(byId.get(id)); byId.delete(id); } });
+  byId.forEach(it => list.push(it));
+  return list;
+})();
 const data = JSON.parse(JSON.stringify(seed));
 
+let view = 'player'; // 'player' | 'done'(유튜브 등록완료 탭)
 let cat = CATS[0], cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '';
 
 window.onYouTubeIframeAPIReady = () => {
@@ -157,13 +209,13 @@ function renderTabs() {
   const addCatBtn = (c) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = c === cat ? 'on' : '';
+    b.className = (view === 'player' && c === cat) ? 'on' : '';
     b.textContent = c;
     const s = document.createElement('small');
     s.className = 'tsub';
     s.textContent = (TAB_SUB[c] ? TAB_SUB[c] + ' · ' : '') + data[c].length + '편';
     b.appendChild(s);
-    b.onclick = () => { cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
+    b.onclick = () => { leaveDone(); cat = c; cur = -1; pendingIdx = -1; renderTabs(); renderList(); cueFirst(); };
     el.appendChild(b);
   };
   TAB_GROUPS.forEach(g => {
@@ -173,6 +225,16 @@ function renderTabs() {
     el.appendChild(d);
     g.cats.forEach(addCatBtn);
   });
+  const db = document.createElement('button');
+  db.type = 'button';
+  db.className = 'tabwide' + (view === 'done' ? ' on' : '');
+  db.textContent = '유튜브 등록완료';
+  const dsub = document.createElement('small');
+  dsub.className = 'tsub';
+  dsub.textContent = DONE_ITEMS.length + '편';
+  db.appendChild(dsub);
+  db.onclick = openDone;
+  el.appendChild(db);
   [
     { href: 'hiragana.html?v=1', text: '✨ 히라가나 46자 · 손으로 골라 배우기' },
     { href: 'katakana.html?v=2', text: '✨ 가타카나 46자 · 손으로 골라 배우기' }
@@ -184,6 +246,74 @@ function renderTabs() {
     el.appendChild(a);
   });
 }
+
+function leaveDone() {
+  view = 'player';
+  try { document.body.classList.remove('done-mode'); } catch (e) {}
+  const dv = document.getElementById('doneView');
+  if (dv) dv.hidden = true;
+}
+
+function openDone() {
+  if (view === 'done') return;
+  view = 'done';
+  if (ready && player) {
+    try {
+      if (player.getPlayerState() === 1) {
+        player.pauseVideo();
+        document.getElementById('play').textContent = '▶ 재생';
+      }
+    } catch (e) {}
+  }
+  try { document.body.classList.add('done-mode'); } catch (e) {}
+  document.getElementById('doneView').hidden = false;
+  renderTabs();
+  renderDone();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function ytWatchUrl(id) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); }
+
+function renderDone() {
+  const el = document.getElementById('doneList');
+  if (!el) return;
+  const list = DONE_ITEMS.slice().reverse(); // 공유 페이지는 오래된 순(#1부터)
+  const cnt = document.getElementById('doneCount');
+  if (cnt) cnt.textContent = String(list.length);
+  el.innerHTML = list.map((it, i) => '<li class="done-item" data-id="' + escHtml(it.id) + '">'
+    + '<div class="done-row"><span class="done-no" aria-hidden="true">' + (i + 1) + '</span>'
+    + '<div class="done-txt"><div class="done-title">' + escHtml(it.title) + '</div>'
+    + '<div class="done-badges"><span class="done-badge ok">✅ 유튜브 등록완료</span>'
+    + '<span class="done-badge cat">' + escHtml(it.cat) + '</span></div></div></div>'
+    + '<div class="done-acts">'
+    + '<button type="button" class="done-play" data-play="' + escHtml(it.id) + '">▶ 재생</button>'
+    + '<a class="done-yt" href="' + escHtml(ytWatchUrl(it.id)) + '" target="_blank" rel="noopener">▶ 유튜브에서 열기</a>'
+    + '</div></li>').join('');
+}
+
+function playFromDone(id) {
+  const it = DONE_ITEMS.find(x => x.id === id);
+  const idx = it ? data[it.cat].findIndex(x => x.id === id) : -1;
+  if (idx < 0) { showToast('영상을 찾을 수 없어요'); return; }
+  leaveDone();
+  if (it.cat !== cat) { cat = it.cat; cur = -1; }
+  pendingIdx = -1;
+  renderTabs();
+  renderList();
+  pick(idx);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+document.getElementById('doneList').addEventListener('click', (e) => {
+  const a = e.target.closest ? e.target.closest('a') : null;
+  if (a) return; // 유튜브 바로가기 링크는 새 탭으로 기본 동작
+  const li = e.target.closest ? e.target.closest('.done-item') : null;
+  if (!li) return;
+  playFromDone(li.getAttribute('data-id'));
+});
 
 function renderList() {
   const ol = document.getElementById('list');
