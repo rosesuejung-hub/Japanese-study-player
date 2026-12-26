@@ -112,35 +112,42 @@ body.done-mode .vid,body.done-mode .now,body.done-mode .ctr,body.done-mode #list
   <ol class="done-list" id="doneList"></ol>
 </section>
 
-<p class="tip">탭에서 중국어 회화 · 중국어 기초단어 · 드라마 대사를 골라 볼 수 있어요. ‘유튜브 등록완료’ 탭에서는 유튜브에 등록된 중국어 영상 전체를 한눈에 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
+<p class="tip">탭에서 중국어 회화 · 중국어 기초단어 · 명대사 학습 · 명대사 모음 · 명대사 쇼츠를 골라 볼 수 있어요. ‘유튜브 등록완료’ 탭에서는 유튜브에 등록된 중국어 영상 전체를 한눈에 볼 수 있어요. 목록에서 영상을 누르면 바로 재생되고, 이전·다음·셔플·반복 버튼으로 이어서 볼 수 있어요.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 // 공유 전용 페이지: 편집·저장 없이 항상 최신 목록(seed, #1부터 회차 순)을 그대로 보여 줍니다.
-const CATS = ['중국어 회화', '중국어 기초단어', '드라마 대사'];
-const WIDE_CATS = ['드라마 대사']; // 3개 탭 중 마지막 탭은 한 줄 전체를 써요
+const CATS = ['중국어 회화', '중국어 기초단어', '명대사 학습', '명대사 모음', '명대사 쇼츠'];
+const WIDE_CATS = []; // 카테고리 5개 + 유튜브 등록완료 = 6개라 두 칸씩 3줄로 딱 맞아요 (한 줄 전체를 쓰는 탭 없음)
 // 아직 영상이 없는 새 탭에 보여 줄 안내 (유튜브에 올리면 자동으로 쌓여요)
 const EMPTY_MSG = {
   '중국어 회화': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.',
-  '중국어 기초단어': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.'
+  '중국어 기초단어': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.',
+  '명대사 학습': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.',
+  '명대사 모음': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.',
+  '명대사 쇼츠': '아직 등록된 영상이 없어요. 새 영상이 올라오면 자동으로 채워집니다.'
 };
 // 친구 공유 목록은 첫 편(#1)부터 회차 순서대로(#1 → #2 → #3)예요 (최신순의 역순).
 // 실제로 유튜브에 공개된 C-Drama Chinese(@cdramachinese22) · Chinese Daily(@ChineseDaily22) 영상만 담았어요. (2026-12-26 확인)
 const seed = {
   '중국어 회화': [],
   '중국어 기초단어': [],
-  '드라마 대사': [
+  '명대사 학습': [
+    { id: 'gHeVikm7qUs', title: '명대사로 중국어 학습하기( 귀로- 1화 다시 만난 날)' }
+  ],
+  '명대사 모음': [
+    { id: 'zQq_6dqIc64', title: '조춘청랑 명대사 모음 (5문장) · 원음 듣고 3번씩 따라하기' }
+  ],
+  '명대사 쇼츠': [
     { id: 'svogyqANODc', title: '중국어 명대사 / 《조춘청랑》 早春晴朗 · "우리가 같은 길인 적은 없어"' },
     { id: 'De8kTbG2Wgc', title: '중국어 명대사 / 《귀로》 归路 눈 내리는 재회 · "아직 날 기억해?"' },
     { id: '4qwILHbZU2s', title: '중국어 명대사 / 《조춘청랑》 早春晴朗 13화 · "예뻐, 미칠 만큼 예뻐"' },
     { id: 'wrFHOIK_CE8', title: '중국어 명대사 / 《귀로》 归路 실제 달달 · "당신이 있는 곳이 돌아갈 길이야"' },
     { id: 'EiCbjsbbv4g', title: '중국어 명대사 / 《작골》 雀骨 쌍방 고백 · "소무의, 내가 당신이 좋아"' },
-    { id: 'zQq_6dqIc64', title: '조춘청랑 명대사 모음 (5문장) · 원음 듣고 3번씩 따라하기' },
     { id: '_Ii8SmGxpno', title: '중국어 명대사 / 《축옥》 逐玉 쌍방 고백 · "언정이든 사정이든 널 좋아해"' },
-    { id: 'apu9AcMuWPI', title: '중국어 명대사 / 《귀로》 归路 2화 눈 내리는 밤 사과 · "네가 미안하다고 하면 난 괜찮아"' },
-    { id: 'gHeVikm7qUs', title: '명대사로 중국어 학습하기( 귀로- 1화 다시 만난 날)' }
+    { id: 'apu9AcMuWPI', title: '중국어 명대사 / 《귀로》 归路 2화 눈 내리는 밤 사과 · "네가 미안하다고 하면 난 괜찮아"' }
   ]
 };
 // 유튜브 등록완료 탭: seed에 들어 있는 유튜브 등록 영상 전체를 최신 등록순(맨 위가 최신)으로 모아요.
@@ -160,8 +167,9 @@ const DONE_ITEMS = (() => {
 const data = JSON.parse(JSON.stringify(seed));
 
 let view = 'player'; // 'player' | 'done'(유튜브 등록완료 탭)
-// 첫 화면은 영상이 있는 첫 탭(드라마 대사)으로 열고, 첫 편(#1)부터 준비해요.
-let cat = (CATS.find(c => seed[c].length) || CATS[0]), cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '';
+// 첫 화면은 영상이 가장 많은 탭(명대사 쇼츠)으로 열고, 그 탭의 첫 편(#1)부터 준비해요. 그 탭이 비면 영상이 있는 첫 탭으로 열어요.
+const DEFAULT_CAT = '명대사 쇼츠';
+let cat = (CATS.indexOf(DEFAULT_CAT) >= 0 && seed[DEFAULT_CAT] && seed[DEFAULT_CAT].length ? DEFAULT_CAT : (CATS.find(c => seed[c].length) || CATS[0])), cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '';
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player('player', {
@@ -204,7 +212,7 @@ function renderTabs() {
   });
   const db = document.createElement('button');
   db.type = 'button';
-  db.className = 'tabwide' + (view === 'done' ? ' on' : '');
+  db.className = (view === 'done' ? 'on' : '');
   db.textContent = '유튜브 등록완료';
   const dsub = document.createElement('small');
   dsub.className = 'tsub';
