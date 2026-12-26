@@ -23,6 +23,12 @@ h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
 .tabs button.tabwide{grid-column:1/-1}
 .vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
+.empty-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;background:linear-gradient(160deg,light-dark(#e9f2ed,#1c2b24),light-dark(#f4f7f5,#0f1a16));color:var(--ink)}
+.empty-cover[hidden]{display:none}
+.empty-cover .ec-emoji{font-size:34px;line-height:1}
+.empty-cover .ec-title{font-size:17px;font-weight:800;line-height:1.3}
+.empty-cover .ec-sub{font-size:13px;color:var(--mute)}
+#playerView.is-empty .now,#playerView.is-empty .ctr,#playerView.is-empty #list{display:none}
 .now{margin:10px 0 4px;font-weight:700}
 .ctr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
 button{font:inherit;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
@@ -103,7 +109,7 @@ li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;
 
 <div class="tabs" id="tabs"></div>
 <div id="playerView">
-<div class="vid"><div id="player"></div></div>
+<div class="vid"><div id="player"></div><div class="empty-cover" id="emptyCover" hidden><div class="ec-emoji" aria-hidden="true">🎬</div><div class="ec-title">아직 등록된 영상이 없어요</div><div class="ec-sub" id="emptySub">+ 영상 추가 또는 자동 체크로 채워집니다</div></div></div>
 <div class="now" id="now">아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요</div>
 
 <div class="ctr">
@@ -343,6 +349,19 @@ function renderTabs() {
   db.setAttribute('aria-pressed', view === 'done' ? 'true' : 'false');
   db.onclick = openDone;
   el.appendChild(db);
+  syncEmptyCover();
+}
+
+// 고른 탭에 영상이 없으면 검은 플레이어 대신 깔끔한 안내 판을 보여 줘요.
+function syncEmptyCover() {
+  const cover = document.getElementById('emptyCover');
+  if (!cover) return;
+  const empty = view === 'player' && !data[cat].length;
+  cover.hidden = !empty;
+  const sub = document.getElementById('emptySub');
+  if (sub) sub.textContent = (CAT_EMPTY_MSG[cat] || '').replace(/^아직 등록된 영상이 없어요\.\s*/, '') || '+ 영상 추가 또는 자동 체크로 채워집니다';
+  const pv = document.getElementById('playerView');
+  if (pv) pv.classList.toggle('is-empty', empty);
 }
 
 // 카테고리 탭(중국어 회화 / 중국어 기초단어 / 드라마 대사)으로 플레이어 목록 보기
@@ -446,6 +465,7 @@ function escHtml(v) {
 }
 
 function renderList() {
+  syncEmptyCover();
   const ol = document.getElementById('list');
   ol.innerHTML = '';
   if (!data[cat].length) {
