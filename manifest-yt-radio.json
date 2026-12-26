@@ -1,0 +1,25 @@
+{
+  "name": "라디오드라마",
+  "short_name": "라디오드라마",
+  "description": "라디오드라마 유튜브 채널 바로가기",
+  "lang": "ko",
+  "start_url": "./yt-radio.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#3f6fb0",
+  "icons": [
+    {
+      "src": "icons/yt-radio-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/yt-radio-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

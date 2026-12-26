@@ -1,0 +1,25 @@
+{
+  "name": "따뜻한 한 잔",
+  "short_name": "따뜻한 한 잔",
+  "description": "따뜻한 한 잔 유튜브 채널 바로가기",
+  "lang": "ko",
+  "start_url": "./yt-warmcup.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf5ec",
+  "theme_color": "#b27a45",
+  "icons": [
+    {
+      "src": "icons/yt-warmcup-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/yt-warmcup-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

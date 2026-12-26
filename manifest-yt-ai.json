@@ -1,0 +1,25 @@
+{
+  "name": "AI전성시대",
+  "short_name": "AI전성시대",
+  "description": "AI전성시대 유튜브 채널 바로가기",
+  "lang": "ko",
+  "start_url": "./yt-ai.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f9",
+  "theme_color": "#4d7c9e",
+  "icons": [
+    {
+      "src": "icons/yt-ai-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/yt-ai-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

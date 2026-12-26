@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japanese Daily</title>
+<meta name="description" content="Japanese Daily 유튜브 채널 바로가기">
+<meta name="theme-color" content="#fdf4f6">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/yt-ja-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/yt-ja-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/yt-ja-192.png">
+<link rel="manifest" href="manifest-yt-ja.json">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf4f6,#1a1215);--card:light-dark(#fff,#241a1e);--ink:light-dark(#1a1a1a,#f4f4f2);--mute:light-dark(#6b6b72,#a9adb6);--acc:#d6537a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:32px 20px max(18px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--acc) 15%,var(--bg)) 0%,var(--bg) 62%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}
+main{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:420px;padding:8px 0}
+.avatar{width:min(46vw,190px);height:min(46vw,190px);border-radius:50%;object-fit:cover;background:var(--card);border:4px solid var(--card);box-shadow:0 12px 30px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.12)}
+h1{margin:22px 0 4px;font-size:clamp(22px,6.4vw,28px);line-height:1.25;font-weight:800;letter-spacing:-.3px;overflow-wrap:anywhere}
+.handle{margin:0;font-size:15px;font-weight:600;color:var(--mute);overflow-wrap:anywhere}
+.open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin:28px 0 0;padding:14px 20px;border-radius:16px;background:var(--acc);color:#fff;font-size:18px;font-weight:800;letter-spacing:-.2px;text-decoration:none;box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 38%,transparent);transition:transform .08s ease,filter .15s ease}
+.open:active{transform:scale(.97);filter:brightness(.94)}
+.open svg{flex:0 0 auto;width:22px;height:22px}
+.howto{margin:18px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute);letter-spacing:-.1px}
+.howto b{font-weight:700;color:var(--ink);opacity:.82}
+@media (max-height:560px){.avatar{width:132px;height:132px}h1{margin-top:14px}.open{margin-top:18px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="avatar" src="icons/yt-ja-512.png" width="512" height="512" alt="Japanese Daily 프로필 사진">
+  <h1>Japanese Daily</h1>
+  <p class="handle">@japanesedaily_kr</p>
+  <a class="open" href="https://www.youtube.com/@japanesedaily_kr"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg>유튜브 채널 열기</a>
+</main>
+<p class="howto">크롬 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b></p>
+</body>
+</html>

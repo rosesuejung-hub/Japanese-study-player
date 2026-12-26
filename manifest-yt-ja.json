@@ -1,0 +1,25 @@
+{
+  "name": "Japanese Daily",
+  "short_name": "Japanese Daily",
+  "description": "Japanese Daily 유튜브 채널 바로가기",
+  "lang": "ko",
+  "start_url": "./yt-ja.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf4f6",
+  "theme_color": "#d6537a",
+  "icons": [
+    {
+      "src": "icons/yt-ja-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/yt-ja-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
