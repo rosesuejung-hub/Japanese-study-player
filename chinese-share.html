@@ -11,6 +11,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-ap
 main{max-width:860px;margin:auto;padding:16px}
 h1{font-size:24px;line-height:1.2;margin:8px 0 4px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.crossnav{display:flex;margin:0 0 12px}
+.crossnav a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:10px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-weight:800;font-size:clamp(13px,3.6vw,14px);letter-spacing:-.2px;text-decoration:none;text-align:center;line-height:1.3}
+.crossnav a:active{opacity:.75}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .top h1{flex:1 1 auto;margin:8px 0 4px}
 #share{min-height:38px;padding:0 12px;white-space:nowrap;font-size:13px;margin:6px 0 0 auto}
@@ -82,6 +85,8 @@ body.done-mode .vid,body.done-mode .now,body.done-mode .ctr,body.done-mode #list
   <button id="share" type="button">🔗 공유</button>
 </div>
 <p class="sub">유튜브 영상을 한 화면에 모아 골라 보는 플레이어</p>
+
+<nav class="crossnav" aria-label="다른 학습 플레이어로 이동"><a href="share.html">🇯🇵 일본어 회화로 가기 →</a></nav>
 
 <div class="tabs" id="tabs"></div>
 <div class="vid"><div id="player"></div><div class="empty-cover" id="emptyCover" hidden><div class="ec-emoji" aria-hidden="true">🎬</div><div class="ec-title">아직 등록된 영상이 없어요</div><div class="ec-sub" id="emptySub">새 영상이 올라오면 자동으로 채워집니다</div></div></div>
