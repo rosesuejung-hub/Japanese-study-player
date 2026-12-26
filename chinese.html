@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중국어 학습 플레이어</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0f1a16);--card:light-dark(#fff,#18261f);--ink:light-dark(#13201a,#e8f0ec);--mute:light-dark(#5b6b63,#9fb1a8);--acc:#2f8f62;--line:light-dark(#dbe4df,#2a3a32)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.topacts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;min-width:0}
+#share{flex:0 0 auto;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13px;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.tabs button{min-height:50px;padding:4px 6px;font-size:14px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.35}
+.tabs button.on{font-weight:800;box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs button .tsub{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0}
+.tabs button.on .tsub{color:#fff;opacity:.92}
+.tabs button.tabwide{grid-column:1/-1}
+.vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
+.now{margin:10px 0 4px;font-weight:700}
+.ctr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+button{font:inherit;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+ol{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+li{display:flex;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+li.cur{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:700}
+li .num{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+li.cur .num{background:var(--acc);color:#fff}
+li .t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+li .acts{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+li .acts button{min-height:34px;padding:0 10px;font-size:12.5px;border-radius:8px;white-space:nowrap;line-height:1}
+li .acts button.mv{width:30px;min-width:30px;padding:0;font-size:11px}
+li .acts button.mv.off{opacity:.32;cursor:default}
+li .acts button.del{color:light-dark(#b3261e,#ff9b8f);border-color:light-dark(#e2b4ae,#5a2f2b)}
+li.editing{cursor:default;gap:6px}
+li.editing input{flex:1 1 120px;min-width:0;min-height:38px;padding:0 10px;font-size:15px}
+li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+li.empty{cursor:default;justify-content:center;color:var(--mute);font-size:14px;font-weight:400;text-align:center}
+@media (max-width:430px){
+  .tabs button{font-size:13.5px;padding:4px 4px}
+  li{gap:8px;padding:11px 2px}
+  li .num{width:24px;height:24px;font-size:12px;border-radius:7px}
+  li .acts{gap:4px}
+  li .acts button{min-height:32px;padding:0 7px;font-size:12px}
+  li .acts button.mv{width:26px;min-width:26px;padding:0;font-size:10px}
+  li.editing{gap:4px}
+  li.editing input{flex-basis:80px;min-height:36px;padding:0 8px;font-size:14px}
+}
+.addbar{margin:16px 0 4px}
+#addToggle{display:block;width:100%;min-height:46px;font-size:15px;border-style:dashed;color:var(--acc);border-color:var(--acc)}
+#addToggle[aria-expanded="true"]{background:var(--acc);color:#fff;border-style:solid}
+.addform{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.addform[hidden]{display:none}
+.addform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.addform input,.addform select{flex:none;width:100%;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.addform .row{display:flex;gap:8px}
+.addform .row button{flex:1 1 0}
+.addnote{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute);font-weight:400}
+.addnote code{font-size:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);padding:1px 5px;border-radius:5px}
+#playerView[hidden],#doneView[hidden]{display:none}
+/* 유튜브 등록완료 탭 */
+.done-sum{font-size:14px;font-weight:700;margin:0 0 2px}
+.done-sum b{color:var(--acc);font-variant-numeric:tabular-nums}
+.done-hint{font-size:12.5px;line-height:1.5;color:var(--mute);margin:0 0 8px}
+.done-list{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.done-item{display:flex;flex-direction:column;gap:8px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.done-row{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.done-no{flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;margin-top:1px}
+.done-txt{flex:1 1 auto;min-width:0}
+.done-title{font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.done-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.done-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;line-height:1.2;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.done-badge.ok{color:#fff;background:var(--acc)}
+.done-badge.cat{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))}
+.done-acts{display:flex;gap:6px;margin-left:36px}
+.done-acts button,.done-acts a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.2}
+.done-acts button{color:var(--acc);border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.done-acts a{color:var(--ink);border:1px solid var(--line);background:var(--card)}
+@media (max-width:430px){
+  .done-item{padding:11px 2px}
+  .done-no{width:24px;height:24px;font-size:12px;border-radius:7px}
+  .done-acts{margin-left:34px}
+  .done-acts button,.done-acts a{font-size:12.5px;padding:0 6px}
+}
+.tip{font-size:13px;color:var(--mute);margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1>중국어 학습 플레이어</h1>
+  <div class="topacts">
+    <button id="share" type="button">🔗 친구에게 공유</button>
+  </div>
+</div>
+<p class="sub">중국어 회화·기초단어·드라마 명대사 유튜브 영상을 한 화면에 모아 골라 보는 플레이어</p>
+
+<div class="tabs" id="tabs"></div>
+<div id="playerView">
+<div class="vid"><div id="player"></div></div>
+<div class="now" id="now">아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요</div>
+
+<div class="ctr">
+  <button id="prev">⏮ 이전</button>
+  <button id="play">▶ 재생</button>
+  <button id="next">다음 ⏭</button>
+  <button id="shuf">셔플</button>
+  <button id="rep">반복: 끔</button>
+</div>
+
+<div class="addbar">
+  <button id="addToggle" type="button" aria-expanded="false" aria-controls="addForm">+ 영상 추가</button>
+  <form id="addForm" class="addform" hidden>
+    <label>유튜브 링크 또는 영상 ID
+      <input id="inUrl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="youtu.be/… , youtube.com/watch?v=… , shorts/… 또는 11자리 ID">
+    </label>
+    <label>제목 (필수)
+      <input id="inTitle" type="text" autocomplete="off" placeholder="예: 일상 중국어 회화 #1 / 《귀로》 명대사">
+    </label>
+    <label>구분
+      <select id="inCat">
+        <option value="중국어 회화">중국어 회화</option>
+        <option value="중국어 기초단어">중국어 기초단어</option>
+        <option value="드라마 대사">드라마 대사</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="addBtn" type="submit" class="on">추가</button>
+      <button id="addCancel" type="button">닫기</button>
+    </div>
+    <p class="addnote">여기에 추가한 영상은 내 폰에만 저장돼요. 친구용 공유 페이지(<code>chinese-share.html</code>)에도 넣으려면 피클에게 말씀해 주세요!</p>
+  </form>
+</div>
+
+<ol id="list"></ol>
+
+<p class="tip">
+  사용법: 위의 '+ 영상 추가' 버튼을 눌러 유튜브 링크와 제목을 넣고 구분을 고른 뒤 '추가'를 누르면 목록에 바로 들어가고 재생돼요.
+  제목을 바꾸려면 각 줄의 '수정'을, 순서는 '▲·▼'로, 필요 없는 영상은 '삭제'를 누르세요.
+  링크들을 저한테 보내 주시면 아예 처음부터 다 채워진 완성 파일로 만들어 드릴게요!
+</p>
+</div>
+
+<section id="doneView" hidden aria-label="유튜브 등록완료">
+  <p class="done-sum"><b id="doneCount">0</b>편 · 유튜브에 등록완료된 영상 전체</p>
+  <p class="done-hint">✅ 유튜브 등록완료 배지가 붙은 영상을 한곳에 모았어요. 영상을 누르면 원래 카테고리 탭에서 바로 재생되고, ‘유튜브에서 열기’로 유튜브에서도 볼 수 있어요.</p>
+  <ol class="done-list" id="doneList"></ol>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const KEY = 'zh_study_player_v1';
+const CATS = ['중국어 회화', '중국어 기초단어', '드라마 대사'];
+const WIDE_CATS = ['드라마 대사']; // 3개 탭 중 마지막 탭은 한 줄 전체를 써요
+// 아직 영상이 없는 탭에 보여 줄 안내 (유튜브에 올리면 자동으로 쌓여요)
+const CAT_EMPTY_MSG = {
+  '중국어 회화': '아직 등록된 영상이 없어요. + 영상 추가 또는 자동 체크로 채워집니다',
+  '중국어 기초단어': '아직 등록된 영상이 없어요. + 영상 추가 또는 자동 체크로 채워집니다'
+};
+const REMOVED = [];
+// 목록은 최신 영상이 맨 위로 오는 순서(최신순)예요.
+// 실제로 유튜브에 공개된 C-Drama Chinese(@cdramachinese22) 영상만 담았어요. (2026-12-26 확인)
+const seed = {
+  '중국어 회화': [],
+  '중국어 기초단어': [],
+  '드라마 대사': [
+    { id: 'apu9AcMuWPI', title: '네가 미안하다고 하면 난 괜찮아 | 《귀로》 2화 归路 눈 내리는 밤 사과 명대사 중국어' },
+    { id: '_Ii8SmGxpno', title: '언정이든 사정이든 널 좋아해 | 《축옥》 逐玉 쌍방 고백 명대사 중국어' },
+    { id: 'zQq_6dqIc64', title: '《조춘청랑》 명대사 모음집 v4 | 원음 3회 듣고 따라 말하기 早春晴朗' },
+    { id: 'EiCbjsbbv4g', title: '소무의, 내가 당신이 좋아 | 《작골》 雀骨 쌍방 고백 명대사 중국어' },
+    { id: 'wrFHOIK_CE8', title: '당신이 있는 곳이 돌아갈 길이야 | 《귀로》 归路 실제 달달 명대사 중국어' },
+    { id: '4qwILHbZU2s', title: '예뻐, 미칠 만큼 예뻐 | 《조춘청랑》 早春晴朗 13화 실제 명대사 중국어' },
+    { id: 'De8kTbG2Wgc', title: '아직 날 기억해? | 《귀로》 归路 눈 내리는 재회 명대사 중국어' },
+    { id: 'svogyqANODc', title: '우리가 같은 길인 적은 없어 | 《조춘청랑》 早春晴朗 명대사 중국어우리가 같은 길인 적은 없어 | 《조춘청랑》 早春晴朗 명대사 중국어' }
+  ]
+};
+const SEED_IDS = new Set(CATS.flatMap(c => seed[c].map(x => x.id)));
+// 유튜브 등록완료 탭: seed에 들어 있는 유튜브 등록 영상 전체를 최근 등록순(맨 위가 최신)으로 모아요.
+// chinese-share.html은 이 순서를 뒤집어 오래된 순으로 보여 줘요.
+const DONE_ORDER = [
+  'apu9AcMuWPI', '_Ii8SmGxpno', 'zQq_6dqIc64', 'EiCbjsbbv4g', 'wrFHOIK_CE8',
+  '4qwILHbZU2s', 'De8kTbG2Wgc', 'svogyqANODc'
+];
+const DONE_ITEMS = (() => {
+  const byId = new Map();
+  CATS.forEach(c => seed[c].forEach(it => { if (it && it.id && !byId.has(it.id)) byId.set(it.id, { id: it.id, title: it.title, cat: c }); }));
+  const list = [];
+  DONE_ORDER.forEach(id => { if (byId.has(id)) { list.push(byId.get(id)); byId.delete(id); } });
+  byId.forEach(it => list.push(it));
+  return list;
+})();
+let data = JSON.parse(JSON.stringify(seed));
+let deletedIds = []; // 사용자가 '삭제'한 영상 id — 새로고침해도 seed에서 다시 살아나지 않게 기록
+let customTitles = {}; // 사용자가 '수정'으로 바꾼 제목 (id → 제목)
+let customOrder = {}; // 사용자가 '▲·▼'로 바꾼 탭별 순서 (탭 → [id,...])
+
+// 저장된 목록 정리: seed 영상은 최신순(공식) 순서대로, seed에 없는 직접 추가 영상은 그 뒤에.
+// ▲·▼로 바꾼 순서(customOrder)가 있으면 seed·직접 추가 영상을 가리지 않고 그 순서를 먼저 따르고,
+// 순서에 없는 항목은 공식 순서대로 뒤에 붙여요.
+// 같은 id가 같은 탭·다른 탭에 중복돼 있으면 하나만(제자리 탭에) 남기고, 삭제한 영상은 다시 넣지 않아요.
+function normalizeSaved(s) {
+  CATS.forEach(c => {
+    if (!Array.isArray(s[c])) return;
+    s[c].forEach(x => {
+      if (!x || typeof x.id !== 'string' || typeof x.title !== 'string') return;
+    });
+  });
+  const seen = new Set();
+  const out = {};
+  CATS.forEach(c => {
+    const seedList = seed[c].filter(it => !seen.has(it.id) && !deletedIds.includes(it.id));
+    const extras = [];
+    (Array.isArray(s[c]) ? s[c] : []).forEach(x => {
+      if (!x || typeof x.id !== 'string' || !x.id) return; // 빈 플레이스홀더·형식 깨진 항목 제거
+      if (REMOVED.includes(x.id) || deletedIds.includes(x.id) || seen.has(x.id) || SEED_IDS.has(x.id)) return;
+      if (extras.some(e => e.id === x.id)) return;
+      extras.push({ id: x.id, title: typeof x.title === 'string' && x.title.trim() ? x.title : '새 학습 영상' });
+    });
+    const pool = new Map();
+    seedList.forEach(it => pool.set(it.id, { id: it.id, title: customTitles[it.id] || it.title }));
+    extras.forEach(it => { if (!pool.has(it.id)) pool.set(it.id, it); });
+    const ordered = [];
+    (Array.isArray(customOrder[c]) ? customOrder[c] : []).forEach(id => {
+      if (pool.has(id)) { ordered.push(pool.get(id)); pool.delete(id); }
+    });
+    seedList.forEach(it => { if (pool.has(it.id)) { ordered.push(pool.get(it.id)); pool.delete(it.id); } });
+    extras.forEach(it => { if (pool.has(it.id)) { ordered.push(pool.get(it.id)); pool.delete(it.id); } });
+    out[c] = ordered;
+    ordered.forEach(it => seen.add(it.id));
+  });
+  return out;
+}
+
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && typeof s === 'object') {
+    if (Array.isArray(s.deletedIds)) deletedIds = s.deletedIds.filter(x => typeof x === 'string');
+    if (s.customTitles && typeof s.customTitles === 'object') {
+      Object.keys(s.customTitles).forEach(id => {
+        if (typeof s.customTitles[id] === 'string' && s.customTitles[id].trim()) customTitles[id] = s.customTitles[id];
+      });
+    }
+    if (s.customOrder && typeof s.customOrder === 'object') {
+      CATS.forEach(c => {
+        if (Array.isArray(s.customOrder[c])) customOrder[c] = s.customOrder[c].filter(x => typeof x === 'string');
+      });
+    }
+    data = normalizeSaved(s);
+    save();
+  }
+} catch (e) {}
+
+// 첫 화면은 영상이 있는 첫 탭(드라마 대사)으로 열고, 맨 위 최신 영상을 바로 준비해요.
+let cat = (CATS.find(c => seed[c].length) || CATS[0]), cur = -1, shuf = false, rep = 'off', player = null, ready = false, pendingIdx = -1, loadedId = '', editing = -1;
+let view = 'player'; // 'player' | 'done'(유튜브 등록완료 탭)
+
+function parseYtId(input) {
+  const s = String(input == null ? '' : input).trim();
+  if (!s) return '';
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:[?&]v=|youtu\.be\/|shorts\/|embed\/|live\/|\/v\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/);
+  return m ? m[1] : '';
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    playerVars: { playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => {
+        ready = true;
+        if (pendingIdx >= 0) {
+          const i = pendingIdx;
+          pendingIdx = -1;
+          if (data[cat][i]) { pick(i); return; }
+        }
+        cueFirst();
+      },
+      onStateChange: (e) => {
+        document.getElementById('play').textContent = e.data === 1 ? '⏸ 정지' : '▶ 재생';
+        if (e.data === 0) {
+          if (rep === 'one') player.playVideo();
+          else if (rep === 'all' || shuf) go(1);
+        }
+      }
+    }
+  });
+};
+
+function refreshTabCounts() {
+  try {
+    const btns = document.querySelectorAll('#tabs button[data-cat]');
+    for (let i = 0; i < btns.length; i++) {
+      const c = btns[i].getAttribute('data-cat');
+      const small = btns[i].querySelector('.tsub');
+      if (small && Array.isArray(data[c])) small.textContent = data[c].length + '편';
+    }
+  } catch (e) {}
+}
+
+function save() {
+  try {
+    const out = { deletedIds, customTitles, customOrder };
+    CATS.forEach(c => { out[c] = data[c]; });
+    localStorage.setItem(KEY, JSON.stringify(out));
+  } catch (e) {}
+  refreshTabCounts();
+}
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const on = view === 'player' && c === cat;
+    b.className = (on ? 'on' : '') + (WIDE_CATS.indexOf(c) >= 0 ? ' tabwide' : '');
+    b.setAttribute('data-cat', c);
+    b.textContent = c;
+    const s = document.createElement('small');
+    s.className = 'tsub';
+    s.textContent = data[c].length + '편';
+    b.appendChild(s);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.onclick = () => selectCatTab(c);
+    el.appendChild(b);
+  });
+  const db = document.createElement('button');
+  db.type = 'button';
+  db.className = 'tabwide' + (view === 'done' ? ' on' : '');
+  db.textContent = '유튜브 등록완료';
+  const dsub = document.createElement('small');
+  dsub.className = 'tsub';
+  dsub.textContent = DONE_ITEMS.length + '편';
+  db.appendChild(dsub);
+  db.setAttribute('aria-pressed', view === 'done' ? 'true' : 'false');
+  db.onclick = openDone;
+  el.appendChild(db);
+}
+
+// 카테고리 탭(중국어 회화 / 중국어 기초단어 / 드라마 대사)으로 플레이어 목록 보기
+function selectCatTab(c) {
+  const wasDone = view === 'done';
+  if (wasDone) {
+    view = 'player';
+    document.getElementById('playerView').hidden = false;
+    document.getElementById('doneView').hidden = true;
+  }
+  if (c !== cat) {
+    cat = c; cur = -1; pendingIdx = -1; editing = -1;
+    renderTabs(); renderList(); cueFirst();
+  } else if (wasDone) {
+    renderTabs(); renderList();
+  }
+}
+
+// 유튜브 등록완료 — seed에 있는 유튜브 등록 영상 전체를 한곳에 모아 봐요.
+function openDone() {
+  if (view === 'done') return;
+  view = 'done';
+  if (ready && player) {
+    try {
+      if (player.getPlayerState() === 1) {
+        player.pauseVideo();
+        document.getElementById('play').textContent = '▶ 재생';
+      }
+    } catch (e) {}
+  }
+  document.getElementById('playerView').hidden = true;
+  document.getElementById('doneView').hidden = false;
+  renderTabs();
+  renderDone();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function ytWatchUrl(id) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id); }
+
+function renderDone() {
+  const el = document.getElementById('doneList');
+  if (!el) return;
+  const cnt = document.getElementById('doneCount');
+  if (cnt) cnt.textContent = String(DONE_ITEMS.length);
+  const out = [];
+  DONE_ITEMS.forEach((it, i) => {
+    out.push('<li class="done-item" data-id="' + escHtml(it.id) + '">'
+      + '<div class="done-row"><span class="done-no" aria-hidden="true">' + (DONE_ITEMS.length - i) + '</span>'
+      + '<div class="done-txt"><div class="done-title">' + escHtml(it.title) + '</div>'
+      + '<div class="done-badges"><span class="done-badge ok">✅ 유튜브 등록완료</span>'
+      + '<span class="done-badge cat">' + escHtml(it.cat) + '</span></div></div></div>'
+      + '<div class="done-acts">'
+      + '<button type="button" class="done-play" data-play="' + escHtml(it.id) + '">▶ 재생</button>'
+      + '<a class="done-yt" href="' + escHtml(ytWatchUrl(it.id)) + '" target="_blank" rel="noopener">▶ 유튜브에서 열기</a>'
+      + '</div></li>');
+  });
+  el.innerHTML = out.join('');
+}
+
+document.getElementById('doneList').addEventListener('click', (e) => {
+  const a = e.target.closest ? e.target.closest('a') : null;
+  if (a) return; // 유튜브 바로가기 링크는 새 탭으로 기본 동작
+  const li = e.target.closest ? e.target.closest('.done-item') : null;
+  if (!li) return;
+  playFromDone(li.getAttribute('data-id'));
+});
+
+function playFromDone(id) {
+  const f = findVideo(id);
+  if (!f) { showToast('영상을 찾을 수 없어요'); return; }
+  if (f.i < 0) {
+    showToast(deletedIds.includes(id) ? '내 목록에서 삭제한 영상이에요. 유튜브에서 열어 주세요.' : '이 영상은 지금 목록에 없어요. 유튜브에서 열어 주세요.');
+    return;
+  }
+  view = 'player';
+  document.getElementById('playerView').hidden = false;
+  document.getElementById('doneView').hidden = true;
+  cat = f.c; editing = -1; pendingIdx = -1;
+  renderTabs();
+  renderList();
+  pick(f.i);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function findVideo(id) {
+  for (let k = 0; k < CATS.length; k++) {
+    const c = CATS[k];
+    const i = data[c].findIndex(x => x.id === id);
+    if (i >= 0) return { c, i, item: data[c][i] };
+  }
+  for (let k = 0; k < CATS.length; k++) {
+    const c = CATS[k];
+    const sd = seed[c].find(x => x.id === id);
+    if (sd) return { c, i: -1, item: sd };
+  }
+  return null;
+}
+
+function escHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function renderList() {
+  const ol = document.getElementById('list');
+  ol.innerHTML = '';
+  if (!data[cat].length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = CAT_EMPTY_MSG[cat] || '아직 이 탭에 등록된 영상이 없어요. 아래에 유튜브 링크를 추가해 보세요.';
+    ol.appendChild(li);
+    return;
+  }
+  data[cat].forEach((item, i) => {
+    const li = document.createElement('li');
+    li.className = i === cur ? 'cur' : '';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(data[cat].length - i);
+    num.setAttribute('aria-hidden', 'true');
+    if (i === editing) {
+      // 인라인 제목 편집: 입력창 + 저장/취소
+      li.className = (li.className ? li.className + ' ' : '') + 'editing';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'edit';
+      inp.value = item.title || '';
+      inp.placeholder = '새 제목';
+      inp.setAttribute('aria-label', '제목 수정');
+      inp.onclick = (e) => e.stopPropagation();
+      inp.onkeydown = (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') { e.preventDefault(); commitEdit(i, inp.value); }
+        else if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+      };
+      li.append(
+        num,
+        inp,
+        makeBtn('저장', 'on', () => commitEdit(i, inp.value)),
+        makeBtn('취소', '', cancelEdit)
+      );
+      ol.appendChild(li);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
+      return;
+    }
+    const t = document.createElement('div');
+    t.className = 't';
+    t.textContent = item.title;
+    const sm = document.createElement('small');
+    sm.textContent = item.id ? '유튜브 연결됨' : (item.note || '링크 없음');
+    t.appendChild(sm);
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+    const up = makeBtn('▲', 'mv', () => moveItem(i, -1));
+    up.setAttribute('aria-label', '위로 이동');
+    if (i === 0) { up.classList.add('off'); up.setAttribute('aria-disabled', 'true'); }
+    const down = makeBtn('▼', 'mv', () => moveItem(i, 1));
+    down.setAttribute('aria-label', '아래로 이동');
+    if (i === data[cat].length - 1) { down.classList.add('off'); down.setAttribute('aria-disabled', 'true'); }
+    acts.append(
+      up,
+      down,
+      makeBtn('수정', '', () => startEdit(i)),
+      makeBtn('삭제', 'del', () => delItem(i))
+    );
+    li.append(num, t, acts);
+    li.onclick = () => pick(i);
+    ol.appendChild(li);
+  });
+}
+
+function makeBtn(label, cls, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'mini' + (cls ? ' ' + cls : '');
+  b.textContent = label;
+  b.onclick = (e) => { e.stopPropagation(); onClick(); };
+  return b;
+}
+
+function moveItem(i, dir) {
+  const arr = data[cat], j = i + dir;
+  if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  if (cur === i) cur = j; else if (cur === j) cur = i;
+  if (editing === i) editing = j; else if (editing === j) editing = i;
+  customOrder[cat] = arr.map(x => x.id);
+  save();
+  renderList();
+}
+
+function startEdit(i) {
+  if (!data[cat][i]) return;
+  editing = i;
+  renderList();
+}
+
+function cancelEdit() {
+  editing = -1;
+  renderList();
+}
+
+function commitEdit(i, value) {
+  const item = data[cat][i];
+  if (!item) { editing = -1; renderList(); return; }
+  const v = String(value || '').replace(/\s+/g, ' ').trim();
+  if (!v) { showToast('제목을 입력해 주세요'); return; }
+  item.title = v;
+  if (item.id) {
+    const seedTitle = (seed[cat].find(x => x.id === item.id) || {}).title;
+    if (seedTitle) { if (seedTitle === v) delete customTitles[item.id]; else customTitles[item.id] = v; }
+  }
+  editing = -1;
+  save();
+  if (i === cur) document.getElementById('now').textContent = v;
+  renderList();
+  showToast('제목을 저장했어요');
+}
+
+function delItem(i) {
+  const item = data[cat][i];
+  if (!item) return;
+  if (item.id && !deletedIds.includes(item.id)) deletedIds.push(item.id);
+  if (item.id) delete customTitles[item.id];
+  if (Array.isArray(customOrder[cat])) { customOrder[cat] = customOrder[cat].filter(x => x !== item.id); if (!customOrder[cat].length) delete customOrder[cat]; }
+  data[cat].splice(i, 1);
+  if (editing === i) editing = -1;
+  else if (editing > i) editing--;
+  const wasCur = cur === i;
+  if (wasCur) cur = -1;
+  else if (cur > i) cur--;
+  save();
+  if (wasCur) {
+    const arr = validIdxs();
+    if (arr.length) {
+      let ni = arr.find(x => x >= i);
+      if (ni === undefined) ni = arr[arr.length - 1];
+      cur = ni;
+      const next = data[cat][ni];
+      document.getElementById('now').textContent = next.title;
+      if (next.id) {
+        if (ready && player) { loadedId = next.id; player.cueVideoById(next.id); document.getElementById('play').textContent = '▶ 재생'; }
+        else pendingIdx = ni;
+      }
+    } else {
+      document.getElementById('now').textContent = CAT_EMPTY_MSG[cat] || '아래에서 영상을 선택하거나 유튜브 링크를 추가해 보세요';
+      if (ready && player) { try { player.stopVideo(); } catch (e) {} }
+      loadedId = '';
+      document.getElementById('play').textContent = '▶ 재생';
+    }
+  }
+  renderList();
+  showToast('목록에서 삭제했어요');
+}
+
+function validIdxs() {
+  return data[cat].map((x, i) => x && x.id ? i : -1).filter(i => i >= 0);
+}
+
+function cueFirst() {
+  const arr = validIdxs();
+  if (!arr.length) {
+    // 빈 탭: 이전 영상 제목·재생이 남지 않게 정리하고 안내 문구를 보여 줘요
+    cur = -1;
+    if (loadedId !== '') { loadedId = ''; }
+    document.getElementById('now').textContent = CAT_EMPTY_MSG[cat] || '이 탭에는 아직 영상이 없어요.';
+    document.getElementById('play').textContent = '▶ 재생';
+    if (ready && player) { try { player.stopVideo(); } catch (e) {} }
+    renderList();
+    return;
+  }
+  const i = arr[0];
+  const item = data[cat][i];
+  cur = i;
+  document.getElementById('now').textContent = item.title;
+  renderList();
+  if (ready) {
+    loadedId = item.id;
+    player.cueVideoById(item.id);
+  }
+}
+
+function pick(i) {
+  const item = data[cat][i];
+  if (!item) return;
+  cur = i;
+  document.getElementById('now').textContent = item.title;
+  renderList();
+  if (!item.id) return;
+  if (ready) {
+    loadedId = item.id;
+    player.loadVideoById(item.id);
+  } else {
+    pendingIdx = i;
+  }
+}
+
+function go(step) {
+  const arr = validIdxs();
+  if (!arr.length) return;
+  if (shuf && arr.length > 1) {
+    const pool = arr.filter(i => i !== cur);
+    pick(pool[Math.floor(Math.random() * pool.length)]);
+    return;
+  }
+  const pos = arr.indexOf(cur);
+  pick(arr[(pos + step + arr.length) % arr.length]);
+}
+
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+document.getElementById('play').onclick = () => {
+  const item = cur >= 0 ? data[cat][cur] : null;
+  if (!item || !item.id || loadedId !== item.id) {
+    if (item && item.id) { pick(cur); return; }
+    const arr = validIdxs();
+    if (!arr.length) return;
+    pick(arr[0]);
+    return;
+  }
+  if (!ready) return;
+  if (player.getPlayerState() === 1) player.pauseVideo();
+  else player.playVideo();
+};
+document.getElementById('shuf').onclick = (e) => {
+  shuf = !shuf;
+  e.target.classList.toggle('on', shuf);
+};
+document.getElementById('rep').onclick = (e) => {
+  rep = rep === 'off' ? 'all' : rep === 'all' ? 'one' : 'off';
+  e.target.textContent = '반복: ' + (rep === 'off' ? '끔' : rep === 'all' ? '전체' : '1편');
+  e.target.classList.toggle('on', rep !== 'off');
+};
+const addForm = document.getElementById('addForm');
+const addToggle = document.getElementById('addToggle');
+function openAddForm(open) {
+  const on = open !== false;
+  addForm.hidden = !on;
+  addToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if (on) {
+    document.getElementById('inCat').value = cat;
+    const tEl = document.getElementById('inTitle');
+    const uEl = document.getElementById('inUrl');
+    setTimeout(() => { (uEl.value.trim() ? tEl : uEl).focus(); }, 0);
+  }
+}
+addToggle.onclick = () => openAddForm(addForm.hidden);
+document.getElementById('addCancel').onclick = () => openAddForm(false);
+
+// 저장 목록을 항상 공식 형식(seed 영상은 최신순으로 앞쪽, 직접 추가한 영상은 customOrder에 따라)으로 정리
+function renormalize() {
+  const snap = {};
+  CATS.forEach(c => { snap[c] = data[c]; });
+  const norm = normalizeSaved(snap);
+  CATS.forEach(c => { data[c] = norm[c]; });
+}
+
+addForm.onsubmit = (e) => {
+  e.preventDefault();
+  const urlEl = document.getElementById('inUrl');
+  const titleEl = document.getElementById('inTitle');
+  const target = document.getElementById('inCat').value;
+  const id = parseYtId(urlEl.value);
+  if (!id) { showToast('올바른 유튜브 링크(또는 11자리 영상 ID)를 넣어 주세요'); urlEl.focus(); return; }
+  const dupTab = CATS.find(c => data[c].some(x => x.id === id));
+  if (dupTab) {
+    if (dupTab !== cat) { cat = dupTab; editing = -1; cur = -1; pendingIdx = -1; renderTabs(); }
+    urlEl.value = '';
+    titleEl.value = '';
+    openAddForm(false);
+    showToast('이미 목록에 있는 영상이에요');
+    pick(data[cat].findIndex(x => x.id === id));
+    return;
+  }
+  const title = String(titleEl.value || '').replace(/\s+/g, ' ').trim();
+  if (!title) { showToast('제목을 입력해 주세요'); titleEl.focus(); return; }
+  const tcat = CATS.includes(target) ? target : cat;
+  deletedIds = deletedIds.filter(x => x !== id);
+  const prevOrder = data[tcat].map(x => x.id);
+  data[tcat].push({ id, title });
+  if (SEED_IDS.has(id)) {
+    const seedTitle = (seed[tcat].find(x => x.id === id) || {}).title;
+    if (seedTitle && seedTitle !== title) customTitles[id] = title; else delete customTitles[id];
+    // 사용자가 순서를 바꿔 둔 탭에 지웠던 기본 영상을 다시 넣으면, 기본 순서 자리에 들어가게 해요
+    if (Array.isArray(customOrder[tcat])) {
+      const ord = seed[tcat].map(x => x.id);
+      const rest = customOrder[tcat].filter(x => x !== id);
+      const pos = ord.indexOf(id);
+      let at = rest.length;
+      for (let k = 0; k < rest.length; k++) {
+        const oi = ord.indexOf(rest[k]);
+        if (oi > pos) { at = k; break; }
+      }
+      customOrder[tcat] = rest.slice(0, at).concat([id], rest.slice(at));
+    }
+  } else {
+    // 새로 직접 추가한 영상은 목록 맨 위(최신)로 들어가고, 기존 순서는 그대로 유지해요
+    customOrder[tcat] = [id].concat(prevOrder.filter(x => x !== id));
+  }
+  renormalize();
+  if (tcat !== cat) { cat = tcat; editing = -1; cur = -1; pendingIdx = -1; renderTabs(); }
+  else editing = -1;
+  save();
+  urlEl.value = '';
+  titleEl.value = '';
+  openAddForm(false);
+  renderList();
+  pick(data[cat].findIndex(x => x.id === id));
+  showToast('목록에 추가했어요');
+};
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function copyFallback(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+document.getElementById('share').onclick = async () => {
+  const url = new URL('chinese-share.html', location.href).href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '중국어 학습 플레이어', url });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  let copied = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
+  }
+  if (!copied) copied = copyFallback(url);
+  if (copied) showToast('링크가 복사되었어요!');
+  else showToast('주소창의 링크를 복사해 주세요: ' + url);
+};
+
+renderTabs();
+renderList();
+</script>
+</body>
+</html>
