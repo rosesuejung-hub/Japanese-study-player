@@ -493,7 +493,9 @@
   }
   /* ── tall desktop-mode phone / portrait tablet (Chrome 'PC버전' at ~980px): big bold type, full-screen popup ── */
   @media (min-width: 720px) and (max-width: 1199px) and (orientation: portrait){
-    :root{ --k: 1.6; --nav-h: 98px; }
+    :root{ --k: 2; --nav-h: 106px; }
+    /* 팝업(사용법 안내 등)은 직전 1.6배 크기 그대로 고정 */
+    .modal{ --k: 1.6; }
     html{ overflow-x: hidden; }
     body{ font-size: calc(17.5px * var(--k)); overflow-x: hidden; }
     .topbar{ padding: 16px 20px 4px; gap: 8px; }
@@ -549,6 +551,8 @@
     #guideModal .row{ margin-top: 18px; gap: 12px; }
     #guideModal .row .btn{ font-size: min(calc(19px * var(--k)), 3.1vw); padding: 16px 14px; min-height: 68px; border-radius: 16px; }
     #guideModal .sheet p.store-note{ font-size: min(calc(15px * var(--k)), 2.45vw); margin-top: 12px; }
+    /* 큰 글씨에서도 단어 중간이 잘리지 않게 띄어쓰기 자리에서만 줄바꿈 */
+    .today-note, .tipcard p, .tipcard li, .store-note, .check, .photo-empty, .hintbar, .warn{ word-break: keep-all; }
   }
   @media (min-width: 1200px){
     :root{ --k: 1.18; }
