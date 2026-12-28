@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="선생님을 위한 100% 오프라인 반편성 도우미. 모든 자료는 이 컴퓨터 안에서만 처리됩니다.">
+<title>🏫 반편성 도우미 — 100% 오프라인</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --ivory:#fbf6ea;
+  --paper:#fffdf7;
+  --paper2:#f5efdf;
+  --line:#d8d1bd;
+  --line-soft:#e8e2d2;
+  --ink:#1d2a29;
+  --ink-soft:#50605d;
+  --teal:#0e6b62;
+  --teal-dark:#0a534c;
+  --teal-deep:#123c38;
+  --teal-soft:#e0f0ed;
+  --teal-mid:#b9ded8;
+  --amber:#cf7a22;
+  --amber-soft:#fdefd9;
+  --red:#bf3f34;
+  --red-soft:#fbe7e3;
+  --red-line:#f0b9b1;
+  --green:#1c7a4f;
+  --green-soft:#e3f4ea;
+  --yellow:#fff3c2;
+  --yellow-line:#e3c35a;
+  --yellow-ink:#695100;
+  --blue:#2d6fb0;
+  --pink:#c04a7a;
+  --radius:16px;
+  --shadow:0 1px 0 rgba(18,60,56,.05), 0 6px 18px rgba(18,60,56,.06);
+  --font:system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size:16px; line-height:1.5; color:var(--ink);
+  background-color:var(--ivory);
+  background-image:radial-gradient(rgba(14,107,98,.07) 1.1px, transparent 1.1px);
+  background-size:24px 24px;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+button,input,select,textarea{font-family:inherit; font-size:inherit; color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0}
+b{font-weight:800}
+
+/* ===== Top bar ===== */
+.topbar{background:linear-gradient(135deg,#123c38 0%,#0d5a53 65%,#0e6b62 100%); color:#fff; border-bottom:3px solid #0a3531;}
+.topbar-inner{max-width:1280px; margin:0 auto; padding:9px 18px; display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap;}
+.brand{display:flex; align-items:baseline; gap:8px; white-space:nowrap;}
+.brand h1{font-size:20px; font-weight:800; letter-spacing:-.3px;}
+.brand small{font-size:12px; opacity:.82; font-weight:600;}
+.sec-banner{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:#eafffb;
+  padding:5px 12px; border-radius:999px; font-size:13px; font-weight:700; white-space:nowrap;
+}
+.persist-box{display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; font-size:13px; font-weight:700; margin-left:auto;}
+.persist-label{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none; white-space:nowrap;}
+.persist-check{width:20px; height:20px; accent-color:#7fe0d3; cursor:pointer; margin:0;}
+.persist-status{font-size:12px; font-weight:600; opacity:.88; background:rgba(0,0,0,.16); padding:2px 8px; border-radius:8px;}
+.persist-box.on .persist-status{background:rgba(255,214,102,.25); color:#fff3c2;}
+.btn-wipe{
+  background:#ffe9e5; color:#8a1e14; border:1.5px solid #f3b8b0; font-weight:800; font-size:13.5px;
+  padding:8px 12px; border-radius:11px; white-space:nowrap; min-height:38px;
+}
+.btn-wipe:hover{background:#ffd9d2; border-color:#e08a7f;}
+@media (max-width:860px){
+  .persist-box{margin-left:0;}
+}
+@media (max-width:640px){
+  .topbar-inner{padding:8px 12px; gap:7px 8px;}
+  .brand h1{font-size:17.5px;}
+  .brand small{display:none;}
+  .sec-banner{white-space:normal; border-radius:11px; width:100%; padding:5px 10px; font-size:12.5px; line-height:1.35; order:5;}
+  .persist-box{order:3; flex:1 1 auto;}
+  .persist-status{width:100%;}
+  .btn-wipe{order:2; font-size:12.5px; padding:7px 9px;}
+}
+
+/* ===== Step tabs ===== */
+.steps{max-width:1280px; margin:12px auto 0; padding:0 18px; display:flex; gap:8px;}
+.tab{
+  flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px 7px; flex-wrap:wrap;
+  padding:9px 8px; border-radius:14px 14px 11px 11px; border:1.5px solid var(--line); background:var(--paper);
+  color:var(--ink-soft); font-size:16px; font-weight:800; min-height:48px;
+}
+.tab:hover{border-color:var(--teal); color:var(--teal-dark);}
+.tab.active{background:var(--teal); border-color:var(--teal-dark); color:#fff; box-shadow:0 3px 0 var(--teal-dark);}
+.tab-badge{font-size:12px; font-weight:800; padding:1px 8px; border-radius:999px; background:var(--teal-soft); color:var(--teal-dark); white-space:nowrap;}
+.tab-badge:empty{display:none}
+.tab.active .tab-badge{background:rgba(255,255,255,.24); color:#fff;}
+.tab-badge.bad{background:var(--red-soft); color:var(--red);}
+.tab.active .tab-badge.bad{background:#ffd9d3; color:#7d1a11;}
+@media (max-width:640px){
+  .steps{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:0 12px; margin-top:9px;}
+  .tab{font-size:14px; padding:7px 4px; min-height:44px; gap:4px 5px; border-radius:12px;}
+  .tab-badge{font-size:11px; padding:0 6px;}
+}
+
+/* ===== Layout ===== */
+main{max-width:1280px; margin:0 auto; padding:12px 18px 70px;}
+.panel{display:block;}
+@media (max-width:640px){ main{padding:10px 12px 70px;} }
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; margin-bottom:12px;}
+.card-title{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:17px; font-weight:800; color:var(--teal-dark); margin:0 0 8px;}
+.hint{font-size:13.5px; color:var(--ink-soft); margin:4px 0;}
+.hint.small{font-size:12.5px;}
+.count-chip{font-size:13px; font-weight:800; background:var(--teal-soft); color:var(--teal-dark); padding:2px 10px; border-radius:999px;}
+.note{font-size:13.5px; font-weight:700; padding:8px 12px; border-radius:11px; margin-top:10px;}
+.note.ok{background:var(--green-soft); color:#155e3b; border:1px solid #b5dfc4;}
+.note.warn{background:var(--amber-soft); color:#7a4a08; border:1px solid #ecd3a2;}
+.note.bad{background:var(--red-soft); color:#8a2017; border:1px solid var(--red-line);}
+
+/* ===== Buttons & inputs ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:700; font-size:14.5px;
+  padding:9px 14px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--ink);
+  min-height:42px; line-height:1.25; text-align:center;
+}
+.btn:hover{border-color:var(--teal); background:#f6fbfa;}
+.btn:active{transform:translateY(1px);}
+.btn:disabled{opacity:.45; cursor:not-allowed;}
+.btn.primary{background:var(--teal); border-color:var(--teal-dark); color:#fff; box-shadow:0 2px 0 var(--teal-dark);}
+.btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark);}
+.btn.primary:disabled{background:var(--teal); box-shadow:none;}
+.btn.ghost{background:transparent;}
+.btn.warn{background:var(--yellow); border-color:var(--yellow-line); color:var(--yellow-ink);}
+.btn.small{min-height:36px; padding:6px 11px; font-size:13.5px;}
+.btn.big{min-height:50px; padding:11px 22px; font-size:16.5px; border-radius:14px;}
+.btn.danger-soft{background:var(--red-soft); border-color:var(--red-line); color:#8a2017;}
+.btn-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;}
+input[type=text], input[type=search], select, textarea{
+  border:1.5px solid var(--line); border-radius:11px; background:#fff; padding:8px 11px; min-height:42px; min-width:0;
+}
+input[type=text]:focus, input[type=search]:focus, select:focus, textarea:focus{outline:2.5px solid var(--teal-mid); outline-offset:1px; border-color:var(--teal);}
+textarea{width:100%; resize:vertical; line-height:1.55; font-size:14.5px;}
+.visually-hidden{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; padding:0; margin:-1px;}
+.file-btn{position:relative; overflow:hidden; margin:0;}
+.step-footer{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px;}
+.foot-hint{font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+
+/* ===== Step 1 ===== */
+.sample-notice{
+  display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap;
+  background:var(--yellow); border:1.5px solid var(--yellow-line); color:var(--yellow-ink);
+  border-radius:13px; padding:9px 13px; margin-bottom:10px; font-size:14px;
+}
+.sample-actions{display:flex; gap:7px; flex-wrap:wrap;}
+.stats-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.stat-pill{display:inline-flex; align-items:center; gap:5px; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+.stat-pill b{color:var(--teal-dark);}
+.stat-pill.sample{background:var(--yellow); border-color:var(--yellow-line); color:var(--yellow-ink);}
+.stat-pill.sample b{color:var(--yellow-ink);}
+.paste-preview{font-size:13.5px; font-weight:700; color:var(--ink-soft); background:var(--paper2); border:1px dashed var(--line); border-radius:11px; padding:8px 11px; margin-top:8px;}
+.paste-preview.ok{background:var(--green-soft); border-color:#a9d9bb; color:#155e3b;}
+.paste-preview.bad{background:var(--red-soft); border-color:var(--red-line); color:#8a2017;}
+.paste-preview .pv-table{width:100%; border-collapse:collapse; margin-top:6px; font-weight:600; font-size:12.5px;}
+.paste-preview .pv-table th, .paste-preview .pv-table td{border-bottom:1px solid rgba(0,0,0,.08); padding:2px 6px 2px 0; text-align:left;}
+.add-student-row{display:grid; grid-template-columns:2fr .9fr 1.25fr 1.2fr 1.8fr auto; gap:8px;}
+.add-student-row input, .add-student-row select{width:100%;}
+.roster-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+.roster-tools{display:flex; gap:7px; flex-wrap:wrap; flex:1 1 260px; justify-content:flex-end;}
+.roster-tools input{flex:1 1 180px; max-width:300px;}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+.roster-table{width:100%; border-collapse:collapse; font-size:14px; min-width:640px;}
+.roster-table th{text-align:left; font-size:12.5px; color:var(--ink-soft); font-weight:800; padding:6px 8px; border-bottom:2px solid var(--line); white-space:nowrap;}
+.roster-table td{padding:6px 8px; border-bottom:1px solid var(--line-soft); vertical-align:middle;}
+.roster-table tr:hover td{background:#fbf8ef;}
+.roster-table td.num{color:var(--ink-soft); font-size:12.5px; width:36px;}
+.roster-table .name-cell{font-weight:800;}
+.roster-table input[type=text], .roster-table select{min-height:34px; padding:4px 7px; font-size:13.5px; width:100%;}
+.roster-table td .btn.small{min-height:32px; padding:4px 8px; font-size:12.5px;}
+.badge{display:inline-block; font-size:11px; font-weight:800; padding:1px 6px; border-radius:6px; margin-left:4px; vertical-align:1px;}
+.badge.sample{background:var(--yellow); color:var(--yellow-ink); border:1px solid var(--yellow-line);}
+.tag-chip{display:inline-block; font-size:12px; font-weight:700; padding:1px 7px; border-radius:999px; background:var(--teal-soft); color:var(--teal-dark); margin:1px 3px 1px 0; white-space:nowrap;}
+.tag-chip.t-leader{background:#e5edfb; color:#1f4d8a;}
+.tag-chip.t-help{background:#fde9e3; color:#8a3212;}
+.tag-chip.t-talk{background:#f3e8fb; color:#6a2f8f;}
+.gender-m{color:var(--blue); font-weight:800;}
+.gender-f{color:var(--pink); font-weight:800;}
+.lv{display:inline-block; min-width:22px; text-align:center; font-size:12px; font-weight:800; padding:1px 5px; border-radius:6px;}
+.lv-상{background:var(--teal-soft); color:var(--teal-dark);}
+.lv-중{background:var(--amber-soft); color:#8a4c06;}
+.lv-하{background:var(--red-soft); color:#8a2017;}
+.empty-row td{text-align:center; color:var(--ink-soft); padding:22px 8px !important; font-weight:600;}
+@media (max-width:760px){
+  .add-student-row{grid-template-columns:1fr 1fr;}
+  .add-student-row #btn-add-student{grid-column:1 / -1;}
+  .roster-tools{justify-content:flex-start;}
+  .roster-tools input{max-width:none;}
+}
+
+/* ===== Step 2 ===== */
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.grid-2 > .card{margin-bottom:12px;}
+@media (max-width:860px){ .grid-2{grid-template-columns:1fr; gap:0;} }
+.class-name-grid{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.cname-item{display:flex; flex-direction:column; gap:2px; font-size:12px; font-weight:700; color:var(--ink-soft);}
+.cname-item input{width:112px; min-height:38px; padding:5px 9px; font-weight:800; font-size:14.5px;}
+.add-rule-row{display:flex; align-items:flex-start; gap:7px; flex-wrap:wrap; margin:8px 0 6px;}
+.add-rule-row .combo{flex:1 1 150px; min-width:130px;}
+.add-rule-row .pair-x{align-self:center; font-weight:800; color:var(--ink-soft);}
+.add-rule-row select{min-height:42px; max-width:140px;}
+.combo{position:relative;}
+.combo-input{width:100%;}
+.combo-input.has-value{background:#f3fbf9; border-color:var(--teal-mid); font-weight:700;}
+.combo-list{
+  position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:60; background:#fff; border:1.5px solid var(--teal);
+  border-radius:12px; box-shadow:0 10px 26px rgba(18,60,56,.22); max-height:230px; overflow:auto; padding:4px;
+  min-width:180px;
+}
+.combo-opt{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; border:0; background:#fff; padding:7px 9px; border-radius:8px; font-size:13.5px; min-height:36px;}
+.combo-opt span{font-size:11.5px; color:var(--ink-soft); font-weight:600; white-space:nowrap;}
+.combo-opt:hover, .combo-opt.hover{background:var(--teal-soft);}
+.combo-empty{padding:9px; font-size:13px; color:var(--ink-soft); text-align:center;}
+.rule-list{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.rule-item{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--paper2); border:1px solid var(--line-soft); border-radius:11px; padding:6px 8px 6px 11px; font-size:14px; font-weight:700;}
+.rule-item .rule-txt{min-width:0;}
+.rule-item .rule-meta{font-size:12px; color:var(--ink-soft); font-weight:600; margin-left:4px;}
+.rx-btn{border:1.5px solid var(--line); background:#fff; border-radius:9px; min-width:34px; min-height:34px; font-weight:800; color:var(--red); font-size:14px; flex:0 0 auto;}
+.rx-btn:hover{background:var(--red-soft); border-color:var(--red-line);}
+.empty-li{font-size:13px; color:var(--ink-soft); font-weight:600; padding:4px 2px; list-style:none;}
+.options-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
+@media (max-width:860px){ .options-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:560px){ .options-grid{grid-template-columns:1fr;} }
+.opt-item{display:flex; align-items:flex-start; gap:8px; background:var(--paper2); border:1px solid var(--line-soft); border-radius:11px; padding:9px 11px; cursor:pointer; font-size:14px; font-weight:700;}
+.opt-item input{width:19px; height:19px; accent-color:var(--teal); margin:2px 0 0; flex:0 0 auto;}
+.opt-item small{display:block; font-size:12px; color:var(--ink-soft); font-weight:600;}
+
+/* ===== Step 3 ===== */
+.s3-toolbar{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; margin-bottom:8px;}
+.s3-actions{display:flex; gap:7px; flex-wrap:wrap;}
+.verdict-pill{font-size:13.5px; font-weight:800; padding:6px 12px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink-soft); white-space:nowrap;}
+.verdict-pill.ok{background:var(--green-soft); border-color:#a9d9bb; color:#155e3b;}
+.verdict-pill.bad{background:var(--red-soft); border-color:var(--red-line); color:#8a2017;}
+.history-strip{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-left:auto; font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+.hist-btn{font-size:12.5px; font-weight:800; padding:4px 10px; min-height:30px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink-soft);}
+.hist-btn:hover{border-color:var(--teal); color:var(--teal-dark);}
+.hist-btn.active{background:var(--teal-dark); border-color:var(--teal-dark); color:#fff;}
+.hist-empty{font-weight:600;}
+.conflict-panel{background:var(--red-soft); border:1.5px solid var(--red-line); color:#7d1a11; border-radius:14px; padding:11px 14px; margin-bottom:10px;}
+.conflict-panel h3{font-size:15.5px; margin-bottom:4px;}
+.conflict-panel ul{margin:6px 0 8px; padding-left:20px; font-size:14px; font-weight:600;}
+.conflict-panel li{margin-bottom:3px;}
+.conflict-panel .btn{background:#fff;}
+.empty-state{background:var(--paper); border:1.5px dashed var(--line); border-radius:var(--radius); padding:26px 16px; text-align:center; margin-bottom:12px;}
+.empty-state p{margin:0 0 12px; color:var(--ink-soft); font-weight:600;}
+.empty-state .checklist{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:14px;}
+.verify{background:var(--green-soft); border:1.5px solid #a9d9bb; color:#155e3b; border-radius:13px; padding:8px 13px; margin-bottom:9px; display:flex; align-items:baseline; gap:6px 12px; flex-wrap:wrap; font-size:14px;}
+.verify.bad{background:var(--red-soft); border-color:var(--red-line); color:#8a2017;}
+.verify .v-big{font-size:16.5px; font-weight:800;}
+.verify .v-detail{font-size:13px; font-weight:600; opacity:.92;}
+.verify ul{margin:4px 0 2px; padding-left:20px; width:100%; font-size:13.5px; font-weight:700;}
+.verify li{margin:2px 0;}
+.s3-card{padding:10px 14px; margin-bottom:10px;}
+.balance-card{padding:10px 14px 11px;}
+.balance-head{display:flex; align-items:center; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; margin-bottom:6px;}
+.balance-head .card-title{margin:0; font-size:15.5px;}
+.balance-sum{font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+.balance-table{width:100%; border-collapse:collapse; font-size:13px; min-width:940px;}
+.balance-table th{text-align:left; font-size:12px; color:var(--ink-soft); font-weight:800; padding:4px 8px; border-bottom:2px solid var(--line); white-space:nowrap;}
+.balance-table td{padding:5px 8px; border-bottom:1px solid var(--line-soft); vertical-align:middle;}
+.balance-table tr:last-child td{border-bottom:0;}
+.balance-table .cls-pill{display:inline-block; font-weight:800; background:var(--teal-dark); color:#fff; padding:2px 10px; border-radius:8px; font-size:13px; white-space:nowrap;}
+.cell-main{font-weight:800; font-size:13.5px;}
+.cell-sub{font-size:11.5px; font-weight:600; color:var(--ink-soft); margin-top:2px; white-space:nowrap;}
+.bar-track{height:6px; border-radius:99px; background:#e9e3d3; overflow:hidden; margin-top:3px; min-width:56px;}
+.bar-track > span{display:block; height:100%; border-radius:99px; background:var(--teal);}
+.bar-track.amber > span{background:var(--amber);}
+.split-bar{display:flex; height:8px; border-radius:99px; overflow:hidden; background:#e9e3d3; min-width:70px;}
+.split-bar .m{display:block; height:100%; background:var(--blue);}
+.split-bar .f{display:block; height:100%; background:var(--pink);}
+.seg-bar{display:flex; height:8px; border-radius:99px; overflow:hidden; background:#e9e3d3; min-width:80px;}
+.seg-bar .s0{display:block; height:100%; background:var(--teal);}
+.seg-bar .s1{display:block; height:100%; background:#e0a13a;}
+.seg-bar .s2{display:block; height:100%; background:#d97a6e;}
+.mini-chip{display:inline-block; font-size:11.5px; font-weight:700; padding:1px 6px; border-radius:7px; background:var(--paper2); border:1px solid var(--line-soft); color:var(--ink-soft); margin:1px 3px 1px 0; white-space:nowrap;}
+.swap-bar{display:flex; align-items:center; gap:7px 10px; flex-wrap:wrap; background:var(--yellow); border:1.5px solid var(--yellow-line); color:var(--yellow-ink); border-radius:12px; padding:7px 12px; margin-bottom:9px; font-size:13.5px; font-weight:700;}
+.swap-bar select{min-height:36px; padding:4px 8px; font-weight:700;}
+.swap-bar .btn{min-height:36px; padding:5px 11px; font-size:13px;}
+.class-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;}
+@media (max-width:980px){ .class-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+@media (max-width:600px){ .class-grid{grid-template-columns:1fr;} }
+.class-card{background:var(--paper); border:1.5px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden;}
+.class-card > header{display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:8px 12px; background:var(--teal-soft); border-bottom:1.5px solid var(--teal-mid);}
+.class-card h3{font-size:16px; font-weight:800; color:var(--teal-deep);}
+.class-card .cc-count{font-size:12px; font-weight:700; color:var(--teal-dark);}
+.class-card .chips{display:flex; flex-wrap:wrap; gap:5px; padding:9px 10px 11px; align-content:flex-start;}
+.chips-empty{font-size:13px; color:var(--ink-soft); padding:4px 2px; font-weight:600;}
+.stu-chip{
+  display:inline-flex; align-items:center; gap:4px; padding:4px 7px; border-radius:9px; border:1.5px solid var(--line);
+  background:#fff; font-size:13px; font-weight:800; line-height:1.2; min-height:31px; color:var(--ink);
+}
+.stu-chip:hover{border-color:var(--teal); background:#f2fbf9;}
+.stu-chip .g{font-size:11px; font-weight:800;}
+.stu-chip .g-남{color:var(--blue);}
+.stu-chip .g-여{color:var(--pink);}
+.stu-chip .lv{font-size:10.5px; min-width:18px; padding:0 3px;}
+.stu-chip .lock{font-size:11px;}
+.stu-chip.selected{outline:3px solid #e0a13a; outline-offset:1px; background:var(--yellow);}
+.stu-chip.viol{border-color:var(--red); box-shadow:0 0 0 2px rgba(191,63,52,.25); background:var(--red-soft);}
+.stu-chip.selected.viol{background:#ffdcd5;}
+
+/* ===== Step 4 ===== */
+.s4-summary{font-size:14px; font-weight:700; background:var(--paper2); border:1px solid var(--line-soft); border-radius:12px; padding:9px 12px; margin-bottom:10px;}
+.export-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;}
+@media (max-width:980px){ .export-grid{grid-template-columns:1fr;} }
+.export-item{background:var(--paper2); border:1px solid var(--line-soft); border-radius:13px; padding:11px 12px;}
+.export-item h3{font-size:15px; font-weight:800; color:var(--teal-dark); margin-bottom:2px;}
+.security-card{background:#f2faf8; border-color:var(--teal-mid);}
+.sec-list{margin:4px 0 0; padding-left:20px; font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+.sec-list li{margin-bottom:4px;}
+
+/* ===== Toast & modal ===== */
+#toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(12px); background:#123c38; color:#fff; padding:10px 17px; border-radius:999px; font-weight:700; font-size:14px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:200; max-width:calc(100vw - 28px); text-align:center; box-shadow:0 8px 22px rgba(0,0,0,.25);}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.modal{position:fixed; inset:0; background:rgba(15,35,33,.58); display:flex; align-items:center; justify-content:center; padding:14px; z-index:150;}
+.modal-box{background:var(--paper); width:min(700px, 100%); max-height:90vh; border-radius:16px; padding:15px 16px; display:flex; flex-direction:column; gap:8px; box-shadow:0 18px 50px rgba(0,0,0,.3);}
+.modal-title{font-size:17px; font-weight:800; color:var(--teal-dark);}
+.modal-box textarea{min-height:240px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; line-height:1.5; flex:1 1 auto;}
+
+/* ===== Print ===== */
+#print-area{display:none;}
+@media print{
+  @page{size:A4 portrait; margin:12mm;}
+  html, body{background:#fff !important;}
+  body > *:not(#print-area){display:none !important;}
+  #print-area{display:block !important; color:#000; background:#fff; font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;}
+  #print-area h1{font-size:22pt; text-align:center; letter-spacing:4px; margin:0 0 2mm; font-weight:800;}
+  #print-area .print-sub{text-align:center; font-size:10.5pt; margin:0 0 5mm; font-weight:600;}
+  #print-area .print-class{border:2px solid #000; padding:4mm 5mm 5mm; margin-bottom:6mm; break-inside:avoid; page-break-inside:avoid; break-after:page; page-break-after:always;}
+  #print-area .print-class:last-of-type{break-after:auto; page-break-after:auto; margin-bottom:0;}
+  #print-area .print-class h2{display:flex; align-items:baseline; justify-content:space-between; gap:4mm; font-size:17pt; font-weight:800; border-bottom:2px solid #000; padding-bottom:2mm; margin:0 0 3mm;}
+  #print-area .print-class h2 span{font-size:10pt; font-weight:700; white-space:nowrap;}
+  #print-area .print-class table{width:100%; border-collapse:collapse; font-size:10.5pt;}
+  #print-area .print-class th, #print-area .print-class td{border:1px solid #000; padding:1.5mm 2mm; text-align:left;}
+  #print-area .print-class th{background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-weight:800;}
+  #print-area .print-class td.c, #print-area .print-class th.c{text-align:center;}
+  #print-area .print-foot{font-size:9.5pt; text-align:center; margin:3mm 0 0; font-weight:600;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>🏫 반편성 도우미</h1>
+      <small>선생님용 · 완전 오프라인</small>
+    </div>
+    <div class="sec-banner" id="sec-banner">🔒 외부 연결 안 됨 · 서버 저장 안 됨 · 내 PC 안에서만 작동</div>
+    <div class="persist-box" id="persist-box">
+      <label class="persist-label" for="persist-toggle">
+        <input type="checkbox" id="persist-toggle" class="persist-check">
+        <span>이 기기(브라우저)에 임시 저장</span>
+      </label>
+      <span id="persist-status" class="persist-status">꺼짐 · 탭을 닫으면 자료가 사라집니다</span>
+    </div>
+    <button id="btn-wipe" class="btn-wipe" title="메모리와 브라우저 저장소의 모든 자료를 즉시 지웁니다">🧹 전체 자료 즉시 삭제</button>
+  </div>
+</header>
+
+<nav class="steps" id="steps" aria-label="진행 단계">
+  <button class="tab active" data-tab="1" id="tab-1" aria-current="step"><span class="tab-t">1. 명단</span><span class="tab-badge" id="tab-badge-1"></span></button>
+  <button class="tab" data-tab="2" id="tab-2"><span class="tab-t">2. 조건</span><span class="tab-badge" id="tab-badge-2"></span></button>
+  <button class="tab" data-tab="3" id="tab-3"><span class="tab-t">3. 편성 결과</span><span class="tab-badge" id="tab-badge-3"></span></button>
+  <button class="tab" data-tab="4" id="tab-4"><span class="tab-t">4. 저장·인쇄</span><span class="tab-badge" id="tab-badge-4"></span></button>
+</nav>
+
+<main>
+  <!-- ========== STEP 1 ========== -->
+  <section id="step-1" class="panel active" data-tab="1">
+    <div id="sample-notice" class="sample-notice" hidden>
+      <div class="sample-text">⚠️ <b>가상 샘플 60명 · 3개 반</b> — 실제 학생 정보가 아닌 연습용 가상 명단입니다.</div>
+      <div class="sample-actions">
+        <button id="btn-clear-sample-input" class="btn warn small">🧹 샘플 비우고 새로 입력</button>
+        <button id="btn-clear-sample" class="btn small">샘플 비우기</button>
+      </div>
+    </div>
+    <div id="roster-stats" class="stats-row"></div>
+
+    <div class="card">
+      <h2 class="card-title">📋 엑셀 · 한글 · 메모 붙여넣기로 한 번에 등록</h2>
+      <p class="hint">엑셀에서 표를 복사해 그대로 붙여넣으세요. 칸 순서: <b>이름 | 성별(남/여) | 성적(상·중·하 또는 숫자 점수) | 이전반 | 태그(리더, 도움필요 …)</b><br>탭(엑셀)·쉼표·공백 모두 인식하고, 머리글 줄과 앞의 번호 칸은 알아서 건너뜁니다.</p>
+      <textarea id="paste-input" rows="5" spellcheck="false" placeholder="예)&#10;학생01	남	85	1반	리더&#10;학생02	여	72	2반	도움필요, 발표왕&#10;학생03	남	상	3반	"></textarea>
+      <div id="paste-preview" class="paste-preview">아직 붙여넣은 내용이 없습니다.</div>
+      <div class="btn-row">
+        <button id="btn-paste-add" class="btn primary" disabled>➕ 명단에 추가</button>
+        <button id="btn-paste-replace" class="btn" disabled>🔁 기존 명단 교체</button>
+        <button id="btn-paste-clear" class="btn ghost">지우기</button>
+        <label class="btn file-btn">📂 CSV 파일 불러오기<input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv" class="visually-hidden"></label>
+        <button id="btn-load-sample" class="btn ghost">샘플 60명(3반) 불러오기</button>
+      </div>
+      <p class="hint small">📂 CSV 파일은 이 컴퓨터 안에서만 읽습니다(UTF-8 / EUC-KR 자동 인식). CSV를 불러오면 기존 명단이 교체됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">✏️ 학생 한 명씩 추가</h2>
+      <div class="add-student-row">
+        <input id="add-name" type="text" placeholder="이름 (필수)" maxlength="30" autocomplete="off">
+        <select id="add-gender" aria-label="성별"><option value="">성별</option><option value="남">남</option><option value="여">여</option></select>
+        <input id="add-score" type="text" placeholder="성적 (85 또는 상)" maxlength="6" autocomplete="off">
+        <input id="add-prev" type="text" placeholder="이전반 (예: 1반)" maxlength="12" autocomplete="off">
+        <input id="add-tags" type="text" placeholder="태그 (쉼표로 구분)" maxlength="60" autocomplete="off">
+        <button id="btn-add-student" class="btn primary">➕ 추가</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="roster-head">
+        <h2 class="card-title" style="margin:0">👥 명단 <span id="roster-count" class="count-chip">0명</span></h2>
+        <div class="roster-tools">
+          <input id="roster-search" type="search" placeholder="🔎 이름 · 태그 · 이전반 검색" autocomplete="off" aria-label="명단 검색">
+          <select id="roster-gender-filter" aria-label="성별 필터"><option value="">성별 전체</option><option value="남">남</option><option value="여">여</option></select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="roster-table" id="roster-table">
+          <thead><tr><th>#</th><th>이름</th><th>성별</th><th>성적</th><th>이전반</th><th>태그</th><th>관리</th></tr></thead>
+          <tbody id="roster-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <span class="foot-hint">명단이 준비되면 다음 단계에서 조건을 설정해 주세요.</span>
+      <button id="btn-next-2" class="btn primary big">2. 조건 설정 →</button>
+    </div>
+  </section>
+
+  <!-- ========== STEP 2 ========== -->
+  <section id="step-2" class="panel" data-tab="2" hidden>
+    <div class="card">
+      <h2 class="card-title">🏫 반 구성</h2>
+      <div class="btn-row" style="margin-top:0; align-items:flex-end">
+        <label class="cname-item" style="font-size:13px">반 개수 (2~12)
+          <select id="class-count" style="width:110px; min-height:40px">
+            <option value="2">2반</option><option value="3">3반</option><option value="4">4반</option><option value="5">5반</option>
+            <option value="6">6반</option><option value="7">7반</option><option value="8">8반</option><option value="9">9반</option>
+            <option value="10">10반</option><option value="11">11반</option><option value="12">12반</option>
+          </select>
+        </label>
+        <span class="hint" style="margin-bottom:9px">반 이름은 아래에서 직접 바꿀 수 있습니다. (예: 1반 → 해반)</span>
+      </div>
+      <div id="class-names" class="class-name-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="card-sep">
+        <h2 class="card-title">🚫 같은 반 금지 (분리)</h2>
+        <p class="hint">서로 떨어뜨려야 할 짝을 넣어 주세요. (예: 떠드는 친구끼리)</p>
+        <div class="add-rule-row">
+          <div class="combo" id="combo-sepA">
+            <input type="text" class="combo-input" id="sepA-input" placeholder="학생 검색…" autocomplete="off" spellcheck="false" aria-label="분리 규칙 학생 1">
+            <input type="hidden" class="combo-value">
+            <div class="combo-list" hidden></div>
+          </div>
+          <span class="pair-x">↔</span>
+          <div class="combo" id="combo-sepB">
+            <input type="text" class="combo-input" id="sepB-input" placeholder="학생 검색…" autocomplete="off" spellcheck="false" aria-label="분리 규칙 학생 2">
+            <input type="hidden" class="combo-value">
+            <div class="combo-list" hidden></div>
+          </div>
+          <button id="btn-add-sep" class="btn primary">➕ 추가</button>
+        </div>
+        <ul id="sep-list" class="rule-list"></ul>
+      </div>
+
+      <div class="card" id="card-tog">
+        <h2 class="card-title">🤝 같은 반 필수 (묶음)</h2>
+        <p class="hint">꼭 같은 반이어야 하는 짝을 넣어 주세요. (3명 이상은 2개씩 이어서 넣으면 한 묶음이 됩니다)</p>
+        <div class="add-rule-row">
+          <div class="combo" id="combo-togA">
+            <input type="text" class="combo-input" id="togA-input" placeholder="학생 검색…" autocomplete="off" spellcheck="false" aria-label="묶음 규칙 학생 1">
+            <input type="hidden" class="combo-value">
+            <div class="combo-list" hidden></div>
+          </div>
+          <span class="pair-x">↔</span>
+          <div class="combo" id="combo-togB">
+            <input type="text" class="combo-input" id="togB-input" placeholder="학생 검색…" autocomplete="off" spellcheck="false" aria-label="묶음 규칙 학생 2">
+            <input type="hidden" class="combo-value">
+            <div class="combo-list" hidden></div>
+          </div>
+          <button id="btn-add-tog" class="btn primary">➕ 추가</button>
+        </div>
+        <ul id="tog-list" class="rule-list"></ul>
+      </div>
+    </div>
+
+    <div class="card" id="card-fixed">
+      <h2 class="card-title">🔒 특정 반 고정</h2>
+      <p class="hint">특정 학생을 원하는 반에 미리 고정합니다. (예: 통학·형제 관계)</p>
+      <div class="add-rule-row">
+        <div class="combo" id="combo-fix" style="flex:1 1 200px; max-width:320px">
+          <input type="text" class="combo-input" id="fix-input" placeholder="학생 검색…" autocomplete="off" spellcheck="false" aria-label="고정할 학생">
+          <input type="hidden" class="combo-value">
+          <div class="combo-list" hidden></div>
+        </div>
+        <span class="pair-x">→</span>
+        <select id="fix-class" aria-label="고정할 반" style="min-height:42px"></select>
+        <button id="btn-add-fixed" class="btn primary">➕ 고정</button>
+      </div>
+      <ul id="fixed-list" class="rule-list"></ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">⚖️ 균형 옵션 <span class="hint small" style="font-weight:600">(원하는 항목만 켜고 끌 수 있습니다)</span></h2>
+      <div id="options-list" class="options-grid">
+        <label class="opt-item"><input type="checkbox" id="opt-count" checked><span>인원 수 균형<small>반마다 학생 수를 비슷하게</small></span></label>
+        <label class="opt-item"><input type="checkbox" id="opt-gender" checked><span>남녀 성비 균형<small>반마다 남·여 비율을 고르게</small></span></label>
+        <label class="opt-item"><input type="checkbox" id="opt-score" checked><span>성적(상/중/하 · 점수 평균) 균형<small>등급 인원과 평균 점수를 고르게</small></span></label>
+        <label class="opt-item"><input type="checkbox" id="opt-prev" checked><span>이전 반 고르게 분산<small>같은 이전 반 학생이 한 반에 몰리지 않게</small></span></label>
+        <label class="opt-item"><input type="checkbox" id="opt-samename" checked><span>동명이인 분리<small>이름이 같은 학생은 다른 반으로</small></span></label>
+        <label class="opt-item"><input type="checkbox" id="opt-tags" checked><span>특성 태그(리더·도움필요 등) 고르게 분산<small>태그가 붙은 학생을 반마다 고르게</small></span></label>
+      </div>
+      <div id="rule-conflict-note" class="note ok">✅ 조건 충돌 없음</div>
+    </div>
+
+    <div class="step-footer">
+      <button id="btn-prev-1" class="btn ghost">← 1. 명단으로</button>
+      <button id="btn-run-from-2" class="btn primary big">✨ 자동 편성하고 3단계로 →</button>
+    </div>
+  </section>
+
+  <!-- ========== STEP 3 ========== -->
+  <section id="step-3" class="panel" data-tab="3" hidden>
+    <div class="s3-toolbar">
+      <div class="s3-actions">
+        <button id="btn-auto" class="btn primary">✨ 자동 편성</button>
+        <button id="btn-regen" class="btn">🔄 조건 맞춰 다시 편성</button>
+      </div>
+      <div id="s3-verdict-pill" class="verdict-pill">편성 전</div>
+      <div id="s3-history" class="history-strip" aria-label="편성 기록"></div>
+    </div>
+
+    <div id="s3-stale" class="note warn" hidden></div>
+    <div id="s3-conflict" class="conflict-panel" hidden></div>
+
+    <div id="s3-empty" class="empty-state">
+      <p>아직 편성 결과가 없습니다.<br>명단과 조건을 확인한 뒤 <b>자동 편성</b>을 눌러 주세요.</p>
+      <div class="checklist" id="s3-empty-checklist"></div>
+      <button id="btn-auto-empty" class="btn primary big">✨ 자동 편성 시작</button>
+    </div>
+
+    <div id="s3-result" hidden>
+      <div id="s3-verify" class="verify"></div>
+      <div class="card s3-card balance-card">
+        <div class="balance-head">
+          <h2 class="card-title">⚖️ 반별 균형 한눈에</h2>
+          <div id="s3-balance-sum" class="balance-sum"></div>
+        </div>
+        <div class="table-scroll">
+          <table class="balance-table" id="s3-balance-table">
+            <thead><tr><th>반</th><th>인원</th><th>남 · 여</th><th>성적 (상·중·하)</th><th>평균 점수</th><th>이전 반</th><th>태그</th></tr></thead>
+            <tbody id="s3-balance-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="s3-swapbar" class="swap-bar" hidden>
+        <span id="s3-swap-text"></span>
+        <select id="s3-move-class" aria-label="이동할 반"></select>
+        <button id="s3-move-btn" class="btn primary">이동</button>
+        <button id="s3-cancel-sel" class="btn">선택 취소</button>
+      </div>
+      <div id="s3-cards" class="class-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========== STEP 4 ========== -->
+  <section id="step-4" class="panel" data-tab="4" hidden>
+    <div class="card">
+      <h2 class="card-title">📥 저장 · 내보내기</h2>
+      <div id="s4-summary" class="s4-summary"></div>
+      <div class="export-grid">
+        <div class="export-item">
+          <h3>📊 엑셀용 CSV 저장</h3>
+          <p class="hint">UTF-8 BOM 포함 — 엑셀에서 한글이 깨지지 않습니다. 이 컴퓨터에만 저장됩니다.</p>
+          <div class="btn-row">
+            <button id="btn-csv-all" class="btn primary">📥 전체 CSV 저장 (명단+요약)</button>
+            <button id="btn-csv-list" class="btn">📥 반별 명단 CSV</button>
+            <button id="btn-csv-summary" class="btn">📥 요약표 CSV</button>
+          </div>
+        </div>
+        <div class="export-item">
+          <h3>📋 표 / 메모 복사</h3>
+          <p class="hint">반별 명단을 텍스트 표로 복사해 메모장·메신저에 붙여넣을 수 있습니다.</p>
+          <button id="btn-copy" class="btn">📋 표/메모 복사</button>
+        </div>
+        <div class="export-item">
+          <h3>🖨️ 반별 인쇄 / PDF</h3>
+          <p class="hint">A4 세로, 반마다 한 장씩 깔끔한 흑백 카드로 인쇄합니다. 인쇄 창에서 ‘PDF로 저장’을 고르면 PDF가 됩니다.</p>
+          <button id="btn-print" class="btn">🖨️ 반별 인쇄 / PDF</button>
+        </div>
+      </div>
+    </div>
+    <div class="card security-card">
+      <h2 class="card-title">🔐 안전하게 보관하기</h2>
+      <ul class="sec-list">
+        <li>이 앱은 <b>외부로 연결하지 않고 서버에도 저장하지 않습니다.</b> 와이파이를 꺼도 그대로 동작합니다.</li>
+        <li>‘이 기기(브라우저)에 임시 저장’을 켜지 않으면, 탭을 닫는 순간 입력한 명단이 사라집니다.</li>
+        <li>저장한 CSV·인쇄물에는 학생 이름이 들어 있으니, 공용 PC에서는 쓰고 난 뒤 꼭 지워 주세요.</li>
+        <li>공용 PC라면 다 쓰고 난 뒤 위쪽의 <b>🧹 전체 자료 즉시 삭제</b>를 눌러 주세요.</li>
+      </ul>
+    </div>
+    <div class="step-footer">
+      <button id="btn-prev-3" class="btn ghost">← 3. 편성 결과로</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="copy-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="copy-modal-title">
+  <div class="modal-box">
+    <h2 id="copy-modal-title" class="modal-title">📋 표/메모 복사</h2>
+    <p class="hint">브라우저가 자동 복사를 막았습니다. 아래 내용을 <b>전체 선택</b>한 뒤 <b>Ctrl+C</b>(휴대폰은 길게 눌러 복사)로 복사해 주세요.</p>
+    <textarea id="copy-text" readonly spellcheck="false"></textarea>
+    <div class="btn-row" style="justify-content:flex-end; margin-top:2px">
+      <button id="btn-copy-select" class="btn primary">전체 선택</button>
+      <button id="btn-copy-close" class="btn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-area" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   반편성 도우미 — 100% 오프라인 단일 파일 앱
+   · 외부 연결 없음 · 서버 저장 없음 (CSP default-src 'none')
+   · 모든 자료는 이 브라우저 메모리 안에서만 처리됩니다.
+   ============================================================ */
+const STORAGE_KEY = 'classAssignManager_offline_v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffleArr(arr, rng){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(rng() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function pad2(n){ return String(n).padStart(2, '0'); }
+function todayStamp(){ const d = new Date(); return `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}`; }
+function todayKor(){ const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; }
+
+let toastTimer = null;
+function toast(msg, ms){
+  const el = $('#toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2600);
+}
+
+/* ---------- 상태 ---------- */
+let idSeq = 0;
+function newId(){ idSeq++; return 's' + idSeq; }
+let state = null;
+let activeTab = 1;
+let editingId = null;
+let selectedSid = null;
+let rosterSearch = '';
+let rosterGender = '';
+let lastPasteRows = [];
+
+function defaultOptions(){ return { count:true, gender:true, score:true, prev:true, samename:true, tags:true }; }
+function freshState(){
+  return {
+    students: [],
+    classNames: ['1반', '2반', '3반'],
+    rules: { sep: [], tog: [], fixed: {} },
+    options: defaultOptions(),
+    persist: false,
+    history: [],
+    active: -1,
+    rulesDirty: false
+  };
+}
+
+function levelOf(st){
+  if(st.level === '상' || st.level === '중' || st.level === '하') return st.level;
+  if(st.score != null && isFinite(st.score)){
+    if(st.score >= 80) return '상';
+    if(st.score >= 60) return '중';
+    return '하';
+  }
+  return '';
+}
+function className(c){ return state.classNames[c] || ((c + 1) + '반'); }
+function tagClass(t){ if(t === '리더') return ' t-leader'; if(t === '도움필요') return ' t-help'; if(t === '발표왕') return ' t-talk'; return ''; }
+function tagChips(tags){
+  return (tags || []).map(t => `<span class="tag-chip${tagClass(t)}">${esc(t)}</span>`).join('');
+}
+
+/* ---------- 가상 샘플 명단 (60명 · 3개 반) ---------- */
+function makeSampleStudents(){
+  const rng = mulberry32(20261228);
+  const n = 60;
+  const genders = [];
+  for(let i = 0; i < n; i++) genders.push(i < 30 ? '남' : '여');
+  shuffleArr(genders, rng);
+  const scores = [];
+  for(let i = 0; i < 20; i++) scores.push(80 + Math.floor(rng() * 19)); // 상 80~98
+  for(let i = 0; i < 25; i++) scores.push(60 + Math.floor(rng() * 20)); // 중 60~79
+  for(let i = 0; i < 15; i++) scores.push(46 + Math.floor(rng() * 14)); // 하 46~59
+  shuffleArr(scores, rng);
+  const tagMap = {};
+  [1,8,14,22,29,36,43,49,55].forEach(i => { (tagMap[i] = tagMap[i] || []).push('리더'); });
+  [4,12,25,33,41,52].forEach(i => { (tagMap[i] = tagMap[i] || []).push('도움필요'); });
+  [6,17,30,46,57,58].forEach(i => { (tagMap[i] = tagMap[i] || []).push('발표왕'); });
+  const prevNames = ['1반', '2반', '3반'];
+  const out = [];
+  for(let i = 0; i < n; i++){
+    out.push({
+      id: newId(),
+      name: '학생' + pad2(i + 1),
+      gender: genders[i],
+      score: scores[i],
+      level: '',
+      prev: prevNames[i % 3],
+      tags: tagMap[i] ? tagMap[i].slice() : [],
+      sample: true
+    });
+  }
+  return out;
+}
+
+/* ---------- 붙여넣기 / CSV 분석 (관대한 파서) ---------- */
+function normalizeGender(v){
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if(!s) return '';
+  if(/^(남|남자|남학생|m|male|boy|man)$/.test(s) || s.startsWith('남')) return '남';
+  if(/^(여|여자|여학생|f|female|girl|woman)$/.test(s) || s.startsWith('여')) return '여';
+  return '';
+}
+function parseScoreCell(v){
+  let s = String(v == null ? '' : v).trim();
+  if(!s) return { score: null, level: '' };
+  s = s.replace(/점$/, '').replace(/%$/, '').trim();
+  if(/^(상|중|하)$/.test(s)) return { score: null, level: s };
+  if(/^-?\d+(\.\d+)?$/.test(s)){
+    const n = parseFloat(s);
+    if(isFinite(n) && n >= 0 && n <= 100) return { score: n, level: '' };
+  }
+  return { score: null, level: '' };
+}
+function parseTagsCell(v){
+  return String(v == null ? '' : v).split(/[\/;,·|]+|\s+/).map(t => t.trim()).filter(Boolean);
+}
+function splitCSVLine(line){
+  const out = []; let cur = ''; let inQ = false;
+  for(let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if(inQ){
+      if(ch === '"'){ if(line[i + 1] === '"'){ cur += '"'; i++; } else inQ = false; }
+      else cur += ch;
+    } else {
+      if(ch === '"' && cur.trim() === '') inQ = true;
+      else if(ch === ','){ out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+function rowFromCells(rawCells){
+  if(!rawCells) return null;
+  let cells = rawCells.map(c => String(c == null ? '' : c).trim());
+  while(cells.length && cells[cells.length - 1] === '') cells.pop();
+  if(!cells.length) return null;
+  const first = cells[0];
+  if(!first || first.startsWith('#')) return null;
+  const joined = cells.join(' ');
+  // 머리글 줄 건너뛰기
+  if(/(이름|성명|학생명)/.test(first) && /(성별|성적|이전|반|태그|비고|번호|학년)/.test(joined) && cells.length >= 2) return null;
+  if(/^(번호|연번|no\.?|seq)$/i.test(first) && cells.length >= 2) return null;
+  // 앞의 번호 칸(1, 2, 3...) 제거
+  if(cells.length >= 2 && /^\d{1,3}[.)]?$/.test(cells[0]) && !/^\d+(\.\d+)?$/.test(cells[1])) cells = cells.slice(1);
+  const name = cells[0].replace(/^["']+|["']+$/g, '').trim();
+  if(!name || /^\d+$/.test(name)) return null;
+  let gender = '', score = null, level = '', prev = '', tags = [];
+  let idx = 1;
+  if(idx < cells.length){
+    const g = normalizeGender(cells[idx]);
+    if(g){ gender = g; idx++; }
+    else if(cells[idx] === ''){ idx++; }
+  }
+  if(idx < cells.length){
+    const cell = cells[idx];
+    const ps = parseScoreCell(cell);
+    if(ps.score != null || ps.level){ score = ps.score; level = ps.level; idx++; }
+    else if(cell === ''){ idx++; }
+    else if(cells.length - idx === 1){ /* 성적 없이 이전반만 있는 경우 */ }
+    else { idx++; }
+  }
+  if(idx < cells.length){
+    const cell = cells[idx];
+    if(cell === '') idx++;
+    else if(cell.length <= 16 && !/[,;\/]/.test(cell)){ prev = cell; idx++; }
+  }
+  if(idx < cells.length) tags = parseTagsCell(cells.slice(idx).join(' '));
+  return { name, gender, score, level, prev, tags };
+}
+function parsePastedText(text){
+  const rows = [];
+  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  for(const rawLine of lines){
+    const line = rawLine.trim();
+    if(!line) continue;
+    let cells;
+    if(rawLine.includes('\t')) cells = rawLine.split('\t');
+    else if(rawLine.includes(',')) cells = splitCSVLine(rawLine);
+    else cells = line.split(/\s+/);
+    const row = rowFromCells(cells);
+    if(row) rows.push(row);
+  }
+  return rows;
+}
+function rowsToStudents(rows){
+  return rows.map(r => ({
+    id: newId(), name: r.name, gender: r.gender || '', score: r.score, level: r.level || '',
+    prev: r.prev || '', tags: (r.tags || []).slice(), sample: false
+  }));
+}
+
+/* ---------- 저장(선택) / 삭제 ---------- */
+function persistPayload(){
+  return {
+    v: 1, students: state.students, classNames: state.classNames, rules: state.rules,
+    options: state.options, history: state.history, active: state.active, rulesDirty: state.rulesDirty
+  };
+}
+function saveIfPersist(){
+  if(!state || !state.persist) return;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(persistPayload())); } catch(e){ /* 저장소를 못 쓰면 조용히 넘어감 */ }
+}
+function clearStored(){ try { localStorage.removeItem(STORAGE_KEY); } catch(e){} }
+function loadFromStorage(){
+  let raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch(e){ return null; }
+  if(!raw) return null;
+  try {
+    const d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.students) || !Array.isArray(d.classNames)) return null;
+    const st = freshState();
+    st.persist = true;
+    st.students = d.students.map(s => ({
+      id: String(s.id || newId()), name: String(s.name || ''),
+      gender: (s.gender === '남' || s.gender === '여') ? s.gender : '',
+      score: (typeof s.score === 'number' && isFinite(s.score)) ? s.score : null,
+      level: (s.level === '상' || s.level === '중' || s.level === '하') ? s.level : '',
+      prev: String(s.prev || ''), tags: Array.isArray(s.tags) ? s.tags.map(String).filter(Boolean) : [],
+      sample: !!s.sample
+    }));
+    st.students.forEach(s => { const m = /^s(\d+)$/.exec(s.id); if(m) idSeq = Math.max(idSeq, +m[1]); });
+    const K = Math.min(12, Math.max(2, d.classNames.length));
+    st.classNames = d.classNames.slice(0, K).map((x, i) => String(x || '').trim() || ((i + 1) + '반'));
+    st.options = Object.assign(defaultOptions(), d.options || {});
+    ['count','gender','score','prev','samename','tags'].forEach(k => { st.options[k] = !!st.options[k]; });
+    const ids = new Set(st.students.map(s => s.id));
+    const cleanPairs = arr => (Array.isArray(arr) ? arr : []).filter(r => r && ids.has(r.a) && ids.has(r.b) && r.a !== r.b).map(r => ({ a: r.a, b: r.b }));
+    st.rules = { sep: cleanPairs(d.rules && d.rules.sep), tog: cleanPairs(d.rules && d.rules.tog), fixed: {} };
+    const fx = (d.rules && d.rules.fixed) || {};
+    Object.keys(fx).forEach(id => {
+      const c = fx[id];
+      if(ids.has(id) && Number.isInteger(c) && c >= 0 && c < st.classNames.length) st.rules.fixed[id] = c;
+    });
+    st.history = [];
+    if(Array.isArray(d.history)){
+      d.history.forEach(h => {
+        if(h && Array.isArray(h.assign) && h.assign.length === st.students.length && h.assign.every(c => Number.isInteger(c) && c >= 0 && c < st.classNames.length)){
+          st.history.push({ assign: h.assign.slice(), sig: String(h.sig || ''), manual: !!h.manual });
+        }
+      });
+      st.history = st.history.slice(0, 5);
+    }
+    st.active = (Number.isInteger(d.active) && d.active >= 0 && d.active < st.history.length) ? d.active : (st.history.length ? 0 : -1);
+    st.rulesDirty = !!d.rulesDirty && st.active >= 0;
+    return st;
+  } catch(e){ return null; }
+}
+
+function invalidateAssignment(){
+  state.history = [];
+  state.active = -1;
+  state.rulesDirty = false;
+  selectedSid = null;
+}
+function pruneRules(){
+  const ids = new Set(state.students.map(s => s.id));
+  state.rules.sep = state.rules.sep.filter(r => ids.has(r.a) && ids.has(r.b) && r.a !== r.b);
+  state.rules.tog = state.rules.tog.filter(r => ids.has(r.a) && ids.has(r.b) && r.a !== r.b);
+  Object.keys(state.rules.fixed).forEach(id => {
+    if(!ids.has(id) || state.rules.fixed[id] < 0 || state.rules.fixed[id] >= state.classNames.length) delete state.rules.fixed[id];
+  });
+}
+
+/* ---------- 검색 가능한 학생 드롭다운 (콤보박스) ---------- */
+const combos = {};
+function comboLabel(s){
+  const parts = [];
+  if(s.gender) parts.push(s.gender);
+  if(s.prev) parts.push(s.prev);
+  const lv = levelOf(s); if(lv) parts.push(lv);
+  return s.name + (parts.length ? ` (${parts.join('·')})` : '');
+}
+function initCombo(key){
+  const root = document.getElementById('combo-' + key);
+  if(!root) return;
+  const input = root.querySelector('.combo-input');
+  const hidden = root.querySelector('.combo-value');
+  const list = root.querySelector('.combo-list');
+  let hoverIdx = -1;
+  function visibleOpts(){ return Array.from(list.querySelectorAll('.combo-opt')); }
+  function renderList(filter){
+    const q = String(filter || '').trim().toLowerCase();
+    const matches = [];
+    for(const s of state.students){
+      const hay = [s.name, s.prev, (s.tags || []).join(' ')].join(' ').toLowerCase();
+      if(!q || hay.includes(q)){ matches.push(s); if(matches.length >= 40) break; }
+    }
+    hoverIdx = -1;
+    if(!matches.length){
+      list.innerHTML = `<div class="combo-empty">${state.students.length ? '검색 결과가 없습니다' : '먼저 1단계에서 명단을 등록해 주세요'}</div>`;
+    } else {
+      list.innerHTML = matches.map(s => {
+        const meta = [s.gender, s.prev, levelOf(s)].filter(Boolean).join(' · ');
+        return `<button type="button" class="combo-opt" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><span>${esc(meta || '–')}</span></button>`;
+      }).join('');
+    }
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function hide(){ list.hidden = true; input.setAttribute('aria-expanded', 'false'); hoverIdx = -1; }
+  function choose(id){
+    const s = state.students.find(x => x.id === id);
+    if(!s) return;
+    hidden.value = s.id;
+    input.value = comboLabel(s);
+    input.classList.add('has-value');
+    hide();
+  }
+  function clear(){
+    hidden.value = ''; input.value = ''; input.classList.remove('has-value'); hide();
+  }
+  input.addEventListener('focus', () => renderList(''));
+  input.addEventListener('click', () => { if(list.hidden) renderList(input.classList.contains('has-value') ? '' : input.value); });
+  input.addEventListener('input', () => { hidden.value = ''; input.classList.remove('has-value'); renderList(input.value); });
+  input.addEventListener('keydown', (e) => {
+    const opts = visibleOpts();
+    if(e.key === 'ArrowDown' && opts.length){ e.preventDefault(); hoverIdx = Math.min(opts.length - 1, hoverIdx + 1); opts.forEach((o, i) => o.classList.toggle('hover', i === hoverIdx)); opts[hoverIdx].scrollIntoView({ block: 'nearest' }); }
+    else if(e.key === 'ArrowUp' && opts.length){ e.preventDefault(); hoverIdx = Math.max(0, hoverIdx - 1); opts.forEach((o, i) => o.classList.toggle('hover', i === hoverIdx)); opts[hoverIdx].scrollIntoView({ block: 'nearest' }); }
+    else if(e.key === 'Enter'){ e.preventDefault(); const pick = (hoverIdx >= 0 && opts[hoverIdx]) ? opts[hoverIdx] : opts[0]; if(pick) choose(pick.dataset.id); }
+    else if(e.key === 'Escape'){ hide(); }
+  });
+  list.addEventListener('mousedown', (e) => e.preventDefault());
+  list.addEventListener('click', (e) => {
+    const btn = e.target.closest('.combo-opt');
+    if(btn) choose(btn.dataset.id);
+  });
+  input.addEventListener('blur', () => { setTimeout(() => { if(document.activeElement !== input) hide(); }, 150); });
+  combos[key] = {
+    get: () => hidden.value || null,
+    clear,
+    refresh: () => {
+      if(hidden.value){
+        const s = state.students.find(x => x.id === hidden.value);
+        if(s){ input.value = comboLabel(s); input.classList.add('has-value'); }
+        else clear();
+      }
+    }
+  };
+}
+
+/* ---------- 1단계: 명단 등록 ---------- */
+function renderStep1(){
+  const hasSample = state.students.some(s => s.sample);
+  const notice = $('#sample-notice');
+  if(notice) notice.hidden = !hasSample;
+
+  const n = state.students.length;
+  let male = 0, female = 0, lv = { '상': 0, '중': 0, '하': 0 };
+  const prevSet = new Set(), tagSet = new Set();
+  let sampleCnt = 0, scoreCnt = 0, scoreSum = 0;
+  state.students.forEach(s => {
+    if(s.gender === '남') male++; else if(s.gender === '여') female++;
+    const l = levelOf(s); if(l) lv[l]++;
+    if((s.prev || '').trim()) prevSet.add(s.prev.trim());
+    (s.tags || []).forEach(t => tagSet.add(t));
+    if(s.sample) sampleCnt++;
+    if(s.score != null && isFinite(s.score)){ scoreCnt++; scoreSum += s.score; }
+  });
+  const stats = $('#roster-stats');
+  if(stats){
+    const pills = [];
+    pills.push(`<span class="stat-pill">전체 <b>${n}명</b></span>`);
+    if(n){
+      pills.push(`<span class="stat-pill">남 <b>${male}</b> · 여 <b>${female}</b></span>`);
+      pills.push(`<span class="stat-pill">상·중·하 <b>${lv['상']}·${lv['중']}·${lv['하']}</b></span>`);
+      if(scoreCnt) pills.push(`<span class="stat-pill">평균 점수 <b>${(scoreSum / scoreCnt).toFixed(1)}점</b></span>`);
+      pills.push(`<span class="stat-pill">이전 반 <b>${prevSet.size}개</b></span>`);
+      if(tagSet.size) pills.push(`<span class="stat-pill">태그 <b>${tagSet.size}종</b></span>`);
+    }
+    if(sampleCnt) pills.push(`<span class="stat-pill sample">가상 샘플 <b>${sampleCnt}명</b> · 3개 반</span>`);
+    if(!n) pills.push(`<span class="stat-pill">아직 명단이 비어 있습니다 — 위에 붙여넣거나 한 명씩 추가해 주세요</span>`);
+    stats.innerHTML = pills.join('');
+  }
+  renderRosterTable();
+  updatePastePreview();
+}
+
+function renderRosterTable(){
+  const tbody = $('#roster-tbody');
+  if(!tbody) return;
+  const q = rosterSearch.trim().toLowerCase();
+  const filtered = state.students.filter(s => {
+    if(rosterGender && s.gender !== rosterGender) return false;
+    if(!q) return true;
+    return [s.name, s.prev, (s.tags || []).join(' '), s.gender].join(' ').toLowerCase().includes(q);
+  });
+  const cnt = $('#roster-count');
+  if(cnt) cnt.textContent = (filtered.length === state.students.length) ? `${state.students.length}명` : `${filtered.length} / ${state.students.length}명`;
+  if(!state.students.length){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="7">명단이 비어 있습니다. 위에 엑셀 표를 붙여넣거나 ‘📂 CSV 파일 불러오기’로 한 번에 등록해 보세요.</td></tr>`;
+    return;
+  }
+  if(!filtered.length){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="7">검색 결과가 없습니다.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(s => {
+    const realIdx = state.students.indexOf(s);
+    if(editingId === s.id){
+      return `<tr data-sid="${esc(s.id)}" class="editing">
+        <td class="num">${realIdx + 1}</td>
+        <td><input type="text" class="e-name" value="${esc(s.name)}" maxlength="30" aria-label="이름"></td>
+        <td><select class="e-gender" aria-label="성별"><option value="">–</option><option value="남"${s.gender === '남' ? ' selected' : ''}>남</option><option value="여"${s.gender === '여' ? ' selected' : ''}>여</option></select></td>
+        <td><input type="text" class="e-score" value="${esc(s.score != null ? String(s.score) : (s.level || ''))}" maxlength="6" aria-label="성적"></td>
+        <td><input type="text" class="e-prev" value="${esc(s.prev || '')}" maxlength="12" aria-label="이전반"></td>
+        <td><input type="text" class="e-tags" value="${esc((s.tags || []).join(', '))}" maxlength="60" aria-label="태그"></td>
+        <td style="white-space:nowrap"><button class="btn primary small" data-act="save" data-sid="${esc(s.id)}">저장</button> <button class="btn small" data-act="cancel">취소</button></td>
+      </tr>`;
+    }
+    const l = levelOf(s);
+    const scoreHtml = (s.score != null || l)
+      ? `${s.score != null ? esc(s.score) + '점 ' : ''}${l ? `<span class="lv lv-${l}">${l}</span>` : ''}`
+      : '–';
+    return `<tr data-sid="${esc(s.id)}">
+      <td class="num">${realIdx + 1}</td>
+      <td class="name-cell">${esc(s.name)}${s.sample ? '<span class="badge sample">샘플</span>' : ''}</td>
+      <td>${s.gender ? `<span class="gender-${s.gender === '남' ? 'm' : 'f'}">${esc(s.gender)}</span>` : '<span style="color:var(--ink-soft)">–</span>'}</td>
+      <td>${scoreHtml}</td>
+      <td>${s.prev ? esc(s.prev) : '–'}</td>
+      <td>${(s.tags && s.tags.length) ? tagChips(s.tags) : '–'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn small" data-act="edit" data-sid="${esc(s.id)}" title="이 학생 정보 고치기">✏️ 수정</button>
+        <button class="btn small danger-soft" data-act="del" data-sid="${esc(s.id)}" title="이 학생 삭제">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updatePastePreview(){
+  const ta = $('#paste-input'), prev = $('#paste-preview');
+  if(!ta || !prev) return;
+  const addBtn = $('#btn-paste-add'), repBtn = $('#btn-paste-replace');
+  const text = ta.value;
+  const rows = parsePastedText(text);
+  lastPasteRows = rows;
+  if(addBtn) addBtn.disabled = !rows.length;
+  if(repBtn) repBtn.disabled = !rows.length;
+  if(!text.trim()){
+    prev.className = 'paste-preview';
+    prev.textContent = '아직 붙여넣은 내용이 없습니다.';
+    return;
+  }
+  if(!rows.length){
+    prev.className = 'paste-preview bad';
+    prev.textContent = '⚠️ 학생을 인식하지 못했습니다. 한 줄에 한 명씩 ‘이름 | 성별 | 성적 | 이전반 | 태그’ 순서로 붙여넣어 주세요.';
+    return;
+  }
+  prev.className = 'paste-preview ok';
+  const head = rows.slice(0, 4).map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.gender || '–')}</td><td>${esc(r.score != null ? r.score + '점' : (r.level || '–'))}</td><td>${esc(r.prev || '–')}</td><td>${esc((r.tags || []).join(', ') || '–')}</td></tr>`).join('');
+  prev.innerHTML = `✅ <b>${rows.length}명</b> 인식됨 — 아래 <b>명단에 추가</b>를 누르면 명단에 들어갑니다.${rows.length > 4 ? ' <span style="font-weight:600">(앞의 4명 미리보기)</span>' : ''}`
+    + `<table class="pv-table"><thead><tr><th>이름</th><th>성별</th><th>성적</th><th>이전반</th><th>태그</th></tr></thead><tbody>${head}</tbody></table>`;
+}
+
+function rosterChanged(msg){
+  pruneRules();
+  invalidateAssignment();
+  editingId = null;
+  renderAll();
+  saveIfPersist();
+  if(msg) toast(msg);
+}
+function saveEditRow(sid, tr){
+  const s = state.students.find(x => x.id === sid);
+  if(!s || !tr) return;
+  const nameEl = tr.querySelector('.e-name');
+  const name = nameEl.value.trim();
+  if(!name){ toast('이름은 비울 수 없습니다.'); nameEl.focus(); return; }
+  const ps = parseScoreCell(tr.querySelector('.e-score').value);
+  s.name = name;
+  s.gender = tr.querySelector('.e-gender').value;
+  s.score = ps.score;
+  s.level = ps.level;
+  s.prev = tr.querySelector('.e-prev').value.trim();
+  s.tags = parseTagsCell(tr.querySelector('.e-tags').value);
+  s.sample = false;
+  rosterChanged('학생 정보를 저장했습니다.');
+}
+function deleteStudent(sid){
+  const i = state.students.findIndex(s => s.id === sid);
+  if(i < 0) return;
+  const nm = state.students[i].name;
+  state.students.splice(i, 1);
+  if(editingId === sid) editingId = null;
+  if(selectedSid === sid) selectedSid = null;
+  rosterChanged(`「${nm}」 학생을 명단에서 삭제했습니다.`);
+}
+function addSingleStudent(){
+  const nameEl = $('#add-name');
+  const name = nameEl.value.trim();
+  if(!name){ toast('이름을 입력해 주세요.'); nameEl.focus(); return; }
+  const ps = parseScoreCell($('#add-score').value);
+  state.students.push({
+    id: newId(), name, gender: $('#add-gender').value, score: ps.score, level: ps.level,
+    prev: $('#add-prev').value.trim(), tags: parseTagsCell($('#add-tags').value), sample: false
+  });
+  nameEl.value = ''; $('#add-score').value = ''; $('#add-prev').value = ''; $('#add-tags').value = ''; $('#add-gender').value = '';
+  rosterChanged(`「${name}」 학생을 추가했습니다.`);
+  nameEl.focus();
+}
+function doPasteAdd(){
+  const rows = lastPasteRows.length ? lastPasteRows : parsePastedText($('#paste-input').value);
+  if(!rows.length){ toast('추가할 학생이 없습니다.'); return; }
+  state.students.push(...rowsToStudents(rows));
+  $('#paste-input').value = '';
+  updatePastePreview();
+  rosterChanged(`${rows.length}명을 명단에 추가했습니다. (총 ${state.students.length}명)`);
+}
+function doPasteReplace(){
+  const rows = lastPasteRows.length ? lastPasteRows : parsePastedText($('#paste-input').value);
+  if(!rows.length){ toast('교체할 학생이 없습니다.'); return; }
+  state.students = rowsToStudents(rows);
+  state.rules = { sep: [], tog: [], fixed: {} };
+  $('#paste-input').value = '';
+  updatePastePreview();
+  rosterChanged(`${rows.length}명으로 명단을 교체했습니다. (조건 규칙은 초기화)`);
+}
+function clearSample(focusPaste){
+  const cnt = state.students.filter(s => s.sample).length;
+  if(!cnt){ toast('비울 샘플이 없습니다.'); return; }
+  state.students = state.students.filter(s => !s.sample);
+  pruneRules();
+  invalidateAssignment();
+  editingId = null;
+  renderAll();
+  saveIfPersist();
+  if(focusPaste){ switchTab(1); const ta = $('#paste-input'); if(ta) ta.focus(); }
+  toast(`샘플 ${cnt}명을 비웠습니다. 실제 명단을 붙여넣거나 한 명씩 입력해 주세요.`);
+}
+function loadSample(){
+  const realCnt = state.students.filter(s => !s.sample).length;
+  if(realCnt > 0){ toast('이미 입력한 명단이 있어 샘플을 불러오지 않았습니다. 먼저 ‘🧹 전체 자료 즉시 삭제’로 비워 주세요.'); return; }
+  state.students = makeSampleStudents();
+  state.rules = { sep: [], tog: [], fixed: {} };
+  state.classNames = ['1반', '2반', '3반'];
+  state.options = defaultOptions();
+  invalidateAssignment();
+  editingId = null;
+  renderAll();
+  saveIfPersist();
+  toast('가상 샘플 60명(3개 반)을 불러왔습니다. 실제 학생 정보가 아닙니다.');
+}
+function wipeAll(){
+  clearStored();
+  state = freshState();
+  editingId = null; selectedSid = null; rosterSearch = ''; rosterGender = ''; lastPasteRows = [];
+  const ta = $('#paste-input'); if(ta) ta.value = '';
+  const rs = $('#roster-search'); if(rs) rs.value = '';
+  const rg = $('#roster-gender-filter'); if(rg) rg.value = '';
+  ['#add-name', '#add-score', '#add-prev', '#add-tags'].forEach(s => { const el = $(s); if(el) el.value = ''; });
+  const ag = $('#add-gender'); if(ag) ag.value = '';
+  Object.values(combos).forEach(c => c.clear());
+  renderAll();
+  if(activeTab !== 1) switchTab(1);
+  toast('전체 자료를 즉시 삭제했습니다 — 화면과 브라우저 저장소를 모두 비웠습니다.', 3200);
+}
+
+function renderPersistUI(){
+  const cb = $('#persist-toggle'), box = $('#persist-box'), st = $('#persist-status');
+  if(!cb) return;
+  cb.checked = !!state.persist;
+  if(box) box.classList.toggle('on', !!state.persist);
+  if(st) st.textContent = state.persist
+    ? '켜짐 · 이 브라우저에만 저장됩니다 (공용 PC는 끄세요)'
+    : '꺼짐 · 탭을 닫으면 자료가 사라집니다';
+}
+
+function switchTab(n){
+  activeTab = n;
+  for(let i = 1; i <= 4; i++){
+    const sec = $('#step-' + i), btn = $('#tab-' + i);
+    if(sec){ sec.hidden = (i !== n); sec.classList.toggle('active', i === n); }
+    if(btn){
+      btn.classList.toggle('active', i === n);
+      if(i === n) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+    }
+  }
+  if(n === 1) renderStep1();
+  else if(n === 2) renderStep2();
+  else if(n === 3) renderStep3();
+  else if(n === 4) renderStep4();
+  renderTabBadges();
+  window.scrollTo(0, 0);
+}
+function renderTabBadges(){
+  const b1 = $('#tab-badge-1');
+  if(b1) b1.textContent = state.students.length ? state.students.length + '명' : '';
+  const b2 = $('#tab-badge-2');
+  if(b2){
+    const n = state.rules.sep.length + state.rules.tog.length + Object.keys(state.rules.fixed).length;
+    b2.textContent = n ? n + '개' : '';
+  }
+  const b3 = $('#tab-badge-3');
+  if(b3){
+    b3.classList.remove('bad');
+    if(state.active >= 0 && state.history[state.active] && state.history[state.active].assign.length === state.students.length){
+      const chk = checkAssignment(state.history[state.active].assign);
+      const v = chk.violations.length;
+      b3.textContent = v ? '위반 ' + v : '위반 0';
+      if(v) b3.classList.add('bad');
+    } else b3.textContent = '';
+  }
+}
+/* ---------- 2단계: 조건 설정 ---------- */
+function studentById(id){ return state.students.find(s => s.id === id); }
+function studentMeta(id){
+  const s = studentById(id);
+  if(!s) return '';
+  return [s.gender, s.prev, levelOf(s)].filter(Boolean).join('·');
+}
+function renderStep2Structural(){
+  const sel = $('#class-count');
+  if(sel) sel.value = String(state.classNames.length);
+  const namesEl = $('#class-names');
+  if(namesEl){
+    namesEl.innerHTML = state.classNames.map((nm, i) =>
+      `<label class="cname-item">${i + 1}번째 반<input type="text" data-cidx="${i}" value="${esc(nm)}" maxlength="12" autocomplete="off" aria-label="${i + 1}번째 반 이름"></label>`
+    ).join('');
+  }
+  const fcs = $('#fix-class');
+  if(fcs){
+    const cur = fcs.value;
+    fcs.innerHTML = state.classNames.map((nm, i) => `<option value="${i}">${esc(nm)}</option>`).join('');
+    if(cur !== '' && +cur < state.classNames.length) fcs.value = cur;
+  }
+}
+function renderRuleLists(){
+  const sepList = $('#sep-list');
+  if(sepList){
+    sepList.innerHTML = state.rules.sep.length ? state.rules.sep.map((r, i) => {
+      const A = studentById(r.a), B = studentById(r.b);
+      return `<li class="rule-item"><span class="rule-txt">🚫 <b>${esc(A ? A.name : '?')}</b> <span class="rule-meta">${esc(studentMeta(r.a))}</span> ↔ <b>${esc(B ? B.name : '?')}</b> <span class="rule-meta">${esc(studentMeta(r.b))}</span></span><button class="rx-btn" data-del-sep="${i}" aria-label="분리 규칙 삭제" title="삭제">✕</button></li>`;
+    }).join('') : `<li class="empty-li">아직 ‘같은 반 금지’ 규칙이 없습니다.</li>`;
+  }
+  const togList = $('#tog-list');
+  if(togList){
+    togList.innerHTML = state.rules.tog.length ? state.rules.tog.map((r, i) => {
+      const A = studentById(r.a), B = studentById(r.b);
+      return `<li class="rule-item"><span class="rule-txt">🤝 <b>${esc(A ? A.name : '?')}</b> <span class="rule-meta">${esc(studentMeta(r.a))}</span> ↔ <b>${esc(B ? B.name : '?')}</b> <span class="rule-meta">${esc(studentMeta(r.b))}</span></span><button class="rx-btn" data-del-tog="${i}" aria-label="묶음 규칙 삭제" title="삭제">✕</button></li>`;
+    }).join('') : `<li class="empty-li">아직 ‘같은 반 필수’ 규칙이 없습니다.</li>`;
+  }
+  const fixedList = $('#fixed-list');
+  if(fixedList){
+    const ids = Object.keys(state.rules.fixed);
+    fixedList.innerHTML = ids.length ? ids.map(id => {
+      const s = studentById(id), c = state.rules.fixed[id];
+      return `<li class="rule-item"><span class="rule-txt">🔒 <b>${esc(s ? s.name : '?')}</b> <span class="rule-meta">${esc(studentMeta(id))}</span> → <b style="color:var(--teal-dark)">${esc(className(c))}</b></span><button class="rx-btn" data-del-fixed="${esc(id)}" aria-label="고정 규칙 삭제" title="삭제">✕</button></li>`;
+    }).join('') : `<li class="empty-li">아직 고정한 학생이 없습니다.</li>`;
+  }
+  const fcs = $('#fix-class');
+  if(fcs){ Array.from(fcs.options).forEach((o, i) => { if(i < state.classNames.length) o.textContent = className(i); }); }
+  const note = $('#rule-conflict-note');
+  if(note){
+    const P = buildProblem();
+    if(P.conflicts.length){
+      note.className = 'note bad';
+      note.innerHTML = `⚠️ <b>조건 충돌 ${P.conflicts.length}건</b> — 이대로는 자동 편성을 할 수 없습니다.<ul style="margin:6px 0 0; padding-left:18px; font-weight:600">${P.conflicts.map(c => `<li>${esc(c.text)}</li>`).join('')}</ul>`;
+    } else {
+      note.className = 'note ok';
+      note.textContent = '✅ 조건 충돌 없음';
+    }
+  }
+}
+function syncOptionCheckboxes(){
+  ['count', 'gender', 'score', 'prev', 'samename', 'tags'].forEach(k => { const el = $('#opt-' + k); if(el) el.checked = !!state.options[k]; });
+}
+function renderStep2(){
+  renderStep2Structural();
+  renderRuleLists();
+  syncOptionCheckboxes();
+  Object.values(combos).forEach(c => c.refresh());
+}
+function syncClassLabels(){
+  renderRuleLists();
+  renderStep3();
+  renderStep4();
+  renderTabBadges();
+}
+function onRulesChanged(msg){
+  state.rulesDirty = state.active >= 0;
+  renderStep2();
+  renderStep3();
+  renderStep4();
+  renderTabBadges();
+  saveIfPersist();
+  if(msg) toast(msg);
+}
+function renderAll(){
+  renderStep1();
+  renderStep2();
+  renderStep3();
+  renderStep4();
+  renderPersistUI();
+  renderTabBadges();
+}
+
+function addSepRule(){
+  const a = combos.sepA ? combos.sepA.get() : null;
+  const b = combos.sepB ? combos.sepB.get() : null;
+  if(!a || !b){ toast('두 학생을 모두 선택해 주세요.'); return; }
+  if(a === b){ toast('같은 학생은 선택할 수 없습니다. 서로 다른 두 학생을 골라 주세요.'); return; }
+  if(state.rules.sep.some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a))){ toast('이미 같은 분리 규칙이 있습니다.'); return; }
+  state.rules.sep.push({ a, b });
+  combos.sepA.clear(); combos.sepB.clear();
+  onRulesChanged('🚫 같은 반 금지(분리) 규칙을 추가했습니다.');
+}
+function addTogRule(){
+  const a = combos.togA ? combos.togA.get() : null;
+  const b = combos.togB ? combos.togB.get() : null;
+  if(!a || !b){ toast('두 학생을 모두 선택해 주세요.'); return; }
+  if(a === b){ toast('같은 학생은 선택할 수 없습니다. 서로 다른 두 학생을 골라 주세요.'); return; }
+  if(state.rules.tog.some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a))){ toast('이미 같은 묶음 규칙이 있습니다.'); return; }
+  state.rules.tog.push({ a, b });
+  combos.togA.clear(); combos.togB.clear();
+  onRulesChanged('🤝 같은 반 필수(묶음) 규칙을 추가했습니다.');
+}
+function addFixedRule(){
+  const id = combos.fix ? combos.fix.get() : null;
+  if(!id){ toast('고정할 학생을 선택해 주세요.'); return; }
+  const c = parseInt($('#fix-class').value, 10);
+  if(!(c >= 0 && c < state.classNames.length)) return;
+  const existed = state.rules.fixed[id] != null;
+  const changed = existed && state.rules.fixed[id] !== c;
+  state.rules.fixed[id] = c;
+  const nm = studentById(id) ? studentById(id).name : '';
+  combos.fix.clear();
+  onRulesChanged(changed ? `🔒 ${nm}의 고정 반을 ${className(c)}(으)로 바꿨습니다.` : `🔒 ${nm}을(를) ${className(c)}에 고정했습니다.`);
+}
+function onClassCountChange(){
+  const sel = $('#class-count');
+  const newK = Math.max(2, Math.min(12, parseInt(sel.value, 10) || 3));
+  const oldK = state.classNames.length;
+  if(newK === oldK) return;
+  let removedFixed = 0;
+  if(newK < oldK){
+    state.classNames = state.classNames.slice(0, newK);
+    Object.keys(state.rules.fixed).forEach(id => { if(state.rules.fixed[id] >= newK){ delete state.rules.fixed[id]; removedFixed++; } });
+  } else {
+    for(let i = oldK; i < newK; i++){
+      let nm = `${i + 1}반`, n = 1;
+      while(state.classNames.includes(nm)){ n++; nm = `${i + 1}반(${n})`; }
+      state.classNames.push(nm);
+    }
+  }
+  invalidateAssignment();
+  renderAll();
+  saveIfPersist();
+  toast(`반 개수를 ${newK}개로 바꿨습니다.` + (removedFixed ? ` (반이 줄어 고정 규칙 ${removedFixed}개 삭제)` : '') + ' 편성을 다시 해 주세요.');
+}
+function onClassNameInput(e){
+  const inp = e.target.closest('input[data-cidx]');
+  if(!inp) return;
+  const i = +inp.dataset.cidx;
+  const v = inp.value.trim().slice(0, 12);
+  state.classNames[i] = v || `${i + 1}반`;
+  syncClassLabels();
+  saveIfPersist();
+}
+function onClassNameFocusOut(e){
+  const inp = e.target.closest('input[data-cidx]');
+  if(!inp) return;
+  const i = +inp.dataset.cidx;
+  if(!inp.value.trim()){
+    state.classNames[i] = `${i + 1}반`;
+    inp.value = state.classNames[i];
+    syncClassLabels();
+    saveIfPersist();
+  }
+}
+function onOptionChange(e){
+  const cb = e.target;
+  if(!cb || !cb.id || cb.id.indexOf('opt-') !== 0) return;
+  const key = cb.id.slice(4);
+  if(!(key in state.options)) return;
+  state.options[key] = !!cb.checked;
+  onRulesChanged(state.active >= 0 ? '균형 옵션을 바꿨습니다. ‘🔄 조건 맞춰 다시 편성’을 누르면 반영됩니다.' : null);
+}
+
+/* ---------- 편성 문제 만들기 + 조건 충돌 검사 ---------- */
+function buildProblem(){
+  const students = state.students;
+  const n = students.length;
+  const k = state.classNames.length;
+  const idxById = new Map();
+  students.forEach((s, i) => idxById.set(s.id, i));
+  const parent = new Array(n);
+  for(let i = 0; i < n; i++) parent[i] = i;
+  const find = (x) => { while(parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  const union = (a, b) => { a = find(a); b = find(b); if(a !== b) parent[b] = a; };
+  (state.rules.tog || []).forEach(r => { const a = idxById.get(r.a), b = idxById.get(r.b); if(a != null && b != null) union(a, b); });
+
+  const rootToUnit = new Map();
+  const unitOf = new Int32Array(n);
+  const units = [];
+  for(let i = 0; i < n; i++){
+    const r = find(i);
+    let u = rootToUnit.get(r);
+    if(u === undefined){ u = units.length; rootToUnit.set(r, u); units.push({ members: [] }); }
+    units[u].members.push(i);
+    unitOf[i] = u;
+  }
+  const m = units.length;
+
+  const prevCats = [], prevIndex = new Map();
+  const tagCats = [], tagIndex = new Map();
+  students.forEach(s => {
+    const p = (s.prev || '').trim();
+    if(p && !prevIndex.has(p)){ prevIndex.set(p, prevCats.length); prevCats.push(p); }
+    (s.tags || []).forEach(t => {
+      const tt = String(t).trim();
+      if(tt && !tagIndex.has(tt)){ tagIndex.set(tt, tagCats.length); tagCats.push(tt); }
+    });
+  });
+  const Pc = prevCats.length, Tc = tagCats.length;
+
+  const unitSize = new Int32Array(m), unitMale = new Int32Array(m), unitFemale = new Int32Array(m);
+  const unitScoreSum = new Float64Array(m), unitScoreCount = new Int32Array(m);
+  const unitLvl = Array.from({ length: m }, () => new Float64Array(3));
+  const unitPrev = Array.from({ length: m }, () => new Float64Array(Pc));
+  const unitTag = Array.from({ length: m }, () => new Float64Array(Tc));
+  const fixedStudent = new Int32Array(n).fill(-1);
+  Object.keys(state.rules.fixed || {}).forEach(id => {
+    const i = idxById.get(id), c = state.rules.fixed[id];
+    if(i != null && Number.isInteger(c) && c >= 0 && c < k) fixedStudent[i] = c;
+  });
+
+  const conflicts = [];
+  const conflictSeen = new Set();
+  const pushConflict = (type, text) => { if(!conflictSeen.has(text)){ conflictSeen.add(text); conflicts.push({ type, text }); } };
+
+  for(let i = 0; i < n; i++){
+    const s = students[i], u = unitOf[i];
+    unitSize[u]++;
+    if(s.gender === '남') unitMale[u]++; else if(s.gender === '여') unitFemale[u]++;
+    if(s.score != null && isFinite(s.score)){ unitScoreSum[u] += s.score; unitScoreCount[u]++; }
+    const lv = levelOf(s);
+    if(lv === '상') unitLvl[u][0]++; else if(lv === '중') unitLvl[u][1]++; else if(lv === '하') unitLvl[u][2]++;
+    const p = (s.prev || '').trim(); if(p) unitPrev[u][prevIndex.get(p)]++;
+    (s.tags || []).forEach(t => { const tt = String(t).trim(); if(tt) unitTag[u][tagIndex.get(tt)]++; });
+  }
+
+  const fixedUnit = new Int32Array(m).fill(-1);
+  for(let u = 0; u < m; u++){
+    let fc = -1, who = '';
+    for(const i of units[u].members){
+      if(fixedStudent[i] >= 0){
+        if(fc < 0){ fc = fixedStudent[i]; who = students[i].name; }
+        else if(fc !== fixedStudent[i]){
+          pushConflict('fixed-fixed', `🔒 고정 반 충돌 — 같은 반 필수(묶음)로 묶인 「${who}」은 ${state.classNames[fc]} 고정, 「${students[i].name}」은 ${state.classNames[fixedStudent[i]]} 고정입니다.`);
+        }
+      }
+    }
+    fixedUnit[u] = fc;
+  }
+
+  const edges = [];
+  const edgeSeen = new Set();
+  const addEdge = (u, v) => {
+    const a = Math.min(u, v), b = Math.max(u, v), key = a + '-' + b;
+    if(edgeSeen.has(key)) return;
+    edgeSeen.add(key); edges.push([a, b]);
+  };
+  (state.rules.sep || []).forEach(r => {
+    const a = idxById.get(r.a), b = idxById.get(r.b);
+    if(a == null || b == null) return;
+    const u = unitOf[a], v = unitOf[b];
+    if(u === v) pushConflict('sep-tog', `🚫↔🤝 충돌 — 「${students[a].name}」와 「${students[b].name}」에게 ‘같은 반 금지(분리)’와 ‘같은 반 필수(묶음)’가 동시에 적용되어 있습니다.`);
+    else addEdge(u, v);
+  });
+  if(state.options.samename){
+    const byName = new Map();
+    students.forEach((s, i) => { const nm = (s.name || '').trim(); if(!nm) return; if(!byName.has(nm)) byName.set(nm, []); byName.get(nm).push(i); });
+    byName.forEach((arr, nm) => {
+      if(arr.length < 2) return;
+      for(let x = 0; x < arr.length; x++) for(let y = x + 1; y < arr.length; y++){
+        const u = unitOf[arr[x]], v = unitOf[arr[y]];
+        if(u === v) pushConflict('name-tog', `👯↔🤝 충돌 — 동명이인 「${nm}」 ${arr.length}명이 ‘같은 반 필수(묶음)’로 묶여 있어 다른 반으로 분리할 수 없습니다.`);
+        else addEdge(u, v);
+      }
+    });
+  }
+  edges.forEach(([u, v]) => {
+    if(fixedUnit[u] >= 0 && fixedUnit[u] === fixedUnit[v]){
+      const na = units[u].members.map(i => students[i].name).join('·');
+      const nb = units[v].members.map(i => students[i].name).join('·');
+      pushConflict('sep-fixed', `🚫↔🔒 충돌 — 「${na}」와 「${nb}」는 ‘같은 반 금지’인데 둘 다 ${state.classNames[fixedUnit[u]]}에 고정되어 있습니다.`);
+    }
+  });
+
+  let totalMale = 0, totalFemale = 0, totalScoreSum = 0, totalScoreCount = 0;
+  const totalLvl = [0, 0, 0];
+  const totalPrev = new Float64Array(Pc), totalTag = new Float64Array(Tc);
+  for(let u = 0; u < m; u++){
+    totalMale += unitMale[u]; totalFemale += unitFemale[u];
+    totalScoreSum += unitScoreSum[u]; totalScoreCount += unitScoreCount[u];
+    totalLvl[0] += unitLvl[u][0]; totalLvl[1] += unitLvl[u][1]; totalLvl[2] += unitLvl[u][2];
+    for(let p = 0; p < Pc; p++) totalPrev[p] += unitPrev[u][p];
+    for(let t = 0; t < Tc; t++) totalTag[t] += unitTag[u][t];
+  }
+
+  return {
+    n, k, m, units, unitOf, idxById,
+    fixedStudent, fixedUnit,
+    unitSize, unitMale, unitFemale, unitScoreSum, unitScoreCount, unitLvl, unitPrev, unitTag,
+    prevCats, tagCats, totalPrev, totalTag,
+    edges, conflicts,
+    totalLvl, totalScoreCount, totalScoreSum,
+    tSize: n / k, tMale: totalMale / k, tFemale: totalFemale / k,
+    tAvg: totalScoreCount ? totalScoreSum / totalScoreCount : 0,
+    options: Object.assign({}, state.options)
+  };
+}
+
+/* ---------- 빠른 편성 풀이 (무작위 재시작 탐색 + 담금질 + 단일 교환 이웃 탐색) ---------- */
+let _evHard = 0, _evSoft = 0;
+function makeEvaluator(P){
+  const k = P.k, m = P.m;
+  const size = new Float64Array(k), male = new Float64Array(k), female = new Float64Array(k);
+  const sc = new Float64Array(k), scc = new Float64Array(k);
+  const lvl = [new Float64Array(k), new Float64Array(k), new Float64Array(k)];
+  const prev = Array.from({ length: P.prevCats.length }, () => new Float64Array(k));
+  const tag = Array.from({ length: P.tagCats.length }, () => new Float64Array(k));
+  const o = P.options;
+  return function evalUC(uc){
+    size.fill(0); male.fill(0); female.fill(0); sc.fill(0); scc.fill(0);
+    lvl[0].fill(0); lvl[1].fill(0); lvl[2].fill(0);
+    for(let p = 0; p < prev.length; p++) prev[p].fill(0);
+    for(let t = 0; t < tag.length; t++) tag[t].fill(0);
+    for(let u = 0; u < m; u++){
+      const c = uc[u];
+      if(c < 0) continue;
+      size[c] += P.unitSize[u]; male[c] += P.unitMale[u]; female[c] += P.unitFemale[u];
+      sc[c] += P.unitScoreSum[u]; scc[c] += P.unitScoreCount[u];
+      lvl[0][c] += P.unitLvl[u][0]; lvl[1][c] += P.unitLvl[u][1]; lvl[2][c] += P.unitLvl[u][2];
+      for(let p = 0; p < prev.length; p++) prev[p][c] += P.unitPrev[u][p];
+      for(let t = 0; t < tag.length; t++) tag[t][c] += P.unitTag[u][t];
+    }
+    let hard = 0;
+    for(let e = 0; e < P.edges.length; e++){
+      const a = uc[P.edges[e][0]], b = uc[P.edges[e][1]];
+      if(a >= 0 && a === b) hard++;
+    }
+    let soft = 0;
+    for(let c = 0; c < k; c++){
+      if(o.count){ const d = size[c] - P.tSize; soft += 30 * d * d; }
+      if(o.gender){
+        let d = male[c] - P.tMale; soft += 12 * d * d;
+        d = female[c] - P.tFemale; soft += 12 * d * d;
+      }
+      if(o.score){
+        for(let l = 0; l < 3; l++){ const d = lvl[l][c] - P.totalLvl[l] / k; soft += 8 * d * d; }
+        if(scc[c] > 0 && P.totalScoreCount > 0){ const d = sc[c] / scc[c] - P.tAvg; soft += 1.2 * d * d; }
+      }
+      if(o.prev){ for(let p = 0; p < prev.length; p++){ const d = prev[p][c] - P.totalPrev[p] / k; soft += 6 * d * d; } }
+      if(o.tags){ for(let t = 0; t < tag.length; t++){ const d = tag[t][c] - P.totalTag[t] / k; soft += 5 * d * d; } }
+    }
+    _evHard = hard; _evSoft = soft;
+    return hard * 1000000 + soft;
+  };
+}
+function sigFromUC(P, uc){
+  let s = '';
+  for(let i = 0; i < P.n; i++) s += String.fromCharCode(65 + uc[P.unitOf[i]]);
+  return s;
+}
+function sigOfAssign(assign){
+  let s = '';
+  for(let i = 0; i < assign.length; i++) s += String.fromCharCode(65 + assign[i]);
+  return s;
+}
+function makeRng(){
+  const seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
+  return mulberry32(seed);
+}
+function solve(P, opts){
+  opts = opts || {};
+  const forbidden = opts.forbidden || new Set();
+  const currentSig = opts.currentSig || '';
+  const rng = makeRng();
+  const k = P.k, m = P.m;
+  const evalUC = makeEvaluator(P);
+  const unfixed = [];
+  for(let u = 0; u < m; u++) if(P.fixedUnit[u] < 0) unfixed.push(u);
+
+  const R = (m <= 120) ? 16 : 10;
+  const iters = Math.max(350, Math.round(900 * 60 / Math.max(60, m)));
+  const T0 = 45, T1 = 0.4;
+  const cands = [];
+  for(let r = 0; r < R; r++){
+    const uc = new Int32Array(m).fill(-1);
+    for(let u = 0; u < m; u++) if(P.fixedUnit[u] >= 0) uc[u] = P.fixedUnit[u];
+    const order = unfixed.slice();
+    shuffleArr(order, rng);
+    order.sort((a, b) => P.unitSize[b] - P.unitSize[a]);
+    for(const u of order){
+      let bestV = Infinity; const ties = [];
+      for(let c = 0; c < k; c++){
+        uc[u] = c;
+        const v = evalUC(uc);
+        if(v < bestV - 1e-9){ bestV = v; ties.length = 0; ties.push(c); }
+        else if(Math.abs(v - bestV) <= 1e-9) ties.push(c);
+      }
+      uc[u] = ties[Math.floor(rng() * ties.length)];
+    }
+    let cur = evalUC(uc);
+    let curHard = _evHard, curSoft = _evSoft;
+    let bestUC = uc.slice(), bestScore = cur, bestHard = curHard, bestSoft = curSoft;
+    if(unfixed.length > 0){
+      for(let it = 0; it < iters; it++){
+        const T = T0 * Math.pow(T1 / T0, it / iters);
+        const u = unfixed[Math.floor(rng() * unfixed.length)];
+        const c1 = uc[u];
+        if(rng() < 0.55){
+          let c2 = Math.floor(rng() * k);
+          if(c2 === c1) c2 = (c2 + 1) % k;
+          uc[u] = c2;
+          const v = evalUC(uc);
+          const delta = v - cur;
+          if(delta <= 0 || rng() < Math.exp(-delta / T)){
+            cur = v; curHard = _evHard; curSoft = _evSoft;
+            if(cur < bestScore - 1e-9){ bestScore = cur; bestUC = uc.slice(); bestHard = curHard; bestSoft = curSoft; }
+          } else uc[u] = c1;
+        } else {
+          const v2 = unfixed[Math.floor(rng() * unfixed.length)];
+          const c2 = uc[v2];
+          if(c2 === c1) continue;
+          uc[u] = c2; uc[v2] = c1;
+          const v = evalUC(uc);
+          const delta = v - cur;
+          if(delta <= 0 || rng() < Math.exp(-delta / T)){
+            cur = v; curHard = _evHard; curSoft = _evSoft;
+            if(cur < bestScore - 1e-9){ bestScore = cur; bestUC = uc.slice(); bestHard = curHard; bestSoft = curSoft; }
+          } else { uc[u] = c1; uc[v2] = c2; }
+        }
+      }
+    }
+    cands.push({ uc: bestUC, hard: bestHard, soft: bestSoft, sig: sigFromUC(P, bestUC) });
+  }
+
+  let minHard = Infinity;
+  for(const c of cands) if(c.hard < minHard) minHard = c.hard;
+  const pool = cands.filter(c => c.hard === minHard);
+  let bestCand = pool[0];
+  for(const c of pool) if(c.soft < bestCand.soft) bestCand = c;
+
+  // 최적해의 "한 번 교환/이동" 이웃도 후보로 추가 → 가능하면 다른 편성도 비슷한 균형으로
+  const seen = new Set(pool.map(c => c.sig));
+  const neighbors = [];
+  const base = bestCand.uc.slice();
+  const tryCand = () => {
+    evalUC(base);
+    if(_evHard !== minHard) return;
+    const sig = sigFromUC(P, base);
+    if(seen.has(sig)) return;
+    seen.add(sig);
+    neighbors.push({ uc: base.slice(), hard: _evHard, soft: _evSoft, sig });
+  };
+  let tried = 0;
+  const MAXN = 2500;
+  for(let u = 0; u < m && tried < MAXN; u++){
+    if(P.fixedUnit[u] >= 0) continue;
+    const c0 = base[u];
+    for(let c = 0; c < k && tried < MAXN; c++){
+      if(c === c0) continue;
+      base[u] = c; tried++; tryCand(); base[u] = c0;
+    }
+  }
+  for(let a = 0; a < unfixed.length && tried < MAXN; a++){
+    for(let b = a + 1; b < unfixed.length && tried < MAXN; b++){
+      const u = unfixed[a], v = unfixed[b];
+      if(base[u] === base[v]) continue;
+      const cu = base[u], cv = base[v];
+      base[u] = cv; base[v] = cu; tried++; tryCand(); base[u] = cu; base[v] = cv;
+    }
+  }
+
+  const all = pool.concat(neighbors);
+  let pick = null;
+  const notForbidden = all.filter(c => !forbidden.has(c.sig));
+  if(notForbidden.length){
+    pick = notForbidden[0];
+    for(const c of notForbidden) if(c.soft < pick.soft) pick = c;
+  } else {
+    const diff = all.filter(c => c.sig !== currentSig);
+    const list = diff.length ? diff : all;
+    pick = list[0];
+    for(const c of list) if(c.soft < pick.soft) pick = c;
+  }
+  return pick;
+}
+
+/* ---------- 필수 조건 위반 검사 ---------- */
+function checkAssignment(assign){
+  const students = state.students;
+  const k = state.classNames.length;
+  const violations = [];
+  const violateIdx = new Set();
+  const counts = { fixed: 0, tog: 0, sep: 0, name: 0, dupStudents: 0 };
+  if(!assign || assign.length !== students.length) return { violations, violateIdx, counts };
+  const idx = new Map();
+  students.forEach((s, i) => idx.set(s.id, i));
+  Object.keys(state.rules.fixed || {}).forEach(id => {
+    const i = idx.get(id), want = state.rules.fixed[id];
+    if(i == null || !(want >= 0 && want < k)) return;
+    counts.fixed++;
+    if(assign[i] !== want){
+      violations.push({ type: 'fixed', text: `🔒 고정 위반 — 「${students[i].name}」은(는) ${className(want)} 고정인데 ${className(assign[i])}에 있습니다.`, ids: [i] });
+      violateIdx.add(i);
+    }
+  });
+  (state.rules.tog || []).forEach(r => {
+    const a = idx.get(r.a), b = idx.get(r.b);
+    if(a == null || b == null) return;
+    counts.tog++;
+    if(assign[a] !== assign[b]){
+      violations.push({ type: 'tog', text: `🤝 묶음 위반 — 「${students[a].name}」와 「${students[b].name}」가 서로 다른 반(${className(assign[a])} / ${className(assign[b])})에 있습니다.`, ids: [a, b] });
+      violateIdx.add(a); violateIdx.add(b);
+    }
+  });
+  (state.rules.sep || []).forEach(r => {
+    const a = idx.get(r.a), b = idx.get(r.b);
+    if(a == null || b == null) return;
+    counts.sep++;
+    if(assign[a] === assign[b]){
+      violations.push({ type: 'sep', text: `🚫 분리 위반 — 「${students[a].name}」와 「${students[b].name}」가 둘 다 ${className(assign[a])}에 있습니다.`, ids: [a, b] });
+      violateIdx.add(a); violateIdx.add(b);
+    }
+  });
+  if(state.options.samename){
+    const byName = new Map();
+    students.forEach((s, i) => { const nm = (s.name || '').trim(); if(!nm) return; if(!byName.has(nm)) byName.set(nm, []); byName.get(nm).push(i); });
+    byName.forEach((arr, nm) => {
+      if(arr.length < 2) return;
+      counts.name += arr.length;
+      counts.dupStudents += arr.length;
+      const byClass = new Map();
+      arr.forEach(i => { const c = assign[i]; if(!byClass.has(c)) byClass.set(c, []); byClass.get(c).push(i); });
+      byClass.forEach((ids, c) => {
+        if(ids.length > 1){
+          violations.push({ type: 'name', text: `👯 동명이인 위반 — 같은 이름 「${nm}」 ${ids.length}명이 ${className(c)}에 함께 있습니다.`, ids });
+          ids.forEach(i => violateIdx.add(i));
+        }
+      });
+    });
+  }
+  return { violations, violateIdx, counts };
+}
+
+function computeStats(assign){
+  const k = state.classNames.length;
+  const classes = Array.from({ length: k }, (_, c) => ({ c, members: [], male: 0, female: 0, lvl: [0, 0, 0], scoreSum: 0, scoreCount: 0, avg: null, prev: {}, tags: {} }));
+  state.students.forEach((s, i) => {
+    const c = assign[i]; const o = classes[c];
+    if(!o) return;
+    o.members.push(i);
+    if(s.gender === '남') o.male++; else if(s.gender === '여') o.female++;
+    const lv = levelOf(s);
+    if(lv === '상') o.lvl[0]++; else if(lv === '중') o.lvl[1]++; else if(lv === '하') o.lvl[2]++;
+    if(s.score != null && isFinite(s.score)){ o.scoreSum += s.score; o.scoreCount++; }
+    const p = (s.prev || '').trim(); if(p) o.prev[p] = (o.prev[p] || 0) + 1;
+    (s.tags || []).forEach(t => { const tt = String(t).trim(); if(tt) o.tags[tt] = (o.tags[tt] || 0) + 1; });
+  });
+  classes.forEach(o => { o.avg = o.scoreCount ? o.scoreSum / o.scoreCount : null; });
+  const prevCats = [], tagCats = [];
+  state.students.forEach(s => {
+    const p = (s.prev || '').trim(); if(p && !prevCats.includes(p)) prevCats.push(p);
+    (s.tags || []).forEach(t => { const tt = String(t).trim(); if(tt && !tagCats.includes(tt)) tagCats.push(tt); });
+  });
+  return { classes, prevCats, tagCats };
+}
+
+/* ---------- 자동 편성 실행 ---------- */
+function generateAssignment(){
+  if(!state.students.length){ toast('먼저 1단계에서 명단을 등록해 주세요.'); switchTab(1); return null; }
+  const P = buildProblem();
+  if(P.conflicts.length){
+    switchTab(3);
+    renderStep3();
+    toast(`조건 충돌 ${P.conflicts.length}건 — 빨간 안내를 확인하고 조건을 고쳐 주세요.`, 3200);
+    return null;
+  }
+  const now = () => (window.performance && performance.now) ? performance.now() : Date.now();
+  const t0 = now();
+  const forbidden = new Set(state.history.map(h => h.sig));
+  const currentSig = (state.active >= 0 && state.history[state.active]) ? state.history[state.active].sig : '';
+  const res = solve(P, { forbidden, currentSig });
+  const assign = new Array(P.n);
+  for(let i = 0; i < P.n; i++) assign[i] = res.uc[P.unitOf[i]];
+  const entry = { assign, sig: sigOfAssign(assign), manual: false };
+  state.history.unshift(entry);
+  if(state.history.length > 5) state.history.pop();
+  state.active = 0;
+  state.rulesDirty = false;
+  selectedSid = null;
+  const ms = Math.round(now() - t0);
+  renderAll();
+  saveIfPersist();
+  const chk = checkAssignment(assign);
+  if(chk.violations.length === 0) toast(`✨ 편성 완료 — 필수 조건 위반 0건 (${ms}ms)`);
+  else toast(`편성했지만 필수 조건 위반 ${chk.violations.length}건이 남았습니다. 조건을 확인해 주세요.`, 3200);
+  return entry;
+}
+/* ---------- 3단계: 편성 결과 ---------- */
+function renderStep3(){
+  const histEl = $('#s3-history');
+  if(histEl){
+    if(!state.history.length){
+      histEl.innerHTML = '<span class="hist-empty">편성 기록 없음</span>';
+    } else {
+      histEl.innerHTML = '편성 기록: ' + state.history.map((h, i) =>
+        `<button class="hist-btn ${i === state.active ? 'active' : ''}" data-hidx="${i}" title="안 ${i + 1} 편성${h.manual ? ' (수동 조정됨)' : ''}">안 ${i + 1}${h.manual ? ' ✎' : ''}</button>`
+      ).join('');
+    }
+  }
+  const hasAssign = state.active >= 0 && state.history[state.active] && state.history[state.active].assign.length === state.students.length;
+  const P = buildProblem();
+  const conflicts = P.conflicts;
+
+  const cPane = $('#s3-conflict');
+  if(cPane){
+    if(conflicts.length){
+      cPane.hidden = false;
+      cPane.innerHTML = `<h3>⚠️ 조건 충돌 ${conflicts.length}건 — 이대로는 자동 편성을 할 수 없습니다</h3>
+        <ul>${conflicts.map(c => `<li>${esc(c.text)}</li>`).join('')}</ul>
+        <div>겹치는 조건을 지우거나 고친 뒤 다시 편성해 주세요. <button type="button" class="btn small" id="btn-goto-2-from-conflict">2. 조건으로 가서 고치기</button></div>`;
+    } else {
+      cPane.hidden = true;
+      cPane.innerHTML = '';
+    }
+  }
+
+  const stale = $('#s3-stale');
+  if(stale) stale.hidden = !(hasAssign && state.rulesDirty);
+
+  const pill = $('#s3-verdict-pill');
+  if(pill){
+    pill.classList.remove('ok', 'bad');
+    if(conflicts.length){ pill.textContent = `⚠️ 조건 충돌 ${conflicts.length}건`; pill.classList.add('bad'); }
+    else if(!hasAssign){ pill.textContent = '편성 전'; }
+    else {
+      const chk = checkAssignment(state.history[state.active].assign);
+      const v = chk.violations.length;
+      pill.textContent = v ? `⚠️ 필수 조건 위반 ${v}건` : '✅ 필수 조건 위반 0건';
+      if(v) pill.classList.add('bad'); else pill.classList.add('ok');
+    }
+  }
+
+  const emptyEl = $('#s3-empty'), resultEl = $('#s3-result');
+  const cl = $('#s3-empty-checklist');
+  if(cl){
+    const onOpt = Object.values(state.options).filter(Boolean).length;
+    cl.innerHTML = [
+      `학생 <b>${state.students.length}명</b>`,
+      `반 <b>${state.classNames.length}개</b>`,
+      `분리 <b>${state.rules.sep.length}</b>`,
+      `묶음 <b>${state.rules.tog.length}</b>`,
+      `고정 <b>${Object.keys(state.rules.fixed).length}</b>`,
+      `균형 옵션 <b>${onOpt}/6</b>`
+    ].map(t => `<span class="stat-pill">${t}</span>`).join('');
+  }
+
+  if(!hasAssign){
+    if(resultEl) resultEl.hidden = true;
+    if(emptyEl) emptyEl.hidden = conflicts.length > 0;
+    return;
+  }
+  if(emptyEl) emptyEl.hidden = true;
+  if(resultEl) resultEl.hidden = false;
+  renderStep3Result(state.history[state.active].assign);
+}
+
+function renderStep3Result(assign){
+  const chk = checkAssignment(assign);
+  const verify = $('#s3-verify');
+  if(verify){
+    const c = chk.counts;
+    const parts = [];
+    if(c.fixed) parts.push(`고정 ${c.fixed}건`);
+    if(c.tog) parts.push(`묶음 ${c.tog}건`);
+    if(c.sep) parts.push(`분리 ${c.sep}건`);
+    if(c.dupStudents) parts.push(`동명이인 ${c.dupStudents}명 분리`);
+    const detail = parts.length
+      ? (chk.violations.length ? `설정한 필수 조건(${parts.join(' · ')}) 중 ${chk.violations.length}건이 어겼습니다.` : `${parts.join(' · ')} — 모든 필수 조건을 지켰습니다.`)
+      : '설정된 필수 조건은 없고, 균형 옵션만 적용한 편성입니다.';
+    if(chk.violations.length === 0){
+      verify.className = 'verify';
+      verify.innerHTML = `<span class="v-big">✅ 필수 조건 위반 0건</span><span class="v-detail">${esc(detail)}</span>`;
+    } else {
+      verify.className = 'verify bad';
+      verify.innerHTML = `<span class="v-big">⚠️ 필수 조건 위반 ${chk.violations.length}건</span><span class="v-detail">${esc(detail)}</span><ul>${chk.violations.map(v => `<li>${esc(v.text)}</li>`).join('')}</ul>`;
+    }
+  }
+
+  const st = computeStats(assign);
+  renderBalanceTable(st);
+
+  const bar = $('#s3-swapbar');
+  if(bar){
+    if(selectedSid && state.students.some(s => s.id === selectedSid)){
+      bar.hidden = false;
+      const i = state.students.findIndex(s => s.id === selectedSid);
+      const s = state.students[i];
+      const curC = assign[i];
+      const txt = $('#s3-swap-text');
+      if(txt) txt.innerHTML = `<b>${esc(s.name)}</b> (${esc(className(curC))}) 선택됨 — 다른 반 학생을 누르면 <b>1:1 자리 바꿈</b>`;
+      const selEl = $('#s3-move-class');
+      if(selEl){
+        selEl.innerHTML = state.classNames.map((nm, c) => `<option value="${c}"${c === curC ? ' disabled' : ''}>${esc(nm)}${c === curC ? ' (현재)' : ''}</option>`).join('');
+        const firstOther = state.classNames.findIndex((_, c) => c !== curC);
+        if(firstOther >= 0) selEl.value = String(firstOther);
+      }
+    } else bar.hidden = true;
+  }
+
+  const cards = $('#s3-cards');
+  if(cards){
+    cards.innerHTML = st.classes.map(o => {
+      const chips = o.members.length ? o.members.map(i => {
+        const s = state.students[i];
+        const lv = levelOf(s);
+        const isFixed = state.rules.fixed[s.id] != null;
+        const cls = ['stu-chip'];
+        if(selectedSid === s.id) cls.push('selected');
+        if(chk.violateIdx.has(i)) cls.push('viol');
+        const title = [s.name, s.gender, lv ? `등급 ${lv}` : '', s.score != null ? `${s.score}점` : '', s.prev ? `이전 ${s.prev}` : '', (s.tags || []).length ? `태그 ${s.tags.join(', ')}` : ''].filter(Boolean).join(' · ');
+        return `<button type="button" class="${cls.join(' ')}" data-sid="${esc(s.id)}" title="${esc(title)}">${isFixed ? '<span class="lock" aria-label="고정">🔒</span>' : ''}<span class="chip-name">${esc(s.name)}</span>${s.gender ? `<span class="g g-${s.gender}">${esc(s.gender)}</span>` : ''}${lv ? `<span class="lv lv-${lv}">${lv}</span>` : ''}</button>`;
+      }).join('') : '<span class="chips-empty">아직 배정된 학생이 없습니다.</span>';
+      return `<article class="class-card" data-cidx="${o.c}">
+        <header><h3>${esc(className(o.c))}</h3><span class="cc-count">${o.members.length}명 · 남 ${o.male} · 여 ${o.female}${o.avg != null ? ` · 평균 ${o.avg.toFixed(1)}점` : ''}</span></header>
+        <div class="chips">${chips}</div>
+      </article>`;
+    }).join('');
+  }
+  renderPrintArea(assign, chk, st);
+}
+
+function renderBalanceTable(st){
+  const tbody = $('#s3-balance-tbody');
+  if(!tbody) return;
+  const k = st.classes.length;
+  const sizes = st.classes.map(o => o.members.length);
+  const maxSize = Math.max(1, ...sizes);
+  const totM = st.classes.reduce((a, o) => a + o.male, 0);
+  const totF = st.classes.reduce((a, o) => a + o.female, 0);
+  tbody.innerHTML = st.classes.map(o => {
+    const n = o.members.length;
+    const sizeW = Math.min(100, Math.round(n / maxSize * 100));
+    const totalG = o.male + o.female || 1;
+    const mW = Math.round(o.male / totalG * 100), fW = 100 - mW;
+    const lvTot = o.lvl[0] + o.lvl[1] + o.lvl[2] || 1;
+    const s0 = Math.round(o.lvl[0] / lvTot * 100), s1 = Math.round(o.lvl[1] / lvTot * 100), s2 = Math.max(0, 100 - s0 - s1);
+    const avgW = o.avg != null ? Math.max(0, Math.min(100, Math.round(o.avg))) : 0;
+    const prevChips = st.prevCats.length ? st.prevCats.map(p => `<span class="mini-chip">${esc(p)} ${o.prev[p] || 0}</span>`).join('') : '–';
+    const tagChips = st.tagCats.length ? st.tagCats.map(t => `<span class="mini-chip">${esc(t)} ${o.tags[t] || 0}</span>`).join('') : '–';
+    return `<tr>
+      <td><span class="cls-pill">${esc(className(o.c))}</span></td>
+      <td><div class="cell-main">${n}명</div><div class="bar-track"><span style="width:${sizeW}%"></span></div></td>
+      <td><div class="split-bar"><span class="m" style="width:${mW}%"></span><span class="f" style="width:${fW}%"></span></div><div class="cell-sub">남 ${o.male} · 여 ${o.female}</div></td>
+      <td><div class="seg-bar"><span class="s0" style="width:${s0}%"></span><span class="s1" style="width:${s1}%"></span><span class="s2" style="width:${s2}%"></span></div><div class="cell-sub">상 ${o.lvl[0]} · 중 ${o.lvl[1]} · 하 ${o.lvl[2]}</div></td>
+      <td><div class="cell-main">${o.avg != null ? o.avg.toFixed(1) + '점' : '–'}</div><div class="bar-track amber"><span style="width:${avgW}%"></span></div></td>
+      <td>${prevChips}</td>
+      <td>${tagChips}</td>
+    </tr>`;
+  }).join('');
+  const sumEl = $('#s3-balance-sum');
+  if(sumEl){
+    const sizeDiff = Math.max(...sizes) - Math.min(...sizes);
+    const gDevs = [];
+    st.classes.forEach(o => { gDevs.push(Math.abs(o.male - totM / k)); gDevs.push(Math.abs(o.female - totF / k)); });
+    const gDev = gDevs.length ? Math.max(...gDevs) : 0;
+    const avgs = st.classes.filter(o => o.avg != null).map(o => o.avg);
+    const avgDiff = avgs.length > 1 ? (Math.max(...avgs) - Math.min(...avgs)) : 0;
+    const parts = [`인원 편차 ${sizeDiff}명`];
+    if(state.options.gender) parts.push(`남녀 최대 차 ${Math.round(gDev * 10) / 10}명`);
+    if(avgs.length > 1) parts.push(`평균 점수 차 ${avgDiff.toFixed(1)}점`);
+    sumEl.textContent = parts.join(' · ');
+  }
+}
+
+function onChipClick(sid){
+  if(state.active < 0) return;
+  const entry = state.history[state.active];
+  if(!entry) return;
+  const assign = entry.assign;
+  const i = state.students.findIndex(s => s.id === sid);
+  if(i < 0 || assign.length !== state.students.length) return;
+  if(selectedSid == null){ selectedSid = sid; renderStep3(); return; }
+  if(selectedSid === sid){ selectedSid = null; renderStep3(); return; }
+  const j = state.students.findIndex(s => s.id === selectedSid);
+  if(j < 0){ selectedSid = sid; renderStep3(); return; }
+  const a = state.students[i], b = state.students[j];
+  const ci = assign[i], cj = assign[j];
+  if(ci === cj){ selectedSid = sid; renderStep3(); return; }
+  assign[i] = cj; assign[j] = ci;
+  entry.sig = sigOfAssign(assign);
+  entry.manual = true;
+  selectedSid = null;
+  renderStep3();
+  renderStep4();
+  renderTabBadges();
+  saveIfPersist();
+  toast(`${b.name} ↔ ${a.name} 자리 바꿈 (${className(cj)} ↔ ${className(ci)})`);
+}
+
+function doMoveSelected(){
+  const selEl = $('#s3-move-class');
+  if(!selectedSid || !selEl || state.active < 0) return;
+  const entry = state.history[state.active];
+  if(!entry) return;
+  const i = state.students.findIndex(s => s.id === selectedSid);
+  if(i < 0) return;
+  const c = parseInt(selEl.value, 10);
+  const oldC = entry.assign[i];
+  if(c === oldC || !(c >= 0 && c < state.classNames.length)) return;
+  entry.assign[i] = c;
+  entry.sig = sigOfAssign(entry.assign);
+  entry.manual = true;
+  const nm = state.students[i].name;
+  selectedSid = null;
+  renderStep3();
+  renderStep4();
+  renderTabBadges();
+  saveIfPersist();
+  toast(`${nm}을(를) ${className(c)}(으)로 이동했습니다 (${className(oldC)} → ${className(c)})`);
+}
+
+function onHistoryClick(i){
+  if(i < 0 || i >= state.history.length) return;
+  state.active = i;
+  selectedSid = null;
+  renderStep3();
+  renderStep4();
+  renderTabBadges();
+  saveIfPersist();
+  toast(`안 ${i + 1} 편성으로 돌아왔습니다.`);
+}
+
+/* ---------- 4단계: 저장 · 내보내기 ---------- */
+function getCurrentAssign(){
+  if(state.active < 0) return null;
+  const entry = state.history[state.active];
+  if(!entry || entry.assign.length !== state.students.length) return null;
+  return entry.assign;
+}
+function renderStep4(){
+  const assign = getCurrentAssign();
+  const sumEl = $('#s4-summary');
+  if(sumEl){
+    if(!assign){
+      sumEl.innerHTML = '⚠️ 아직 편성 결과가 없습니다. <b>3. 편성 결과</b>에서 <b>✨ 자동 편성</b>을 먼저 실행해 주세요.';
+    } else {
+      const chk = checkAssignment(assign);
+      const v = chk.violations.length;
+      sumEl.innerHTML = `현재 편성: <b>${state.classNames.length}개 반 · ${state.students.length}명</b> · ${v ? `<span style="color:var(--red)">필수 조건 위반 ${v}건</span>` : '<span style="color:var(--green)">필수 조건 위반 0건</span>'}${state.history[state.active].manual ? ' · 수동 조정됨' : ''}`;
+    }
+  }
+  ['#btn-csv-all', '#btn-csv-list', '#btn-csv-summary', '#btn-copy', '#btn-print'].forEach(s => {
+    const b = $(s); if(b) b.disabled = !assign;
+  });
+}
+
+function csvCell(v){
+  const s = String(v == null ? '' : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function csvRow(arr){ return arr.map(csvCell).join(','); }
+function buildListRows(assign){
+  const rows = [['반', '번호', '이름', '성별', '성적', '등급', '이전반', '태그']];
+  state.classNames.forEach((nm, c) => {
+    let no = 0;
+    state.students.forEach((s, i) => {
+      if(assign[i] !== c) return;
+      no++;
+      rows.push([nm, no, s.name, s.gender || '', s.score != null ? s.score : '', levelOf(s), s.prev || '', (s.tags || []).join(' / ')]);
+    });
+  });
+  return rows;
+}
+function buildSummaryRows(assign){
+  const st = computeStats(assign);
+  const rows = [['반', '인원', '남', '여', '상', '중', '하', '평균점수', '이전반 분포', '태그 분포']];
+  st.classes.forEach(o => {
+    const prevTxt = st.prevCats.map(p => `${p} ${o.prev[p] || 0}`).join(' · ');
+    const tagTxt = st.tagCats.map(t => `${t} ${o.tags[t] || 0}`).join(' · ');
+    rows.push([className(o.c), o.members.length, o.male, o.female, o.lvl[0], o.lvl[1], o.lvl[2], o.avg != null ? o.avg.toFixed(1) : '', prevTxt, tagTxt]);
+  });
+  const tot = st.classes.reduce((a, o) => ({
+    n: a.n + o.members.length, m: a.m + o.male, f: a.f + o.female,
+    s0: a.s0 + o.lvl[0], s1: a.s1 + o.lvl[1], s2: a.s2 + o.lvl[2],
+    sum: a.sum + o.scoreSum, cnt: a.cnt + o.scoreCount
+  }), { n: 0, m: 0, f: 0, s0: 0, s1: 0, s2: 0, sum: 0, cnt: 0 });
+  rows.push(['전체', tot.n, tot.m, tot.f, tot.s0, tot.s1, tot.s2, tot.cnt ? (tot.sum / tot.cnt).toFixed(1) : '', '', '']);
+  return rows;
+}
+function buildCsv(kind){
+  const assign = getCurrentAssign();
+  if(!assign) return null;
+  const BOM = '\uFEFF';
+  const listTxt = buildListRows(assign).map(csvRow).join('\r\n');
+  const sumTxt = buildSummaryRows(assign).map(csvRow).join('\r\n');
+  if(kind === 'list') return BOM + listTxt + '\r\n';
+  if(kind === 'summary') return BOM + sumTxt + '\r\n';
+  const chk = checkAssignment(assign);
+  return BOM + [
+    '[반 편성 결과]',
+    ['생성일', todayKor(), '반 수', state.classNames.length, '학생 수', state.students.length].map(csvCell).join(','),
+    ['필수 조건 위반', chk.violations.length].map(csvCell).join(','),
+    '', '== 반별 명단 ==', listTxt, '', '', '== 반 편성 요약 ==', sumTxt, ''
+  ].join('\r\n');
+}
+function downloadText(filename, text, mime){
+  const blob = new Blob([text], { type: mime || 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch(e){} }, 4000);
+}
+function doDownloadCsv(kind){
+  const csv = buildCsv(kind);
+  if(csv == null){ toast('먼저 3단계에서 자동 편성을 실행해 주세요.'); return; }
+  const names = { all: '반편성_전체', list: '반편성_반별명단', summary: '반편성_요약' };
+  const fn = `${names[kind] || '반편성'}_${todayStamp()}.csv`;
+  downloadText(fn, csv, 'text/csv;charset=utf-8');
+  toast(`📥 ${fn} 저장을 시작했습니다. (UTF-8 BOM — 엑셀에서 바로 열림)`);
+}
+
+function buildCopyText(){
+  const assign = getCurrentAssign();
+  if(!assign) return '';
+  const st = computeStats(assign);
+  const lines = [];
+  lines.push(`[반 편성 결과 — ${todayKor()}]`);
+  lines.push(`총 ${state.students.length}명 · ${state.classNames.length}개 반`);
+  st.classes.forEach(o => {
+    lines.push('');
+    lines.push(`■ ${className(o.c)} (${o.members.length}명 · 남 ${o.male} · 여 ${o.female}${o.avg != null ? ` · 평균 ${o.avg.toFixed(1)}점` : ''})`);
+    o.members.forEach((i, no) => {
+      const s = state.students[i];
+      const meta = [s.gender, levelOf(s), s.prev ? `이전 ${s.prev}` : '', (s.tags || []).join(', ')].filter(Boolean).join(' · ');
+      lines.push(`${String(no + 1).padStart(2, ' ')}. ${s.name}${meta ? ' (' + meta + ')' : ''}`);
+    });
+  });
+  return lines.join('\n');
+}
+async function doCopy(){
+  const text = buildCopyText();
+  if(!text){ toast('먼저 3단계에서 자동 편성을 실행해 주세요.'); return; }
+  let ok = false;
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; }
+  } catch(e){ ok = false; }
+  if(!ok){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      ok = !!(document.execCommand && document.execCommand('copy'));
+      ta.remove();
+    } catch(e){ ok = false; }
+  }
+  if(ok){ toast('📋 표를 클립보드에 복사했습니다.'); return; }
+  openCopyModal(text);
+}
+function openCopyModal(text){
+  const modal = $('#copy-modal'), ta = $('#copy-text');
+  if(!modal || !ta) return;
+  ta.value = text;
+  modal.hidden = false;
+  setTimeout(() => { try { ta.focus(); ta.select(); } catch(e){} }, 30);
+}
+function closeCopyModal(){ const m = $('#copy-modal'); if(m) m.hidden = true; }
+
+function renderPrintArea(assign, chk, st){
+  const pa = $('#print-area');
+  if(!pa) return;
+  st = st || computeStats(assign);
+  chk = chk || checkAssignment(assign);
+  const html = [];
+  html.push('<h1>반 편성 결과</h1>');
+  html.push(`<p class="print-sub">${esc(todayKor())} · ${state.classNames.length}개 반 · ${state.students.length}명 · 필수 조건 위반 ${chk.violations.length}건${state.history[state.active] && state.history[state.active].manual ? ' · 수동 조정됨' : ''}</p>`);
+  st.classes.forEach(o => {
+    const rows = o.members.map((i, no) => {
+      const s = state.students[i];
+      const lv = levelOf(s);
+      const sc = s.score != null ? `${s.score}점${lv ? ` (${lv})` : ''}` : (lv || '–');
+      return `<tr><td class="c">${no + 1}</td><td><b>${esc(s.name)}</b></td><td class="c">${esc(s.gender || '–')}</td><td class="c">${esc(sc)}</td><td class="c">${esc(s.prev || '–')}</td><td>${esc((s.tags || []).join(', ') || '–')}</td></tr>`;
+    }).join('');
+    html.push(`<section class="print-class">
+      <h2>${esc(className(o.c))} <span>${o.members.length}명 · 남 ${o.male} · 여 ${o.female}${o.avg != null ? ` · 평균 ${o.avg.toFixed(1)}점` : ''}</span></h2>
+      <table><thead><tr><th class="c" style="width:11mm">번호</th><th>이름</th><th class="c" style="width:14mm">성별</th><th class="c" style="width:24mm">성적</th><th class="c" style="width:20mm">이전반</th><th>태그</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="6" class="c">배정된 학생이 없습니다.</td></tr>'}</tbody></table>
+    </section>`);
+  });
+  html.push('<p class="print-foot">🏫 반편성 도우미 — 100% 오프라인 · 내 PC 안에서만 처리</p>');
+  pa.innerHTML = html.join('');
+}
+function doPrint(){
+  const assign = getCurrentAssign();
+  if(!assign){ toast('먼저 3단계에서 자동 편성을 실행해 주세요.'); return; }
+  const chk = checkAssignment(assign), st = computeStats(assign);
+  renderPrintArea(assign, chk, st);
+  setTimeout(() => { try { window.print(); } catch(e){} }, 40);
+}
+
+/* ---------- 파일 불러오기 ---------- */
+async function onFileChange(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  try {
+    const buf = await file.arrayBuffer();
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch(err1){
+      try { text = new TextDecoder('euc-kr').decode(buf); }
+      catch(err2){ text = new TextDecoder('utf-8').decode(buf); }
+    }
+    text = text.replace(/^\uFEFF/, '');
+    const rows = parsePastedText(text);
+    if(!rows.length){ toast('CSV 파일에서 학생을 찾지 못했습니다.'); return; }
+    state.students = rowsToStudents(rows);
+    state.rules = { sep: [], tog: [], fixed: {} };
+    invalidateAssignment();
+    editingId = null;
+    renderAll();
+    saveIfPersist();
+    toast(`${file.name} — ${rows.length}명을 불러와 명단을 교체했습니다.`);
+  } catch(err){
+    toast('파일을 읽지 못했습니다. CSV 파일인지 확인해 주세요.');
+  } finally {
+    e.target.value = '';
+  }
+}
+
+/* ---------- 이벤트 연결 & 시작 ---------- */
+function bindEvents(){
+  $$('#steps .tab').forEach(btn => btn.addEventListener('click', () => switchTab(+btn.dataset.tab)));
+
+  $('#persist-toggle').addEventListener('change', (e) => {
+    state.persist = !!e.target.checked;
+    if(state.persist){
+      saveIfPersist();
+      toast('임시 저장을 켰습니다 — 이 브라우저에만 저장되고 외부로 나가지 않습니다.');
+    } else {
+      clearStored();
+      toast('임시 저장을 껐습니다 — 이 브라우저에 저장된 자료도 지웠습니다.');
+    }
+    renderPersistUI();
+  });
+  $('#btn-wipe').addEventListener('click', wipeAll);
+
+  // 1단계
+  $('#paste-input').addEventListener('input', updatePastePreview);
+  $('#btn-paste-add').addEventListener('click', doPasteAdd);
+  $('#btn-paste-replace').addEventListener('click', doPasteReplace);
+  $('#btn-paste-clear').addEventListener('click', () => { $('#paste-input').value = ''; updatePastePreview(); });
+  $('#btn-clear-sample').addEventListener('click', () => clearSample(false));
+  $('#btn-clear-sample-input').addEventListener('click', () => clearSample(true));
+  $('#btn-load-sample').addEventListener('click', loadSample);
+  $('#btn-add-student').addEventListener('click', addSingleStudent);
+  ['#add-name', '#add-score', '#add-prev', '#add-tags'].forEach(s => {
+    const el = $(s);
+    if(el) el.addEventListener('keydown', e => { if(e.key === 'Enter') addSingleStudent(); });
+  });
+  $('#roster-tbody').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    const act = btn.dataset.act;
+    const tr = btn.closest('tr');
+    const sid = btn.dataset.sid || (tr && tr.dataset.sid);
+    if(act === 'edit'){ editingId = sid; renderRosterTable(); const inp = $('#roster-tbody .e-name'); if(inp) inp.focus(); }
+    else if(act === 'cancel'){ editingId = null; renderRosterTable(); }
+    else if(act === 'save'){ saveEditRow(sid, tr); }
+    else if(act === 'del'){ deleteStudent(sid); }
+  });
+  $('#roster-search').addEventListener('input', (e) => { rosterSearch = e.target.value; renderRosterTable(); });
+  $('#roster-gender-filter').addEventListener('change', (e) => { rosterGender = e.target.value; renderRosterTable(); });
+  $('#file-input').addEventListener('change', onFileChange);
+  $('#btn-next-2').addEventListener('click', () => switchTab(2));
+
+  // 2단계
+  $('#btn-prev-1').addEventListener('click', () => switchTab(1));
+  $('#btn-run-from-2').addEventListener('click', () => { generateAssignment(); if(activeTab !== 3) switchTab(3); });
+  $('#btn-add-sep').addEventListener('click', addSepRule);
+  $('#btn-add-tog').addEventListener('click', addTogRule);
+  $('#btn-add-fixed').addEventListener('click', addFixedRule);
+  $('#sep-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del-sep]'); if(!b) return;
+    state.rules.sep.splice(+b.dataset.delSep, 1);
+    onRulesChanged('분리 규칙을 삭제했습니다.');
+  });
+  $('#tog-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del-tog]'); if(!b) return;
+    state.rules.tog.splice(+b.dataset.delTog, 1);
+    onRulesChanged('묶음 규칙을 삭제했습니다.');
+  });
+  $('#fixed-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del-fixed]'); if(!b) return;
+    delete state.rules.fixed[b.dataset.delFixed];
+    onRulesChanged('고정 규칙을 삭제했습니다.');
+  });
+  $('#class-count').addEventListener('change', onClassCountChange);
+  $('#class-names').addEventListener('input', onClassNameInput);
+  $('#class-names').addEventListener('focusout', onClassNameFocusOut);
+  $('#options-list').addEventListener('change', onOptionChange);
+
+  // 3단계
+  $('#btn-auto').addEventListener('click', generateAssignment);
+  $('#btn-regen').addEventListener('click', generateAssignment);
+  $('#btn-auto-empty').addEventListener('click', generateAssignment);
+  $('#s3-history').addEventListener('click', (e) => {
+    const b = e.target.closest('.hist-btn'); if(b) onHistoryClick(+b.dataset.hidx);
+  });
+  $('#s3-cards').addEventListener('click', (e) => {
+    const b = e.target.closest('.stu-chip'); if(b) onChipClick(b.dataset.sid);
+  });
+  $('#s3-move-btn').addEventListener('click', doMoveSelected);
+  $('#s3-cancel-sel').addEventListener('click', () => { selectedSid = null; renderStep3(); });
+  $('#s3-conflict').addEventListener('click', (e) => {
+    if(e.target && e.target.id === 'btn-goto-2-from-conflict') switchTab(2);
+  });
+
+  // 4단계
+  $('#btn-prev-3').addEventListener('click', () => switchTab(3));
+  $('#btn-csv-all').addEventListener('click', () => doDownloadCsv('all'));
+  $('#btn-csv-list').addEventListener('click', () => doDownloadCsv('list'));
+  $('#btn-csv-summary').addEventListener('click', () => doDownloadCsv('summary'));
+  $('#btn-copy').addEventListener('click', doCopy);
+  $('#btn-print').addEventListener('click', doPrint);
+
+  // 복사 모달
+  $('#btn-copy-close').addEventListener('click', closeCopyModal);
+  $('#btn-copy-select').addEventListener('click', () => { const ta = $('#copy-text'); ta.focus(); ta.select(); });
+  $('#copy-modal').addEventListener('click', (e) => { if(e.target === $('#copy-modal')) closeCopyModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && !$('#copy-modal').hidden) closeCopyModal(); });
+}
+
+function init(){
+  const loaded = loadFromStorage();
+  if(loaded){
+    state = loaded;
+  } else {
+    clearStored();
+    state = freshState();
+    state.students = makeSampleStudents();
+  }
+  ['sepA', 'sepB', 'togA', 'togB', 'fix'].forEach(initCombo);
+  bindEvents();
+  renderAll();
+}
+
+/* 테스트용 읽기 전용 디버그 창구 (외부 통신 없음) */
+window.classAssignDebug = {
+  getState: () => ({
+    students: state.students.map(s => Object.assign({}, s)),
+    classNames: state.classNames.slice(),
+    rules: JSON.parse(JSON.stringify(state.rules)),
+    options: Object.assign({}, state.options),
+    persist: state.persist,
+    history: state.history.map(h => ({ assign: h.assign.slice(), sig: h.sig, manual: h.manual })),
+    active: state.active,
+    rulesDirty: state.rulesDirty
+  }),
+  check: () => { const a = getCurrentAssign(); if(!a) return null; const c = checkAssignment(a); return { violations: c.violations, counts: c.counts }; },
+  stats: () => { const a = getCurrentAssign(); return a ? computeStats(a) : null; },
+  conflicts: () => buildProblem().conflicts,
+  sig: () => { const a = getCurrentAssign(); return a ? sigOfAssign(a) : null; }
+};
+
+init();
+</script>
+</body>
+</html>
