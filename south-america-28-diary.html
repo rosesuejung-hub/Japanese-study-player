@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="남미 28일 여행일기">
+<meta name="description" content="2026.12.28 ~ 2027.01.24 · 페루·볼리비아·칠레·아르헨티나·브라질 28일 여행일기. 매일 기록하고 사진을 붙여 두는 여행 선물.">
+<meta property="og:title" content="남미 28일 여행일기">
+<meta property="og:description" content="2026.12.28 ~ 2027.01.24 · 페루·볼리비아·칠레·아르헨티나·브라질">
+<meta property="og:type" content="website">
+<title>남미 28일 여행일기 · 2026.12.28 ~ 2027.01.24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    --serif: "Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", Georgia, "Times New Roman", serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+
+    --paper: #FAF7F2;
+    --paper-2: #F2EBE0;
+    --card: #FFFDF9;
+    --field: #F8F4EC;
+    --ink: #2B2320;
+    --ink-2: #5E5249;
+    --ink-3: #93857A;
+    --line: rgba(43,35,32,0.11);
+    --line-2: rgba(43,35,32,0.18);
+
+    --terra: #D95D39;
+    --terra-deep: #B0431F;
+    --terra-soft: #FBEAE2;
+    --teal: #1F6E6C;
+    --teal-deep: #14514F;
+    --teal-soft: #E2F0ED;
+    --gold: #D9A441;
+    --gold-deep: #8A5A08;
+    --gold-soft: #FAF0D8;
+
+    --shadow: 0 10px 30px rgba(94,60,32,0.10), 0 1px 2px rgba(94,60,32,0.05);
+    --shadow-sm: 0 2px 8px rgba(94,60,32,0.06);
+    --nav-h: 64px;
+    --r: 16px;
+  }
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body{ margin: 0; padding: 0; }
+  body{
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(43,35,32,0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  button, input, textarea, select{ font-family: inherit; font-size: inherit; color: inherit; }
+  button{ cursor: pointer; }
+  [hidden]{ display: none !important; }
+  .app{ max-width: 780px; margin: 0 auto; padding: 0 0 calc(var(--nav-h) + 30px + env(safe-area-inset-bottom)); }
+  .pad{ padding-left: 16px; padding-right: 16px; }
+  .num{ font-variant-numeric: tabular-nums; }
+
+  /* ── in-app browser notice ── */
+  .banner{
+    display:flex; gap:9px; align-items:flex-start;
+    margin: 10px 16px 0; padding: 10px 12px; border-radius: 13px;
+    background: #FFF6E0; border: 1px solid rgba(217,164,65,.5);
+    font-size: 11.5px; line-height: 1.55; color: #6B4708;
+  }
+  .banner b{ color:#4E3305; }
+  .banner button{ border:0; background:none; font-size: 13px; color:#8A6A25; padding: 0 2px; }
+
+  /* ── top bar ── */
+  .topbar{ display:flex; align-items:center; gap:6px; padding: 12px 16px 2px; }
+  .tb-brand{ display:flex; align-items:center; gap:7px; font-size:11px; letter-spacing:.14em; color: var(--ink-3); font-weight:700; }
+  .tb-brand i{ font-style:normal; font-size:15px; }
+  .tb-spacer{ flex:1; }
+  .tb-btn{
+    display:inline-flex; align-items:center; gap:4px;
+    border:1px solid var(--line-2); background: rgba(255,253,249,.72);
+    color: var(--ink-2); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+    transition: .18s; white-space: nowrap;
+  }
+  .tb-btn:hover{ background:#fff; border-color: var(--terra); color: var(--terra-deep); }
+
+  /* ── hero ── */
+  .hero{
+    position: relative; overflow: hidden;
+    margin: 12px 16px 0; padding: 22px 18px 18px;
+    border-radius: 24px;
+    border: 1px solid rgba(217,93,57,.16);
+    background:
+      radial-gradient(130% 95% at 104% -10%, #FFE7C2 0%, rgba(255,231,194,0) 58%),
+      radial-gradient(120% 110% at -8% 108%, #FBD9CD 0%, rgba(251,217,205,0) 62%),
+      linear-gradient(158deg, #FFFCF6 0%, #FCF0E3 52%, #F9E4D8 100%);
+    box-shadow: var(--shadow);
+  }
+  .hero-sun{ position:absolute; right:-26px; top:-30px; width:180px; height:180px; opacity:.5; pointer-events:none; }
+  .hero-ridge{ position:absolute; left:0; right:0; bottom:0; width:100%; height:74px; opacity:.32; pointer-events:none; }
+  .hero-in{ position:relative; }
+  .eyebrow{ font-size:10.5px; font-weight:700; letter-spacing:.2em; color: var(--terra-deep); text-transform:uppercase; }
+  .who{ display:none; margin: 3px 0 0; font-size:12.5px; color: var(--teal-deep); font-weight:700; }
+  .who.on{ display:block; }
+  h1.hero-title{
+    margin: 6px 0 3px; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(26px, 7.4vw, 38px); line-height: 1.22; letter-spacing: -0.01em; color: #34231B;
+    white-space: pre-line; word-break: keep-all;
+  }
+  .hero-sub{ margin:0; font-size: 12.5px; color: var(--ink-2); line-height:1.6; word-break: keep-all; }
+  .hero-sub b{ color: var(--terra-deep); font-weight:700; }
+
+  .today{
+    margin-top: 16px; padding: 14px 13px 13px; border-radius: 18px;
+    background: rgba(255,253,249,.84); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 6px 18px rgba(120,70,40,.08);
+  }
+  .today-top{ display:flex; align-items:center; gap:10px; }
+  .dday{
+    flex: 0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width: 64px; padding: 7px 9px; border-radius: 13px;
+    background: linear-gradient(150deg, var(--terra), #C64F2C); color:#fff;
+    box-shadow: 0 6px 14px rgba(217,93,57,.28);
+  }
+  .dday b{ font-family: var(--serif); font-size: 20px; line-height:1; letter-spacing:-.02em; }
+  .dday span{ font-size: 9px; letter-spacing:.12em; opacity:.9; margin-top:3px; }
+  .today-meta{ flex:1; min-width:0; }
+  .today-when{ font-size: 11.5px; color: var(--ink-3); font-weight:700; }
+  .today-city{ font-family: var(--serif); font-size: 17px; line-height:1.32; color:#34231B; margin-top:1px; }
+  .today-city .fl{ font-family: var(--sans); font-size: 16px; }
+  .today-note{ margin: 9px 0 0; font-size: 12.5px; color: var(--ink-2); line-height:1.6; }
+
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top: 10px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    border:1px solid transparent; white-space: nowrap;
+  }
+  .badge.alt{ background: var(--gold-soft); color: var(--gold-deep); border-color: rgba(217,164,65,.42); }
+  .badge.star{ background: var(--terra-soft); color: var(--terra-deep); border-color: rgba(217,93,57,.3); }
+  .badge.plain{ background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }
+  .badge.teal{ background: var(--teal-soft); color: var(--teal-deep); border-color: rgba(31,110,108,.22); }
+
+  .clocks{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .clock{ padding: 9px 10px; border-radius: 12px; background: var(--field); border: 1px solid var(--line); }
+  .clock small{ display:block; font-size: 10.5px; color: var(--ink-3); font-weight:700; }
+  .clock b{ display:block; font-family: var(--serif); font-size: 19px; line-height:1.25; color:#34231B; }
+  .clock em{ font-style: normal; font-size: 10.5px; color: var(--teal-deep); font-weight:700; }
+
+  .progress{ margin-top: 12px; }
+  .progress-top{ display:flex; justify-content:space-between; font-size: 11px; color: var(--ink-3); font-weight:700; margin-bottom: 5px; }
+  .track{ height: 8px; border-radius: 99px; background: rgba(43,35,32,.09); overflow:hidden; }
+  .fill{ height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg, var(--terra), var(--gold)); transition: width .6s ease; }
+  .hero-cta{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
+
+  /* ── buttons ── */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    border-radius: 11px; border:1px solid var(--line-2); background: var(--card); color: var(--ink-2);
+    padding: 9px 13px; font-size: 13px; font-weight: 700; transition: .16s; white-space: nowrap;
+  }
+  .btn:hover{ border-color: var(--ink-3); }
+  .btn.primary{ background: linear-gradient(150deg, var(--terra), #C9512D); border-color: transparent; color:#fff; box-shadow: 0 6px 14px rgba(217,93,57,.24); }
+  .btn.primary:hover{ filter: brightness(1.05); }
+  .btn.teal{ background: var(--teal-soft); border-color: rgba(31,110,108,.24); color: var(--teal-deep); }
+  .btn.gold{ background: var(--gold-soft); border-color: rgba(217,164,65,.4); color: var(--gold-deep); }
+  .btn.sm{ padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+  .btn.wide{ width: 100%; }
+  .btn.danger{ color: var(--terra-deep); border-color: rgba(217,93,57,.35); background: var(--terra-soft); }
+  .btn:disabled{ opacity:.5; }
+
+  /* ── tabs ── */
+  .tabs{ display:flex; gap:6px; overflow-x:auto; padding: 16px 16px 4px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tab{
+    flex: 0 0 auto; border:1px solid var(--line-2); background: rgba(255,253,249,.85);
+    border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+    display:inline-flex; align-items:center; gap:5px; transition:.16s;
+  }
+  .tab.on{ background:#34231B; border-color:#34231B; color:#FFF8EF; box-shadow: 0 6px 16px rgba(52,35,27,.18); }
+  .tab i{ font-style:normal; }
+
+  section.view{ display:none; }
+  section.view.on{ display:block; animation: fade .22s ease; }
+  @keyframes fade{ from{ opacity:0; transform: translateY(4px);} to{ opacity:1; transform:none;} }
+
+  .sec-head{ display:flex; align-items:baseline; gap:9px; margin: 14px 0 9px; flex-wrap: wrap; }
+  .sec-head h2{ margin:0; font-family: var(--serif); font-size: 19px; font-weight:700; color:#34231B; letter-spacing:-.01em; }
+  .sec-head small{ font-size: 11.5px; color: var(--ink-3); }
+
+  /* ── filters ── */
+  .searchwrap{ position: relative; margin: 0 0 9px; }
+  .searchwrap input{
+    width:100%; padding: 11px 12px 11px 36px; border-radius: 12px;
+    border:1px solid var(--line-2); background: var(--card); font-size: 13.5px;
+  }
+  .searchwrap input:focus{ outline:none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(217,93,57,.12); }
+  .searchwrap span{ position:absolute; left:12px; top:50%; transform: translateY(-50%); font-size: 14px; opacity:.55; }
+  .chips{ display:flex; gap:6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip{
+    border:1px solid var(--line-2); background: rgba(255,253,249,.8); color: var(--ink-2);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight:700; transition:.15s;
+  }
+  .chip.on{ background: var(--teal-soft); border-color: rgba(31,110,108,.35); color: var(--teal-deep); }
+  .chips.small .chip{ font-size: 11.5px; padding: 4px 10px; }
+
+  /* ── day cards ── */
+  .days{ display:grid; gap: 9px; }
+  .day{
+    background: var(--card); border:1px solid var(--line); border-radius: var(--r);
+    box-shadow: var(--shadow-sm); overflow: hidden; position: relative;
+    transition: box-shadow .18s, border-color .18s;
+  }
+  .day.open{ box-shadow: var(--shadow); border-color: rgba(217,93,57,.3); }
+  .day.done::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background: linear-gradient(180deg, var(--teal), #4FA69D);
+  }
+  .day.today-card{ border-color: rgba(217,93,57,.55); box-shadow: 0 8px 22px rgba(217,93,57,.14); }
+  .day-head{
+    display:flex; gap: 11px; width:100%; text-align:left; align-items:flex-start;
+    background:none; border:0; padding: 13px 13px 12px; cursor:pointer;
+  }
+  .day-no{ flex: 0 0 44px; text-align:center; border-right: 1px dashed var(--line-2); padding-right: 9px; }
+  .day-no b{ display:block; font-family: var(--serif); font-size: 22px; line-height:1.05; color: var(--terra-deep); letter-spacing:-.02em; }
+  .day-no small{ display:block; font-size: 9.5px; color: var(--ink-3); letter-spacing:.04em; font-weight:700; margin-top: 2px; }
+  .tb-day{ font-size: 10px; color: var(--teal-deep); font-weight:700; margin-top: 2px; display:block; }
+  .day-body{ flex:1; min-width:0; }
+  .day-topline{ display:flex; align-items:center; gap:6px; flex-wrap: wrap; }
+  .day-date{ font-size: 11.5px; font-weight:700; color: var(--ink-3); }
+  .day-fl{ font-size: 13px; }
+  .fl, .day-fl{ font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .day-country{ font-size: 11.5px; font-weight:700; color: var(--teal-deep); }
+  .day-title{ margin: 3px 0 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.35; color:#34231B; font-weight:700; word-break: keep-all; }
+  .day-note{ margin: 3px 0 0; font-size: 12px; color: var(--ink-2); line-height:1.5; word-break: keep-all; }
+  .day-foot{ display:flex; align-items:center; gap:6px; margin-top: 7px; flex-wrap: wrap; }
+  .mini{ font-size: 11px; color: var(--ink-3); display:inline-flex; align-items:center; gap:3px; }
+  .mini.on{ color: var(--teal-deep); font-weight:700; }
+  .mini.memo{ color: var(--gold-deep); }
+  .caret{ flex:0 0 auto; color: var(--ink-3); font-size: 10px; margin-top: 6px; transition: transform .2s; }
+  .day.open .caret{ transform: rotate(180deg); }
+
+  .editor{ border-top: 1px dashed var(--line-2); padding: 12px 13px 14px; display:none; }
+  .day.open .editor{ display:block; }
+  .ed-row{ margin-bottom: 12px; }
+  .ed-label{ display:flex; align-items:center; justify-content:space-between; font-size: 11px; font-weight:700; color: var(--ink-3); letter-spacing:.04em; margin-bottom: 5px; gap:8px; }
+  .ed-label .saved{ color: var(--teal); font-weight:700; opacity:0; transition: opacity .25s; font-size:10.5px; }
+  .ed-label .saved.on{ opacity:1; }
+  .moods{ display:flex; gap:6px; flex-wrap: wrap; }
+  .mood{
+    width: 38px; height: 38px; border-radius: 12px; border:1px solid var(--line);
+    background: var(--field); font-size: 18px; line-height:1; display:grid; place-items:center;
+    transition: .14s; padding:0;
+  }
+  .mood:hover{ border-color: var(--line-2); background:#fff; }
+  .mood.on{ background: var(--terra-soft); border-color: var(--terra); box-shadow: 0 0 0 2px rgba(217,93,57,.16); transform: translateY(-1px); }
+  .row2{ display:flex; gap:14px; align-items:flex-end; flex-wrap: wrap; }
+  .stars{ display:flex; gap:2px; }
+  .star{ border:0; background:none; padding: 0 2px; font-size: 24px; line-height:1; color: #DED6C8; transition:.12s; }
+  .star.on{ color: var(--gold); }
+  .star:hover{ transform: scale(1.08); }
+  .field, textarea.field{
+    width:100%; border:1px solid var(--line-2); background: var(--field); border-radius: 11px;
+    padding: 9px 11px; font-size: 13.5px; line-height:1.65; resize: none; min-height: 44px;
+  }
+  .field:focus{ outline:none; border-color: var(--terra); background:#fff; box-shadow: 0 0 0 3px rgba(217,93,57,.1); }
+  textarea.field{ min-height: 132px; overflow: hidden; }
+  .counter{ display:flex; justify-content:space-between; gap:8px; font-size: 10.5px; color: var(--ink-3); margin-top: 4px; }
+  .ed-actions{ display:flex; gap:7px; flex-wrap: wrap; align-items:center; }
+  .ed-actions .grow{ flex:1; }
+  .donebtn{
+    display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line-2); background: var(--card);
+    color: var(--ink-2); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight:700;
+  }
+  .donebtn.on{ background: var(--teal-soft); border-color: rgba(31,110,108,.4); color: var(--teal-deep); }
+
+  /* ── photos ── */
+  .photos{ display:flex; gap:6px; overflow-x:auto; padding: 2px 0 6px; scrollbar-width: thin; }
+  .photos::-webkit-scrollbar{ height: 5px; }
+  .photos::-webkit-scrollbar-thumb{ background: var(--line-2); border-radius:9px; }
+  .thumb{
+    position:relative; flex: 0 0 80px; width:80px; height:80px; border-radius:10px; overflow:hidden;
+    border:1px solid var(--line); background: var(--paper-2); padding:0;
+  }
+  .thumb img{ width:100%; height:100%; object-fit: cover; display:block; }
+  .thumb .x{
+    position:absolute; top:2px; right:2px; width:20px; height:20px; border-radius:99px; border:0;
+    background: rgba(28,18,12,.62); color:#fff; font-size: 11px; line-height:1; display:grid; place-items:center;
+  }
+  .photo-empty{
+    border:1px dashed var(--line-2); border-radius: 11px; padding: 12px; text-align:center;
+    font-size: 11.5px; color: var(--ink-3); line-height:1.6;
+  }
+  .store-note{ font-size: 10.5px; color: var(--ink-3); line-height:1.6; margin: 6px 0 0; }
+  .store-note b{ color: var(--teal-deep); }
+  .warn{ background: #FFF6E0; border:1px solid rgba(217,164,65,.45); color:#6B4708; border-radius:10px; padding: 8px 10px; font-size:11px; line-height:1.55; margin-top:6px; }
+
+  /* ── day edit form ── */
+  .editform{ border:1px solid var(--line-2); border-radius:12px; padding:11px; background: var(--field); margin-top:10px; display:grid; gap:8px; }
+  .editform .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .editform .grid3{ display:grid; grid-template-columns:78px 1fr 92px; gap:8px; }
+  .editform label{ font-size:10.5px; font-weight:700; color: var(--ink-3); display:block; margin-bottom:3px; letter-spacing:.03em; }
+  .editform .field{ background:#fff; }
+  .editform .ck{ display:flex; align-items:center; gap:6px; font-size:12px; color: var(--ink-2); font-weight:700; }
+  .editform .ck input{ width:16px; height:16px; accent-color: var(--terra); }
+
+  /* ── map ── */
+  .mapcard{
+    margin-top: 4px; border-radius: 20px; overflow:hidden;
+    border:1px solid var(--line); box-shadow: var(--shadow-sm);
+    background: linear-gradient(175deg, #FBF7EE 0%, #F1F6F2 55%, #E9F1EE 100%);
+  }
+  .mapcard svg{ display:block; width:100%; height:auto; }
+  .map-legend{ display:flex; gap: 12px; flex-wrap: wrap; padding: 2px 14px 12px; font-size: 11px; color: var(--ink-2); }
+  .map-legend i{ display:inline-block; width:9px; height:9px; border-radius:99px; margin-right:4px; }
+  .stop{ cursor:pointer; }
+  .stop .dot{ fill:#fff; stroke: var(--teal); stroke-width: 2.4; transition: .16s; }
+  .stop.star .dot{ fill: var(--gold); stroke:#fff; stroke-width: 2.2; }
+  .stop .lbl{ font-family: var(--sans); font-size: 13px; font-weight: 700; fill:#3B2C24; paint-order: stroke; stroke:#FBF7EE; stroke-width: 3.6; stroke-linejoin: round; }
+  .stop .idx{ font-family: var(--sans); font-size: 9.5px; font-weight: 700; fill: var(--teal-deep); }
+  .stop.star .idx{ fill:#5A3B04; }
+  .stop:hover .dot{ stroke-width: 3.4; }
+  .country-lbl{ font-family: var(--serif); font-size: 14px; fill: rgba(43,35,32,.4); letter-spacing: .14em; }
+  .ocean-lbl{ font-family: var(--sans); font-size: 10px; fill: rgba(31,110,108,.42); letter-spacing: .28em; font-weight:700; }
+  .map-tip{ padding: 0 14px 12px; font-size: 11.5px; color: var(--ink-3); }
+  .map-tip b{ color: var(--terra-deep); }
+  .ctry-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(94px,1fr)); gap: 7px; margin-top: 2px; }
+  .ctry{ background: var(--card); border:1px solid var(--line); border-radius: 13px; padding: 9px 10px; box-shadow: var(--shadow-sm); }
+  .ctry small{ display:block; font-size: 10.5px; color: var(--ink-3); font-weight:700; }
+  .ctry b{ display:block; font-family: var(--serif); font-size: 17px; color:#34231B; line-height:1.35; }
+  .ctry em{ font-style:normal; font-size: 10.5px; color: var(--teal-deep); font-weight:700; }
+
+  /* ── route ribbon ── */
+  .ribbon{ background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 6px 13px; box-shadow: var(--shadow-sm); }
+  .rib{ display:flex; gap:10px; align-items:flex-start; width:100%; background:none; border:0; border-bottom:1px dashed var(--line); padding: 9px 0; text-align:left; }
+  .rib:last-child{ border-bottom:0; }
+  .rib .dot{
+    flex:0 0 22px; width:22px; height:22px; border-radius:99px; background: var(--teal-soft); color: var(--teal-deep);
+    font-size: 10.5px; font-weight:700; display:grid; place-items:center; margin-top:1px;
+  }
+  .rib.star .dot{ background: var(--gold-soft); color: var(--gold-deep); }
+  .rib .txt{ flex:1; min-width:0; }
+  .rib .t1{ font-size: 12.5px; color:#34231B; font-weight:700; }
+  .rib .t2{ font-size: 11px; color: var(--ink-3); }
+
+  /* ── journal ── */
+  .stats{ display:grid; grid-template-columns: repeat(auto-fit, minmax(100px,1fr)); gap: 7px; margin-bottom: 12px; }
+  .stat{ background: var(--card); border:1px solid var(--line); border-radius: 13px; padding: 10px 8px; text-align:center; box-shadow: var(--shadow-sm); }
+  .stat b{ display:block; font-family: var(--serif); font-size: 20px; line-height:1.25; color: var(--terra-deep); }
+  .stat small{ font-size: 10.5px; color: var(--ink-3); font-weight:700; }
+  .tl{ position: relative; padding-left: 22px; }
+  .tl::before{ content:""; position:absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--terra-soft), var(--teal-soft)); border-radius:2px; }
+  .tl-item{ position: relative; margin-bottom: 10px; }
+  .tl-item::before{
+    content:""; position:absolute; left: -19px; top: 16px; width: 9px; height: 9px; border-radius: 99px;
+    background: var(--terra); border: 2px solid var(--paper); box-shadow: 0 0 0 2px rgba(217,93,57,.2);
+  }
+  .tl-item.teal::before{ background: var(--teal); box-shadow: 0 0 0 2px rgba(31,110,108,.18); }
+  .entry{ background: var(--card); border:1px solid var(--line); border-radius: 14px; padding: 11px 12px; box-shadow: var(--shadow-sm); }
+  .entry-top{ display:flex; align-items:center; gap:6px; flex-wrap: wrap; margin-bottom: 3px; }
+  .entry-when{ font-size: 11px; font-weight:700; color: var(--ink-3); }
+  .entry-city{ font-family: var(--serif); font-size: 14px; font-weight:700; color:#34231B; }
+  .entry-stars{ margin-left:auto; font-size: 11px; color: var(--gold); letter-spacing: -1px; }
+  .entry-best{ margin: 4px 0 0; font-size: 12.5px; color: var(--terra-deep); font-weight:700; }
+  .entry-text{ margin: 4px 0 0; font-size: 13px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .entry-photos{ display:grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-top: 7px; }
+  .entry-photos button{ border:0; padding:0; border-radius:8px; overflow:hidden; background: var(--paper-2); aspect-ratio: 1/1; }
+  .entry-photos img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .entry-edit{ margin-top: 7px; }
+  .empty{ text-align:center; padding: 30px 16px; color: var(--ink-3); font-size: 13px; background: var(--card); border:1px dashed var(--line-2); border-radius: 14px; }
+  .empty b{ display:block; font-family: var(--serif); font-size: 16px; color: var(--ink-2); margin-bottom: 4px; }
+
+  /* ── tips ── */
+  .tipcard{ background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+  .tipcard h3{ margin: 0 0 7px; font-family: var(--serif); font-size: 15.5px; color:#34231B; display:flex; align-items:center; gap:6px; }
+  .tipcard h3 i{ font-style:normal; font-size: 15px; }
+  .tipcard p{ margin: 0 0 7px; font-size: 12.5px; color: var(--ink-2); line-height:1.68; }
+  .tipcard p:last-child{ margin-bottom:0; }
+  .tipcard ul{ margin: 0; padding-left: 17px; font-size: 12.5px; color: var(--ink-2); line-height:1.72; }
+  .tipcard li{ margin-bottom: 2px; }
+  .tipcard li b{ color: var(--ink); }
+  table.tz{ width:100%; border-collapse: collapse; font-size: 12px; }
+  table.tz th, table.tz td{ text-align:left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  table.tz th{ font-size: 10.5px; color: var(--ink-3); letter-spacing:.04em; font-weight:700; }
+  table.tz td b{ color: var(--teal-deep); }
+  .check{ display:flex; align-items:flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-2); cursor:pointer; }
+  .check:last-child{ border-bottom: 0; }
+  .check input{ appearance:none; -webkit-appearance:none; flex:0 0 18px; width:18px; height:18px; margin: 2px 0 0; border:1.6px solid var(--line-2); border-radius: 5px; background:#fff; position:relative; }
+  .check input:checked{ background: var(--teal); border-color: var(--teal); }
+  .check input:checked::after{ content:"✓"; position:absolute; inset:0; color:#fff; font-size: 12px; font-weight:700; display:grid; place-items:center; line-height:1; }
+  .check input:checked + span{ color: var(--ink-3); text-decoration: line-through; }
+  .ph{ display:flex; align-items:baseline; gap: 7px; padding: 7px 9px; background: var(--field); border-radius: 10px; margin-bottom: 5px; flex-wrap: wrap; }
+  .ph b{ font-family: var(--serif); font-size: 14px; color:#34231B; }
+  .ph em{ font-style: normal; font-size: 11.5px; color: var(--teal-deep); }
+  .ph span{ margin-left:auto; font-size: 11.5px; color: var(--ink-3); }
+
+  /* ── nav ── */
+  .nav{
+    position: fixed; left:0; right:0; bottom:0; z-index: 40;
+    background: rgba(255,253,249,.95);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-in{ max-width: 780px; margin: 0 auto; display:grid; grid-template-columns: repeat(4,1fr); height: var(--nav-h); }
+  .nav button{
+    border:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font-size: 11px; color: var(--ink-3); font-weight: 700; padding: 0 4px;
+  }
+  .nav button em{ font-style: normal; font-size: 19px; line-height:1; filter: grayscale(.35); transition:.15s; }
+  .nav button.on{ color: var(--terra-deep); }
+  .nav button.on em{ filter:none; transform: translateY(-1px); }
+
+  /* ── modal / toast ── */
+  .modal{ position:fixed; inset:0; z-index:70; background: rgba(40,26,18,.44); display:none; align-items:center; justify-content:center; padding: 18px; }
+  .modal.on{ display:flex; animation: fade .18s ease; }
+  .sheet{
+    width:100%; max-width: 420px; background: var(--card); border-radius: 20px; padding: 18px;
+    box-shadow: 0 20px 50px rgba(40,26,18,.28); max-height: 86vh; overflow:auto;
+  }
+  .sheet h3{ margin: 0 0 6px; font-family: var(--serif); font-size: 18px; color:#34231B; }
+  .sheet p{ margin: 0 0 11px; font-size: 13px; color: var(--ink-2); line-height:1.68; }
+  .sheet .os{ background: var(--field); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-2); line-height:1.6; }
+  .sheet .os b{ display:block; font-size: 12px; color: var(--teal-deep); margin-bottom: 2px; }
+  .sheet .row{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
+  .sheet .row .btn{ flex:1; }
+  .sheet label{ display:block; font-size: 10.5px; font-weight:700; color: var(--ink-3); margin: 0 0 3px; letter-spacing:.03em; }
+  .sheet .fld{ margin-bottom: 10px; }
+  .divider{ height:1px; background: var(--line); margin: 14px 0 12px; }
+  .toast{
+    position: fixed; left:50%; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+    background: rgba(43,32,26,.94); color:#FFF8EF; padding: 9px 15px; border-radius: 999px;
+    font-size: 12.5px; font-weight:700; opacity:0; pointer-events:none; transition: .22s; z-index: 95; max-width: 88vw; text-align:center;
+  }
+  .toast.on{ opacity:1; transform: translate(-50%, 0); }
+
+  /* ── lightbox ── */
+  .lightbox{ position:fixed; inset:0; z-index:90; background: rgba(22,15,11,.95); display:none; flex-direction:column; }
+  .lightbox.on{ display:flex; }
+  .lb-top{ display:flex; align-items:center; gap:10px; padding: 12px 14px; color:#F6EDE2; font-size: 12.5px; }
+  .lb-top .grow{ flex:1; }
+  .lb-btn{ border:1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color:#fff; border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight:700; }
+  .lb-img{ flex:1; display:grid; place-items:center; padding: 0 6px; min-height: 0; }
+  .lb-img img{ max-width:100%; max-height:100%; object-fit: contain; border-radius: 6px; }
+  .lb-bot{ display:flex; gap:10px; justify-content:center; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
+
+  @media (min-width: 720px){
+    body{ font-size: 15.5px; }
+    .hero{ margin: 16px 20px 0; padding: 26px 24px 22px; }
+    .pad{ padding-left: 20px; padding-right: 20px; }
+    .tabs{ padding-left: 20px; padding-right: 20px; }
+    .clocks{ max-width: 400px; }
+    .mood{ width: 42px; height: 42px; font-size: 20px; }
+    textarea.field{ min-height: 160px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="banner" id="kakaoBanner" hidden>
+    <span style="font-size:14px;line-height:1.2">💬</span>
+    <div style="flex:1">
+      <b>카카오톡 안에서 열렸어요.</b> 오른쪽 위 ⋯ → <b>'다른 브라우저로 열기'</b>를 누르면 사진과 일기가 훨씬 안전하게 저장돼요.
+    </div>
+    <button type="button" id="kakaoClose" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <div class="topbar">
+    <div class="tb-brand"><i>🌎</i><span>TRAVEL DIARY</span></div>
+    <div class="tb-spacer"></div>
+    <button class="tb-btn" id="nameBtn" type="button" aria-label="여행자 이름 정하기">✎ <span id="nameLabel">이름</span></button>
+    <button class="tb-btn" id="tripBtn" type="button" aria-label="여행 설정">⚙️ 설정</button>
+    <button class="tb-btn" id="installBtn" type="button" aria-label="홈 화면에 추가하는 방법">📲 추가</button>
+  </div>
+
+  <header class="hero">
+    <svg class="hero-sun" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="46" fill="#F6B865" opacity=".55"/>
+      <circle cx="100" cy="100" r="62" fill="none" stroke="#E8964D" stroke-width="1.4" opacity=".5" stroke-dasharray="3 7"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#E8964D" stroke-width="1" opacity=".3" stroke-dasharray="2 10"/>
+    </svg>
+    <svg class="hero-ridge" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80 L0 58 L38 30 L62 48 L92 16 L124 52 L150 34 L182 60 L210 40 L240 62 L268 26 L296 54 L326 38 L356 62 L400 34 L400 80 Z" fill="#D95D39" opacity=".16"/>
+      <path d="M0 80 L0 68 L44 46 L74 62 L104 42 L136 66 L168 50 L200 70 L236 48 L268 68 L300 50 L336 70 L372 54 L400 70 L400 80 Z" fill="#1F6E6C" opacity=".14"/>
+    </svg>
+    <div class="hero-in">
+      <div class="eyebrow">Travel Diary · Gift</div>
+      <p class="who" id="whoLine"></p>
+      <h1 class="hero-title" id="heroTitle">남미 28일
+여행일기</h1>
+      <p class="hero-sub"><b id="heroRange">2026.12.28 ~ 2027.01.24</b><br><span id="heroSub">페루 · 볼리비아 · 칠레 · 아르헨티나 · 브라질</span></p>
+
+      <div class="today" id="todayBox">
+        <div class="today-top">
+          <div class="dday"><b id="ddayNum">D-0</b><span id="ddayTag">TODAY</span></div>
+          <div class="today-meta">
+            <div class="today-when" id="todayWhen">여행 준비 중</div>
+            <div class="today-city" id="todayCity"><span class="fl">🌎</span> 남미 한 바퀴</div>
+          </div>
+        </div>
+        <p class="today-note" id="todayNote">하루하루를 여기에 차곡차곡 쌓아 두세요.</p>
+        <div class="badges" id="todayBadges"></div>
+        <div class="clocks">
+          <div class="clock"><small>🇰🇷 한국 시간</small><b class="num" id="clockKST">--:--:--</b><em id="kstDate">-</em></div>
+          <div class="clock"><small id="clockCityLabel">📍 현지 시간</small><b class="num" id="clockLocal">--:--:--</b><em id="localDate">-</em></div>
+        </div>
+        <div class="progress">
+          <div class="progress-top"><span id="progLabel">여정 0 / 28일</span><span id="progPct">0%</span></div>
+          <div class="track"><div class="fill" id="progFill"></div></div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn primary" id="todayWriteBtn" type="button">✍️ 오늘 일기 쓰기</button>
+          <button class="btn teal" id="mapJumpBtn" type="button">🗺️ 한붓 지도 보기</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabBar" aria-label="여행일기 탭">
+    <button class="tab on" data-view="schedule" type="button"><i>📅</i> 여행 일정</button>
+    <button class="tab" data-view="map" type="button"><i>🗺️</i> 한붓 지도</button>
+    <button class="tab" data-view="journal" type="button"><i>📖</i> 내 일기장</button>
+    <button class="tab" data-view="tips" type="button"><i>💡</i> 여행 꿀팁</button>
+  </nav>
+
+  <main class="pad">
+    <section class="view on" id="view-schedule" aria-label="여행 일정">
+      <div class="sec-head"><h2 id="schedTitle">여행 일정</h2><small id="schedCount">28일</small></div>
+      <div class="searchwrap"><span>🔍</span><input id="searchInput" type="search" placeholder="도시·나라·일정 검색 (예: 우유니, 폭포)" autocomplete="off"></div>
+      <div class="chips" id="weekChips"></div>
+      <div class="chips small" id="statusChips">
+        <button class="chip on" data-status="all" type="button">전체</button>
+        <button class="chip" data-status="written" type="button">기록함</button>
+        <button class="chip" data-status="blank" type="button">미기록</button>
+        <button class="chip" data-status="star" type="button">⭐ 하이라이트</button>
+      </div>
+      <div class="days" id="dayList"></div>
+      <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn teal wide" id="addDayBtn" type="button">＋ 일정(날짜) 추가</button>
+      </div>
+      <p class="store-note" style="text-align:center;margin-top:8px">일정도 직접 고칠 수 있어요. 날짜를 추가하면 여행이 3일도, 60일도 됩니다.</p>
+    </section>
+
+    <section class="view" id="view-map" aria-label="한붓 지도">
+      <div class="sec-head"><h2>한붓그리기 지도</h2><small id="mapCount">13개 도시</small></div>
+      <div class="mapcard" id="mapCard">
+        <svg viewBox="24 6 528 812" role="img" aria-label="여행 경로 지도">
+          <defs>
+            <linearGradient id="landG" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stop-color="#E9E0CC"/>
+              <stop offset="55%" stop-color="#DFE8D9"/>
+              <stop offset="100%" stop-color="#D6E4DF"/>
+            </linearGradient>
+            <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8A6A4A" flood-opacity="0.16"/>
+            </filter>
+            <pattern id="hatch" width="7" height="7" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#1F6E6C" stroke-width="1" opacity="0.07"/>
+            </pattern>
+          </defs>
+          <g filter="url(#soft)">
+            <path id="landPath" d="" fill="url(#landG)" stroke="#B9AE96" stroke-width="1.1" stroke-linejoin="round"/>
+            <path id="landHatch" d="" fill="url(#hatch)" stroke="none"/>
+            <path id="tierraPath" d="" fill="url(#landG)" stroke="#B9AE96" stroke-width="1.1" stroke-linejoin="round"/>
+          </g>
+          <path d="M 84,150 C 70,260 66,380 84,470" fill="none" stroke="#1F6E6C" stroke-width="1" opacity=".18" stroke-dasharray="2 6"/>
+          <text class="ocean-lbl" x="44" y="352">태평양</text>
+          <text class="ocean-lbl" x="414" y="614">대서양</text>
+          <text class="country-lbl" x="196" y="252">페루</text>
+          <text class="country-lbl" x="236" y="388" font-size="12">볼리비아</text>
+          <text class="country-lbl" x="118" y="628" font-size="12">칠레</text>
+          <text class="country-lbl" x="316" y="670">아르헨티나</text>
+          <text class="country-lbl" x="424" y="332">브라질</text>
+          <path id="routePath" d="" fill="none" stroke="#D95D39" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 6" opacity=".92"/>
+          <g id="stops"></g>
+          <g aria-hidden="true">
+            <g transform="translate(492,84)">
+              <circle r="17" fill="#FFFDF9" stroke="#DDD2BE" stroke-width="1"/>
+              <path d="M0 -10 L3.6 -1.4 L12 0 L3.6 2.2 L0 11 L-3.6 2.2 L-12 0 L-3.6 -1.4 Z" fill="#D95D39" opacity=".85"/>
+              <text x="0" y="-12.5" text-anchor="middle" font-size="8" font-weight="700" fill="#93857A">N</text>
+            </g>
+          </g>
+        </svg>
+        <div class="map-legend">
+          <span><i style="background:#fff;border:2px solid #1F6E6C"></i>들르는 곳</span>
+          <span><i style="background:#D9A441"></i>⭐ 하이라이트</span>
+          <span><i style="background:#D95D39"></i>한붓그리기 경로</span>
+        </div>
+        <p class="map-tip">지점을 <b>콕 눌러</b>면 그날의 일기 카드로 바로 이동해요.</p>
+      </div>
+      <div class="sec-head"><h2>나라별</h2><small>이번 여행</small></div>
+      <div class="ctry-grid" id="ctryGrid"></div>
+      <div class="sec-head"><h2>여정 순서</h2><small>눌러서 바로 가기</small></div>
+      <div class="ribbon" id="ribbon"></div>
+    </section>
+
+    <section class="view" id="view-journal" aria-label="내 일기장">
+      <div class="sec-head"><h2>내 일기장</h2><small>여행이 끝나도 여기 남아요</small></div>
+      <div class="stats" id="statGrid"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn sm" id="copyAllBtn" type="button">📋 전체 일기 복사</button>
+        <button class="btn sm" id="exportBtn" type="button">💾 JSON 백업</button>
+        <button class="btn sm" id="importBtn" type="button">📥 백업 불러오기</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+      <div id="journalList"></div>
+    </section>
+
+    <section class="view" id="view-tips" aria-label="여행 꿀팁">
+      <div class="sec-head"><h2>여행 꿀팁</h2><small>몸 상하지 않게, 즐겁게</small></div>
+
+      <div class="tipcard">
+        <h3><i>🔒</i> 일기와 사진은 어디에 저장되나요?</h3>
+        <p>일기 글과 사진은 <b>이 기기의 이 브라우저에만</b> 비공개로 저장돼요. 로그인도, 서버 전송도 없어요.</p>
+        <p>사진은 넣을 때 자동으로 줄여서(긴 변 1080px, 장당 100~250KB) 저장해요. 그래서 <b>수십~수백 장</b>도 넉넉히 들어가요.</p>
+        <p>글은 <b>JSON 백업</b>으로 파일로 받아 둘 수 있어요. 사진 원본은 폰 앨범에도 그대로 남겨 두시는 걸 권해요.</p>
+        <p class="store-note">※ 브라우저의 '사이트 데이터 삭제'를 하면 일기도 함께 지워져요. 폰을 바꾸기 전에는 백업을 꼭!</p>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>⛰️</i> 고산지대, 이렇게 버텨요</h3>
+        <ul>
+          <li>5일차 쿠스코(3,400m)부터 12일차 간헐천(4,300m)까지가 고비예요. <b>첫날은 일부러 천천히</b> 걷기.</li>
+          <li>물은 하루 2L 이상, 식사는 <b>가볍게</b>. 술은 고산 적응이 끝난 뒤에.</li>
+          <li>두통·메스꺼움이 오면 <b>코카 잎차</b>가 현지 상비약이에요. 심하면 바로 낮은 곳으로.</li>
+          <li>밤에 숨이 차면 옆으로 누워 자고, 다음 날 일정은 무리하지 않기.</li>
+          <li>우유니(3,500m)·라파즈(3,600m)에서 <b>계단은 천천히</b>, 짐은 호텔에 맡기기.</li>
+        </ul>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>🕰️</i> 시차 한눈에</h3>
+        <table class="tz">
+          <thead><tr><th>나라</th><th>도시</th><th>한국과의 시차</th></tr></thead>
+          <tbody>
+            <tr><td>🇵🇪 페루</td><td>리마 · 쿠스코</td><td><b>-14시간</b></td></tr>
+            <tr><td>🇧🇴 볼리비아</td><td>라파즈 · 우유니</td><td><b>-13시간</b></td></tr>
+            <tr><td>🇨🇱 칠레</td><td>산티아고 · 푸에르토 나탈레스</td><td><b>-12시간</b></td></tr>
+            <tr><td>🇦🇷 아르헨티나</td><td>칼라파테 · 우수아이아 · 부에노스</td><td><b>-12시간</b></td></tr>
+            <tr><td>🇧🇷 브라질</td><td>이과수 · 리우</td><td><b>-12시간</b></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px">한국이 1월 1일 오전 9시면 리마는 12월 31일 저녁 7시예요. 가족에게 안부는 <b>한국 아침 시간</b>에 맞춰 보내면 좋아요.</p>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>🎒</i> 챙길 것 · 안전 체크</h3>
+        <div id="checklist"></div>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>🗣️</i> 한 마디 스페인어 · 포르투갈어</h3>
+        <div class="ph"><b>¡Gracias!</b><em>그라시아스</em><span>고마워요</span></div>
+        <div class="ph"><b>Buenos días</b><em>부에노스 디아스</em><span>좋은 아침</span></div>
+        <div class="ph"><b>¿Cuánto cuesta?</b><em>꽌또 꾸에스따</em><span>얼마예요?</span></div>
+        <div class="ph"><b>Agua, por favor</b><em>아과 뽀르 파보르</em><span>물 주세요</span></div>
+        <div class="ph"><b>La cuenta, por favor</b><em>라 꾸엔따 뽀르 파보르</em><span>계산서 주세요</span></div>
+        <div class="ph"><b>Bom dia</b><em>봉 지아</em><span>좋은 아침 (브라질)</span></div>
+        <div class="ph"><b>Obrigado / Obrigada</b><em>오브리가두 / 오브리가다</em><span>고마워요 (남/여)</span></div>
+        <div class="ph"><b>Quanto custa?</b><em>꽌뚜 꾸스따</em><span>얼마예요? (브라질)</span></div>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>📶</i> 이 페이지 사용법</h3>
+        <ul>
+          <li>일정·일기·사진 모두 <b>이 브라우저 안에만</b> 저장돼요.</li>
+          <li>폰을 바꾸기 전엔 <b>JSON 백업</b>으로 글을 받아 두세요. (사진은 기기에 남아요)</li>
+          <li>홈 화면에 추가하면 앱처럼 열려요. (위쪽 📲 버튼)</li>
+          <li>여행 제목·출발일·일정은 <b>⚙️ 설정</b>과 각 날짜의 <b>✏️ 일정 수정</b>에서 바꿀 수 있어요.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav" role="tablist" aria-label="하단 메뉴">
+    <div class="nav-in">
+      <button class="on" data-view="schedule" type="button"><em>📅</em>일정</button>
+      <button data-view="map" type="button"><em>🗺️</em>지도</button>
+      <button data-view="journal" type="button"><em>📖</em>일기장</button>
+      <button data-view="tips" type="button"><em>💡</em>꿀팁</button>
+    </div>
+  </div>
+
+  <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="sheet">
+      <h3 id="nameModalTitle">이 일기의 주인은?</h3>
+      <p>이름이나 닉네임을 적으면 표지에 예쁘게 올라가요. 이 기기에서만 보여요.</p>
+      <div class="fld"><label for="nameInput">여행자 이름·닉네임</label><input class="field" id="nameInput" type="text" maxlength="18" placeholder="예: 민지, 수빈, 나"></div>
+      <div class="row">
+        <button class="btn" id="nameCancel" type="button">그냥 둘게요</button>
+        <button class="btn primary" id="nameSave" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="tripModal" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle">
+    <div class="sheet">
+      <h3 id="tripModalTitle">여행 설정</h3>
+      <p>제목·부제·출발일을 바꾸면 모든 날짜가 새로 계산돼요.</p>
+      <div class="fld"><label for="tripTitleInput">여행 제목</label><input class="field" id="tripTitleInput" type="text" maxlength="30"></div>
+      <div class="fld"><label for="tripSubInput">부제 (나라·한 줄 소개)</label><input class="field" id="tripSubInput" type="text" maxlength="60"></div>
+      <div class="fld"><label for="tripStartInput">출발일</label><input class="field" id="tripStartInput" type="date"></div>
+      <p class="store-note" id="tripLenNote">현재 28일 일정</p>
+      <div class="row">
+        <button class="btn" id="tripCancel" type="button">닫기</button>
+        <button class="btn primary" id="tripSave" type="button">저장</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="tripNew" type="button">🆕 새 여행 만들기</button>
+        <button class="btn gold" id="tripSample" type="button">🌎 남미 28일 샘플 복원</button>
+      </div>
+      <p class="store-note" style="margin-top:8px">새 여행을 만들면 화면이 빈 일정표로 바뀌어요. 이전에 쓴 일기와 사진은 지워지지 않고 그대로 보관돼요.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="sheet">
+      <h3 id="installTitle">홈 화면에 추가하기</h3>
+      <p>한 번 추가해 두면 앱처럼 바로 열려요. 여행 중에 링크를 다시 찾을 필요가 없어요.</p>
+      <div class="os"><b>📱 안드로이드 (Chrome)</b>오른쪽 위 ⋮ 메뉴 → <b>홈 화면에 추가</b> → 추가</div>
+      <div class="os"><b>🍎 아이폰 (Safari)</b>아래쪽 공유 버튼(□↑) → <b>홈 화면에 추가</b> → 추가</div>
+      <div class="os"><b>💻 컴퓨터</b>주소창 오른쪽 설치 아이콘을 누르거나 즐겨찾기에 저장해 두세요.</div>
+      <div class="row"><button class="btn primary" id="installClose" type="button">알겠어요</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="sheet">
+      <h3 id="confirmTitle">확인</h3>
+      <p id="confirmMsg"></p>
+      <div class="row">
+        <button class="btn" id="confirmNo" type="button">취소</button>
+        <button class="btn primary" id="confirmYes" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lb-top"><span id="lbCount">1 / 1</span><span class="grow"></span><button class="lb-btn" id="lbClose" type="button">닫기</button></div>
+    <div class="lb-img"><img id="lbImg" alt="여행 사진"></div>
+    <div class="lb-bot">
+      <button class="lb-btn" id="lbPrev" type="button">← 이전</button>
+      <button class="lb-btn" id="lbDel" type="button">🗑 이 사진 지우기</button>
+      <button class="lb-btn" id="lbNext" type="button">다음 →</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ══════════════════ constants ══════════════════ */
+var LS = 'sa28_diary_v1_';
+var DB_NAME = 'sa28_diary_photos_v1';
+var STORE = 'photos';
+var WD = ['일','월','화','수','목','금','토'];
+var MOODS = [
+  {k:'love', e:'😍', label:'최고'},
+  {k:'tear', e:'🥹', label:'감동'},
+  {k:'wow',  e:'🤩', label:'놀라움'},
+  {k:'peak', e:'🏔️', label:'장관'},
+  {k:'tired',e:'😴', label:'지침'},
+  {k:'wine', e:'🍷', label:'여유'},
+  {k:'cold', e:'🥶', label:'추움'}
+];
+var CHECK_ITEMS = [
+  '여권 (유효기간 6개월 이상) · 여권 사본 1장',
+  '해외여행자보험 증서 (고산·트레킹 보장 확인)',
+  '상비약: 고산병약·지사제·멀미약·소염진통제',
+  '선크림 SPF50 · 선글라스 · 모자 (우유니 자외선 강해요)',
+  '방수 바람막이 · 플리스 · 트레킹화',
+  '보조배터리 · 멀티 어댑터 (A/C 타입)',
+  '현금(달러) 소액권 · 카드 2장 따로 보관',
+  '휴대폰 잠금·분실 대비 (사진 백업 켜 두기)',
+  '소매치기 대비: 가방 앞으로, 폰은 주머니에 넣지 않기',
+  '모기기피제 (이과수·리우)',
+  '멀미약 (바예스타 섬·비글해협 보트)',
+  '여행 일정표 사본 (이 페이지 홈 화면 추가!)'
+];
+var SAMPLE_TRIP = {
+  title: '남미 28일 여행일기',
+  subtitle: '페루 · 볼리비아 · 칠레 · 아르헨티나 · 브라질',
+  start: '2026-12-28',
+  sample: true,
+  weeks: {1:'1주 페루', 2:'2주 볼·칠', 3:'3주 파타고니아', 4:'4주 이과수·리우'}
+};
+var SAMPLE_DAYS = [
+  {id:'sa01', flag:'🇵🇪', country:'페루', city:'리마', title:'인천 → 경유지 → 리마 도착', note:'긴 비행 끝. 도착하면 짐 풀고 푹 쉬기 · 시차 -14시간', tz:-14, alt:'', star:false, week:1},
+  {id:'sa02', flag:'🇵🇪', country:'페루', city:'리마', title:'리마 시티투어', note:'아르마스 광장 · 산프란시스코 성당 · 미라플로레스 · 사랑의 공원 / 소매치기 주의', tz:-14, alt:'', star:false, week:1},
+  {id:'sa03', flag:'🇵🇪', country:'페루', city:'와카치나', title:'와카치나 사막 오아시스', note:'버기카 · 샌드보딩 · 석양 / 이카 숙박', tz:-14, alt:'', star:false, week:1},
+  {id:'sa04', flag:'🇵🇪', country:'페루', city:'파라카스 → 리마', title:'바예스타 섬 보트투어', note:'펭귄 · 바다사자 보고 리마로 귀환 / 배 멀미약 미리', tz:-14, alt:'', star:false, week:1},
+  {id:'sa05', flag:'🇵🇪', country:'페루', city:'쿠스코 → 우루밤바', title:'리마 → 쿠스코 시티투어', note:'12각돌 · 아르마스 광장 / 고산 적응 시작, 물 많이', tz:-14, alt:'3,400m', star:false, week:1},
+  {id:'sa06', flag:'🇵🇪', country:'페루', city:'마추픽추', title:'마추픽추 1일 투어', note:'해발 2,430m · 파노라마 열차 / 새벽 출발, 여권 챙기기', tz:-14, alt:'2,430m', star:true, week:1},
+  {id:'sa07', flag:'🇵🇪', country:'페루', city:'성스러운 계곡 → 쿠스코', title:'성스러운 계곡', note:'오얀따이탐보 · 모라이 · 살리네라스 · 삭사이와망', tz:-14, alt:'3,700m', star:false, week:1},
+  {id:'sa08', flag:'🇧🇴', country:'볼리비아', city:'라파즈', title:'쿠스코 → 라파즈', note:'케이블카 · 마녀시장 · 킬리킬리 전망대 / 고산 주의', tz:-13, alt:'3,600m', star:false, week:2},
+  {id:'sa09', flag:'🇧🇴', country:'볼리비아', city:'라파즈 · 티티카카', title:'달의계곡 + 티티카카 호수', note:'토토라 배 · 해발 3,812m / 고산 주의', tz:-13, alt:'3,812m', star:false, week:2},
+  {id:'sa10', flag:'🇧🇴', country:'볼리비아', city:'우유니', title:'우유니 소금사막 1일차', note:'기차무덤 · 염전마을 · 만국기 광장 · 선셋+와인', tz:-13, alt:'3,500m', star:true, week:2},
+  {id:'sa11', flag:'🇧🇴', country:'볼리비아', city:'우유니 · 알티플라노', title:'우유니 2일차 · 로드트립', note:'플라밍고 · 사막 · 호수지대 / 고산 주의', tz:-13, alt:'4,000m', star:false, week:2},
+  {id:'sa12', flag:'🇧🇴', country:'볼리비아 → 칠레', city:'우유니 → 깔라마', title:'우유니 3일차 → 칠레 국경', note:'라구나 콜로라다 · 간헐천 · 천연온천 → 깔라마', tz:-12, alt:'4,300m', star:false, week:2},
+  {id:'sa13', flag:'🇨🇱', country:'칠레', city:'산티아고', title:'깔라마 → 산티아고 시티투어', note:'벨라비스타 · 스카이 코스타네라 전망대', tz:-12, alt:'', star:false, week:2},
+  {id:'sa14', flag:'🇨🇱', country:'칠레', city:'발파라이소', title:'발파라이소 + 베라몬테', note:'알록달록 항구마을 · 와이너리 투어·시음', tz:-12, alt:'', star:false, week:2},
+  {id:'sa15', flag:'🇨🇱', country:'칠레', city:'푸에르토 나탈레스', title:'산티아고 → 푸에르토 나탈레스', note:'푼타아레나스 경유 · 자유시간 / 파타고니아 바람 대비', tz:-12, alt:'', star:false, week:3},
+  {id:'sa16', flag:'🇨🇱', country:'칠레', city:'토레스 델 파이네', title:'토레스 델 파이네 1일 투어', note:'페오에 · 그레이 호수 → 아르헨티나 칼라파테', tz:-12, alt:'', star:true, week:3},
+  {id:'sa17', flag:'🇦🇷', country:'아르헨티나', city:'엘 찰텐', title:'피츠로이 트레킹', note:'4시간 · 카프리 호수 / 트레킹화·방수 준비', tz:-12, alt:'', star:false, week:3},
+  {id:'sa18', flag:'🇦🇷', country:'아르헨티나', city:'모레노 빙하', title:'페리토 모레노 빙하 크루즈', note:'빙하 앞에서 듣는 우레 소리 → 우수아이아', tz:-12, alt:'', star:true, week:3},
+  {id:'sa19', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아', title:'우수아이아 비글해협 투어', note:'빨간 등대 · 브리지드섬 / 세상 끝의 바람', tz:-12, alt:'', star:false, week:3},
+  {id:'sa20', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아 → 부에노스', title:'땅끝마을 기차 + 국립공원', note:'티에라 델 푸에고 산책 → 부에노스아이레스', tz:-12, alt:'', star:false, week:3},
+  {id:'sa21', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'부에노스 + 탱고 디너쇼', note:'엘 아테네오 · 라 보카 / 밤은 탱고', tz:-12, alt:'', star:true, week:3},
+  {id:'sa22', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'티그레 유람선 + 국립미술관', note:'월요일 휴관이면 토르토니 커피샵 / 저녁은 아사도', tz:-12, alt:'', star:false, week:4},
+  {id:'sa23', flag:'🇦🇷', country:'아르헨티나', city:'이과수', title:'아르헨티나 이과수 폭포', note:'악마의 목구멍 → 브라질 이과수로 이동', tz:-12, alt:'', star:true, week:4},
+  {id:'sa24', flag:'🇧🇷', country:'브라질', city:'이과수', title:'브라질 이과수 폭포', note:'마꾸꼬 보트투어 · 헬기(선택) + 라파인쇼 슈하스코', tz:-12, alt:'', star:true, week:4},
+  {id:'sa25', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'이과수 → 리우 도착', note:'이동일 · 자유일정 / 해변 산책', tz:-12, alt:'', star:false, week:4},
+  {id:'sa26', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'리우 시티투어 → 경유지 출발', note:'코르코바도 예수상 · 빵지아수까르 케이블카', tz:-12, alt:'', star:true, week:4},
+  {id:'sa27', flag:'✈️', country:'이동', city:'경유지', title:'경유지 → 인천 이동', note:'기내에서 일기 마무리하기 좋은 날', tz:null, alt:'', star:false, week:4},
+  {id:'sa28', flag:'🇰🇷', country:'한국', city:'인천', title:'인천 도착 · 28일 완주', note:'수고했어요, 28일 완주! 🎉', tz:0, alt:'', star:false, week:4}
+];
+
+var LAND = 'M 98.4,74.2 L 117.8,61.8 L 130.4,49.5 L 161.1,33.8 L 180.5,41.7 L 202.2,50.6 L 245.5,51.8 L 274.0,52.9 L 290.0,75.3 L 319.6,97.7 L 353.8,105.5 L 388.0,120.1 L 410.8,152.6 L 426.8,173.8 L 454.1,183.9 L 484.9,198.5 L 519.1,204.1 L 545.3,214.2 L 575.0,234.3 L 585.2,254.5 L 580.7,276.9 L 556.7,299.3 L 538.5,326.2 L 533.9,364.2 L 520.2,400.1 L 506.6,424.7 L 483.8,431.4 L 465.5,439.3 L 433.6,461.7 L 425.6,489.7 L 406.2,512.1 L 383.4,540.1 L 360.6,560.2 L 332.1,563.6 L 321.9,579.3 L 326.4,601.7 L 274.0,619.6 L 255.8,637.5 L 239.8,654.3 L 229.5,675.6 L 212.4,692.4 L 217.0,708.1 L 199.9,735.0 L 191.9,757.4 L 201.0,771.9 L 169.1,779.8 L 141.8,771.9 L 125.8,742.8 L 124.7,709.2 L 130.4,681.2 L 131.5,653.2 L 141.8,630.8 L 145.2,602.8 L 155.4,573.7 L 164.6,546.8 L 165.7,507.6 L 171.4,474.0 L 177.1,444.9 L 178.2,418.0 L 179.4,384.4 L 171.4,366.5 L 148.6,355.3 L 123.5,339.6 L 107.6,323.9 L 95.0,304.9 L 77.9,281.4 L 62.0,259.0 L 55.1,238.8 L 56.3,220.9 L 68.8,204.1 L 62.0,189.5 L 68.8,176.1 L 77.9,162.6 L 84.8,155.9 L 97.3,142.5 L 98.4,119.0 L 97.3,93.2 Z';
+var TIERRA = 'M 178.2,767.4 L 198.8,760.7 L 226.1,770.8 L 239.8,785.4 L 221.6,791.0 L 198.8,794.3 L 173.7,786.5 L 153.2,776.4 L 139.5,769.7 L 157.7,764.1 Z';
+var ROUTE = 'M 102.5,306.6 Q 117.5,329.4 143.0,331.4 Q 168.5,333.5 158.5,324.5 Q 148.5,315.5 176.3,335.9 Q 204.2,356.4 211.6,378.6 Q 218.9,400.8 197.2,473.5 Q 175.4,546.2 159.4,646.4 Q 143.5,746.5 153.0,737.5 Q 162.5,728.5 182.3,757.0 Q 202.2,785.4 258.8,672.2 Q 315.3,559.1 337.0,508.2 Q 358.6,457.4 423.6,442.8 L 488.7,428.2';
+var MAP_STOPS = [
+  {id:'sa01', x:102.5, y:306.6, label:'리마',      ha:'end',   dx:-12, dy:8,  star:false},
+  {id:'sa03', x:117.5, y:329.4, label:'와카치나',  ha:'end',   dx:-12, dy:17, star:false},
+  {id:'sa05', x:168.5, y:333.5, label:'쿠스코',    ha:'start', dx:12,  dy:4,  star:false},
+  {id:'sa06', x:148.5, y:315.5, label:'마추픽추',  ha:'end',   dx:-12, dy:-8, star:true},
+  {id:'sa08', x:204.2, y:356.4, label:'라파즈',    ha:'start', dx:12,  dy:4,  star:false},
+  {id:'sa10', x:218.9, y:400.8, label:'우유니',    ha:'start', dx:12,  dy:4,  star:true},
+  {id:'sa13', x:175.4, y:546.2, label:'산티아고',  ha:'end',   dx:-12, dy:4,  star:false},
+  {id:'sa16', x:143.5, y:746.5, label:'토레스델파이네', ha:'end', dx:-10, dy:4, star:true},
+  {id:'sa18', x:162.5, y:728.5, label:'모레노빙하', ha:'end',  dx:-10, dy:-7, star:true},
+  {id:'sa19', x:202.2, y:785.4, label:'우수아이아', ha:'start', dx:12, dy:6, star:false},
+  {id:'sa21', x:315.3, y:559.1, label:'부에노스',  ha:'start', dx:12,  dy:4,  star:true},
+  {id:'sa23', x:358.6, y:457.4, label:'이과수',    ha:'start', dx:12,  dy:4,  star:true},
+  {id:'sa26', x:488.7, y:428.2, label:'리우',      ha:'end',   dx:-12, dy:-7, star:true}
+];
+
+/* ══════════════════ helpers ══════════════════ */
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function pad(n){ return String(n).length < 2 ? '0' + n : String(n); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function uid(){ return 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function trimStr(s, n){ var t = String(s == null ? '' : s).trim(); return t.length > n ? t.slice(0, n) : t; }
+
+function lsGet(k, dflt){
+  try{ var v = localStorage.getItem(LS + k); return v === null ? dflt : JSON.parse(v); }
+  catch(e){ return dflt; }
+}
+function lsSet(k, v){
+  try{ localStorage.setItem(LS + k, JSON.stringify(v)); return true; }
+  catch(e){ return false; }
+}
+
+/* ══════════════════ time ══════════════════ */
+function wall(tzHours){
+  var t = new Date(Date.now() + tzHours * 3600000);
+  return {y:t.getUTCFullYear(), m:t.getUTCMonth() + 1, d:t.getUTCDate(), h:t.getUTCHours(), mi:t.getUTCMinutes(), s:t.getUTCSeconds()};
+}
+function dowOf(o){ return new Date(Date.UTC(o.y, o.m - 1, o.d)).getUTCDay(); }
+function parseISO(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if(!m) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+}
+function isoFromUTC(ms){
+  var t = new Date(ms);
+  return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
+}
+function kstToday(){ return wall(9); }
+
+/* ══════════════════ state ══════════════════ */
+var trip = lsGet('trip', null);
+var days = lsGet('days', null);
+var entries = lsGet('entries', {}) || {};
+var checks = lsGet('tips', {}) || {};
+var profile = lsGet('profile', {}) || {};
+var photos = {};               /* dayId -> [{id,url,at}] */
+var photoUrls = [];
+var photosOK = true;
+var openIds = {};
+var weekFilter = 'all';
+var statusFilter = 'all';
+var query = '';
+var currentView = 'schedule';
+var saveTimer = null;
+
+function saneDay(d){
+  d = d || {};
+  var tz = d.tz;
+  if(tz === '' || tz === undefined) tz = null;
+  else if(tz !== null) tz = Number(tz);
+  return {
+    id: d.id || uid(),
+    flag: trimStr(d.flag, 4),
+    country: trimStr(d.country, 24),
+    city: trimStr(d.city, 60),
+    title: trimStr(d.title, 120),
+    note: trimStr(d.note, 400),
+    memo: trimStr(d.memo, 90),
+    tz: (tz === null || isNaN(tz)) ? null : tz,
+    alt: trimStr(d.alt, 24),
+    star: !!d.star,
+    week: d.week ? Number(d.week) : null
+  };
+}
+if(!trip || typeof trip !== 'object' || !trip.start){
+  trip = clone(SAMPLE_TRIP);
+  lsSet('trip', trip);
+}
+if(!Array.isArray(days)){
+  days = clone(SAMPLE_DAYS);
+  lsSet('days', days);
+} else {
+  days = days.map(saneDay);
+}
+
+/* ══════════════════ dates of the trip ══════════════════ */
+function baseUTC(){ return parseISO(trip.start); }
+function dateOfIdx(i){
+  var b = baseUTC();
+  if(b === null) return null;
+  var t = new Date(b + i * 86400000);
+  return {y:t.getUTCFullYear(), m:t.getUTCMonth() + 1, d:t.getUTCDate(), dow:t.getUTCDay()};
+}
+function mdOf(i){ var d = dateOfIdx(i); return d ? d.m + '/' + d.d : ''; }
+function wdOf(i){ var d = dateOfIdx(i); return d ? WD[d.dow] : ''; }
+function dottedOf(i){ var d = dateOfIdx(i); return d ? d.y + '.' + pad(d.m) + '.' + pad(d.d) : ''; }
+function isoOf(i){ var d = dateOfIdx(i); return d ? isoFromUTC(Date.UTC(d.y, d.m - 1, d.d)) : ''; }
+function rangeText(){
+  if(!days.length) return '일정을 만들어 보세요';
+  return dottedOf(0) + ' ~ ' + dottedOf(days.length - 1);
+}
+function diffFromStart(){
+  var w = kstToday();
+  var t = Date.UTC(w.y, w.m - 1, w.d);
+  var b = baseUTC();
+  if(b === null) return null;
+  return Math.round((t - b) / 86400000);
+}
+function todayIdx(){
+  var df = diffFromStart();
+  if(df === null || df < 0 || df >= days.length) return -1;
+  return df;
+}
+function weekOf(d, i){ return d.week || (Math.floor(i / 7) + 1); }
+function weekLabel(w){ return (trip.weeks && trip.weeks[w]) || (w + '주차'); }
+
+/* ══════════════════ entries ══════════════════ */
+function entryOf(id){ return entries[id] || {}; }
+function hasContent(e, nn){
+  if(!e) return !!nn;
+  return !!(nn) || !!(e.diary && e.diary.trim()) || !!(e.best && e.best.trim()) || !!e.mood || !!e.rating || !!e.done;
+}
+function writtenCount(){
+  var n = 0;
+  days.forEach(function(d){
+    var e = entries[d.id];
+    if(e && ((e.diary && e.diary.trim()) || (e.best && e.best.trim()) || e.mood || e.rating)) n++;
+  });
+  return n;
+}
+function doneCount(){ var n = 0; days.forEach(function(d){ if(entries[d.id] && entries[d.id].done) n++; }); return n; }
+function photoCount(){ var n = 0; days.forEach(function(d){ n += (photos[d.id] || []).length; }); return n; }
+function moodEmoji(k){ for(var i = 0; i < MOODS.length; i++){ if(MOODS[i].k === k) return MOODS[i].e; } return ''; }
+function moodLabel(k){ for(var i = 0; i < MOODS.length; i++){ if(MOODS[i].k === k) return MOODS[i].label; } return ''; }
+
+function persist(part){
+  if(part === 'entries') lsSet('entries', entries);
+  else if(part === 'days') lsSet('days', days);
+  else if(part === 'trip') lsSet('trip', trip);
+}
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ lsSet('entries', entries); }, 400);
+}
+function persistNow(){
+  clearTimeout(saveTimer);
+  lsSet('entries', entries);
+  lsSet('days', days);
+  lsSet('trip', trip);
+}
+
+/* ══════════════════ photos: IndexedDB ══════════════════ */
+var dbPromise = null;
+function idbOpen(){
+  if(dbPromise) return dbPromise;
+  dbPromise = new Promise(function(res, rej){
+    if(!window.indexedDB){ rej(new Error('no-indexeddb')); return; }
+    var rq;
+    try{ rq = indexedDB.open(DB_NAME, 1); }catch(e){ rej(e); return; }
+    rq.onupgradeneeded = function(){
+      var db = rq.result;
+      if(!db.objectStoreNames.contains(STORE)){
+        var st = db.createObjectStore(STORE, {keyPath:'id', autoIncrement:true});
+        st.createIndex('dayId', 'dayId', {unique:false});
+      }
+    };
+    rq.onsuccess = function(){ res(rq.result); };
+    rq.onerror = function(){ rej(rq.error || new Error('idb-open')); };
+    rq.onblocked = function(){ rej(new Error('idb-blocked')); };
+  });
+  return dbPromise;
+}
+function idbAdd(rec){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(STORE, 'readwrite');
+      var rq = tx.objectStore(STORE).add(rec);
+      rq.onsuccess = function(){ res(rq.result); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbGetAll(){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(STORE, 'readonly');
+      var rq = tx.objectStore(STORE).getAll();
+      rq.onsuccess = function(){ res(rq.result || []); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbGet(id){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(STORE, 'readonly');
+      var rq = tx.objectStore(STORE).get(id);
+      rq.onsuccess = function(){ res(rq.result); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbDel(id){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(STORE, 'readwrite');
+      var rq = tx.objectStore(STORE).delete(id);
+      rq.onsuccess = function(){ res(true); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function loadPhotos(){
+  return idbGetAll().then(function(all){
+    photoUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} });
+    photoUrls = [];
+    photos = {};
+    all.sort(function(a, b){ return (a.at || 0) - (b.at || 0); });
+    all.forEach(function(r){
+      var u = URL.createObjectURL(r.thumb || r.full);
+      photoUrls.push(u);
+      (photos[r.dayId] = photos[r.dayId] || []).push({id:r.id, url:u, at:r.at});
+    });
+  }).catch(function(err){
+    photosOK = false;
+    if(window.console) console.warn('IndexedDB unavailable:', err && err.message);
+  });
+}
+
+/* ---- image compression ---- */
+function loadImgEl(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){ URL.revokeObjectURL(url); res(img); };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('decode')); };
+    img.src = url;
+  });
+}
+function toBitmap(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file, {imageOrientation:'from-image'})
+      .catch(function(){ return createImageBitmap(file); })
+      .catch(function(){ return loadImgEl(file); });
+  }
+  return loadImgEl(file);
+}
+function drawBlob(src, w, h, q){
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(src, 0, 0, w, h);
+  return new Promise(function(res, rej){
+    if(!c.toBlob){ rej(new Error('toBlob')); return; }
+    c.toBlob(function(b){ b ? res(b) : rej(new Error('blob')); }, 'image/jpeg', q);
+  });
+}
+function compress(file){
+  return toBitmap(file).then(function(bmp){
+    var w = bmp.width, h = bmp.height;
+    if(!w || !h) throw new Error('empty');
+    var fullMax = 1080, thumbMax = 360;
+    var fs = Math.min(1, fullMax / Math.max(w, h));
+    var ts = Math.min(1, thumbMax / Math.max(w, h));
+    var fw = Math.max(1, Math.round(w * fs)), fh = Math.max(1, Math.round(h * fs));
+    var tw = Math.max(1, Math.round(w * ts)), th = Math.max(1, Math.round(h * ts));
+    return drawBlob(bmp, fw, fh, 0.78).then(function(full){
+      return drawBlob(bmp, tw, th, 0.62).then(function(thumb){
+        if(bmp.close) bmp.close();
+        return {full: full, thumb: thumb, w: fw, h: fh};
+      });
+    });
+  });
+}
+
+/* ══════════════════ toast / confirm / copy ══════════════════ */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+}
+var confirmResolve = null;
+function askConfirm(title, msg, okLabel){
+  $('#confirmTitle').textContent = title;
+  $('#confirmMsg').textContent = msg;
+  $('#confirmYes').textContent = okLabel || '확인';
+  $('#confirmModal').classList.add('on');
+  return new Promise(function(res){ confirmResolve = res; });
+}
+function closeConfirm(v){
+  $('#confirmModal').classList.remove('on');
+  if(confirmResolve){ var r = confirmResolve; confirmResolve = null; r(v); }
+}
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){ return true; }).catch(function(){ return legacyCopy(t); });
+  }
+  return Promise.resolve(legacyCopy(t));
+}
+function legacyCopy(t){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, t.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function showTextSheet(title, text){
+  var m = document.createElement('div');
+  m.className = 'modal on';
+  m.innerHTML = '<div class="sheet"><h3></h3><p>아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>' +
+    '<textarea class="field" style="min-height:220px" readonly></textarea>' +
+    '<div class="row"><button class="btn primary" type="button">닫기</button></div></div>';
+  m.querySelector('h3').textContent = title;
+  var ta = m.querySelector('textarea');
+  ta.value = text;
+  m.querySelector('button').addEventListener('click', function(){ document.body.removeChild(m); });
+  m.addEventListener('click', function(ev){ if(ev.target === m) document.body.removeChild(m); });
+  document.body.appendChild(m);
+  setTimeout(function(){ ta.focus(); ta.select(); }, 60);
+}
+
+/* ══════════════════ render: hero ══════════════════ */
+function titleLines(){
+  var t = trip.title || '여행일기';
+  if(t === '남미 28일 여행일기') return '남미 28일\n여행일기';
+  return t;
+}
+function heroDay(){
+  if(!days.length) return null;
+  var df = diffFromStart();
+  if(df === null) return days[0];
+  if(df < 0) return days[0];
+  if(df < days.length) return days[df];
+  return days[days.length - 1];
+}
+function renderHero(){
+  $('#heroTitle').innerHTML = esc(titleLines()).replace(/\n/g, '<br>');
+  $('#heroRange').textContent = rangeText();
+  $('#heroSub').textContent = trip.subtitle || (days.length + '일 여행');
+  var who = $('#whoLine');
+  if(profile.name){ who.textContent = profile.name + '님의 여행 기록'; who.classList.add('on'); }
+  else { who.textContent = ''; who.classList.remove('on'); }
+  $('#nameLabel').textContent = profile.name ? profile.name : '이름';
+  document.title = (trip.title || '여행일기') + ' · ' + rangeText();
+}
+function renderToday(){
+  var df = diffFromStart();
+  var len = days.length;
+  var cur = heroDay();
+  var numEl = $('#ddayNum'), tagEl = $('#ddayTag');
+  var whenEl = $('#todayWhen'), cityEl = $('#todayCity'), noteEl = $('#todayNote');
+  var badges = [];
+
+  if(!len){
+    numEl.textContent = 'D-0'; tagEl.textContent = 'EMPTY';
+    whenEl.textContent = '아직 일정이 없어요';
+    cityEl.innerHTML = '<span class="fl">📝</span> 새 여행을 만들어 보세요';
+    noteEl.textContent = '⚙️ 설정에서 출발일을 정하고, ＋ 일정 추가로 날짜를 만들어 보세요.';
+    $('#todayBadges').innerHTML = '';
+    $('#progLabel').textContent = '여정 0 / 0일';
+    $('#progPct').textContent = '0%';
+    $('#progFill').style.width = '0%';
+    return;
+  }
+
+  if(df === null){
+    numEl.textContent = 'D-?'; tagEl.textContent = 'DATE';
+    whenEl.textContent = '출발일을 확인해 주세요';
+    cityEl.innerHTML = '<span class="fl">📅</span> ' + esc(trip.start);
+    noteEl.textContent = '⚙️ 설정에서 출발일을 다시 정해 주세요.';
+  } else if(df < 0){
+    numEl.textContent = 'D' + df; tagEl.textContent = 'BEFORE';
+    whenEl.textContent = '출발까지 ' + (-df) + '일';
+    cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '🌎') + '</span> ' + esc(cur.city || '여행지');
+    noteEl.textContent = '출발 전이에요. ' + (cur.title || '') + (cur.note ? ' · ' + cur.note : '');
+    if(cur.alt) badges.push('<span class="badge alt">⚠️ ' + esc(cur.alt) + '</span>');
+    if(cur.star) badges.push('<span class="badge star">⭐ 하이라이트</span>');
+  } else if(df < len){
+    numEl.textContent = 'D+' + (df + 1); tagEl.textContent = 'TODAY';
+    whenEl.textContent = mdOf(df) + ' (' + wdOf(df) + ') · ' + (df + 1) + '일차';
+    cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '📍') + '</span> ' + esc(cur.city || '오늘의 여행지');
+    noteEl.textContent = (cur.title ? cur.title : '') + (cur.note ? ' — ' + cur.note : '');
+    if(cur.star) badges.push('<span class="badge star">⭐ 하이라이트</span>');
+    if(cur.alt) badges.push('<span class="badge alt">⚠️ 고산 ' + esc(cur.alt) + '</span>');
+    if(cur.country) badges.push('<span class="badge teal">' + esc(cur.country) + '</span>');
+    if(cur.tz !== null && cur.tz !== undefined) badges.push('<span class="badge plain">시차 ' + (cur.tz > 0 ? '+' : '') + cur.tz + 'h</span>');
+  } else {
+    numEl.textContent = 'D+' + len; tagEl.textContent = 'FINISH';
+    whenEl.textContent = '여행 완주 🎉';
+    cityEl.innerHTML = '<span class="fl">🏁</span> ' + len + '일을 다녀왔어요';
+    noteEl.textContent = '기록한 날 ' + writtenCount() + '일 · 사진 ' + photoCount() + '장 · 별점 평균 ' + avgRating() + '점';
+    badges.push('<span class="badge star">🎉 28일 완주</span>');
+  }
+
+  $('#todayBadges').innerHTML = badges.join('');
+
+  var pct = df === null || df < 0 ? 0 : Math.min(100, Math.round(((Math.min(df, len - 1) + 1) / len) * 100));
+  $('#progLabel').textContent = '여정 ' + (df === null || df < 0 ? 0 : Math.min(df + 1, len)) + ' / ' + len + '일';
+  $('#progPct').textContent = pct + '%';
+  $('#progFill').style.width = pct + '%';
+}
+function avgRating(){
+  var sum = 0, n = 0;
+  days.forEach(function(d){
+    var e = entries[d.id];
+    if(e && e.rating){ sum += e.rating; n++; }
+  });
+  return n ? (Math.round((sum / n) * 10) / 10).toFixed(1) : '-';
+}
+
+/* ══════════════════ render: clocks ══════════════════ */
+function tick(){
+  var k = wall(9);
+  $('#clockKST').textContent = pad(k.h) + ':' + pad(k.mi) + ':' + pad(k.s);
+  $('#kstDate').textContent = k.m + '월 ' + k.d + '일 (' + WD[dowOf(k)] + ')';
+  var cur = heroDay();
+  var tz = cur && cur.tz !== null && cur.tz !== undefined ? cur.tz : null;
+  if(tz === null){
+    $('#clockLocal').textContent = '--:--';
+    $('#localDate').textContent = '이동 중';
+    $('#clockCityLabel').textContent = '📍 현지 시간';
+  } else {
+    var l = wall(9 + tz);
+    $('#clockLocal').textContent = pad(l.h) + ':' + pad(l.mi) + ':' + pad(l.s);
+    $('#localDate').textContent = l.m + '월 ' + l.d + '일 (' + WD[dowOf(l)] + ')';
+    $('#clockCityLabel').textContent = '📍 ' + (cur.city || '현지') + ' 시간';
+  }
+}
+
+/* ══════════════════ render: day list ══════════════════ */
+function tzOptions(sel){
+  var opts = ['<option value="">시차 없음</option>'];
+  for(var v = -14; v <= 12; v++){
+    opts.push('<option value="' + v + '"' + (sel === v ? ' selected' : '') + '>' +
+      (v > 0 ? '+' : '') + v + '시간' + (v === -14 ? ' (페루)' : v === -13 ? ' (볼리비아)' : v === -12 ? ' (칠레·아르헨)' : v === 0 ? ' (한국)' : '') +
+      '</option>');
+  }
+  return opts.join('');
+}
+function photoStrip(list){
+  if(!list || !list.length){
+    return '<div class="photo-empty">아직 사진이 없어요.<br>아래 <b>📷 사진 추가</b>로 오늘의 사진을 담아 보세요.</div>';
+  }
+  return list.map(function(p){
+    return '<div class="thumb">' +
+      '<img src="' + p.url + '" alt="여행 사진" loading="lazy" data-act="zoom" data-pid="' + p.id + '">' +
+      '<button class="x" type="button" data-act="delphoto" data-pid="' + p.id + '" aria-label="사진 삭제">✕</button>' +
+      '</div>';
+  }).join('');
+}
+function dayCard(d, i, isToday){
+  var e = entryOf(d.id);
+  var ph = photos[d.id] || [];
+  var open = !!openIds[d.id];
+  var dateLabel = mdOf(i) + ' (' + wdOf(i) + ')';
+  var foot = [];
+  if(d.star) foot.push('<span class="badge star">⭐ 하이라이트</span>');
+  if(d.alt) foot.push('<span class="badge alt">⚠️ ' + esc(d.alt) + '</span>');
+  if(e.done) foot.push('<span class="mini on">✓ 다녀옴</span>');
+  if(e.diary && e.diary.trim()) foot.push('<span class="mini on">📝 ' + e.diary.trim().length + '자</span>');
+  if(ph.length) foot.push('<span class="mini">📷 ' + ph.length + '</span>');
+  if(e.mood) foot.push('<span class="mini">' + moodEmoji(e.mood) + '</span>');
+  if(e.rating) foot.push('<span class="mini" style="color:#C08A20;letter-spacing:-1px">' + new Array(e.rating + 1).join('★') + '</span>');
+  if(d.memo) foot.push('<span class="mini memo">📌 ' + esc(d.memo) + '</span>');
+
+  var moods = MOODS.map(function(m){
+    return '<button class="mood' + (e.mood === m.k ? ' on' : '') + '" type="button" data-act="mood" data-v="' + m.k + '" aria-label="기분 ' + m.label + '" title="' + m.label + '">' + m.e + '</button>';
+  }).join('');
+  var stars = '';
+  for(var s = 1; s <= 5; s++){
+    stars += '<button class="star' + ((e.rating || 0) >= s ? ' on' : '') + '" type="button" data-act="rate" data-v="' + s + '" aria-label="별점 ' + s + '점">★</button>';
+  }
+
+  return '<article class="day' + (open ? ' open' : '') + (e.done ? ' done' : '') + (isToday ? ' today-card' : '') + '" data-id="' + d.id + '">' +
+    '<div class="day-head" data-act="toggle" role="button" tabindex="0" aria-expanded="' + open + '">' +
+      '<div class="day-no"><b>' + (i + 1) + '</b><small>' + mdOf(i) + '</small><span class="tb-day">' + wdOf(i) + '</span></div>' +
+      '<div class="day-body">' +
+        '<div class="day-topline">' +
+          '<span class="day-date">' + dateLabel + '</span>' +
+          (d.flag ? '<span class="day-fl">' + esc(d.flag) + '</span>' : '') +
+          '<span class="day-country">' + esc(d.country || '') + '</span>' +
+        '</div>' +
+        '<h3 class="day-title">' + esc(d.title || d.city || '일정을 적어 보세요') + '</h3>' +
+        (d.note ? '<p class="day-note">' + esc(d.note) + '</p>' : '') +
+        '<div class="day-foot">' + foot.join('') + '</div>' +
+      '</div>' +
+      '<span class="caret">▼</span>' +
+    '</div>' +
+    '<div class="editor">' +
+      '<div class="ed-row"><div class="ed-label"><span>오늘의 기분</span></div><div class="moods">' + moods + '</div></div>' +
+      '<div class="ed-row row2">' +
+        '<div><div class="ed-label"><span>오늘의 별점</span></div><div class="stars">' + stars + '</div></div>' +
+        '<button class="donebtn' + (e.done ? ' on' : '') + '" type="button" data-act="done">' + (e.done ? '✓ 다녀옴' : '다녀옴 표시') + '</button>' +
+      '</div>' +
+      '<div class="ed-row"><div class="ed-label"><span>오늘의 베스트 한 줄</span></div>' +
+        '<input class="field" data-f="best" type="text" value="' + esc(e.best || '') + '" placeholder="가장 기억에 남는 한 장면"></div>' +
+      '<div class="ed-row"><div class="ed-label"><span>일기</span><span class="saved" data-saved>저장됨 ✓</span></div>' +
+        '<textarea class="field" data-f="diary" rows="6" placeholder="오늘은 어땠어요? 길게길게 편하게 쓰세요. 지우고 다시 써도 괜찮아요.">' + esc(e.diary || '') + '</textarea>' +
+        '<div class="counter"><span><span data-count>' + (e.diary ? e.diary.length : 0) + '</span>자</span><span>글자수 제한 없음 · 자동 저장</span></div></div>' +
+      '<div class="ed-row"><div class="ed-label"><span>사진 <span data-pcount>' + ph.length + '</span>장</span><span class="saved" data-psaved></span></div>' +
+        '<div class="photos" data-photos>' + photoStrip(ph) + '</div>' +
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;align-items:center">' +
+          '<button class="btn sm" type="button" data-act="addphoto">📷 사진 추가</button>' +
+          '<span class="mini">여러 장 한 번에 고를 수 있어요</span>' +
+        '</div>' +
+        '<input type="file" accept="image/*" multiple hidden data-file>' +
+        '<p class="store-note">사진은 넣을 때 자동으로 줄여서(긴 변 1080px · 장당 100~250KB) <b>이 기기에만</b> 저장해요. 원본은 폰 앨범에도 남겨 두세요.</p>' +
+        (photosOK ? '' : '<div class="warn">이 브라우저에서는 사진 저장(IndexedDB)이 막혀 있어요. 카카오톡 안이라면 <b>다른 브라우저로 열기</b>를 눌러 주세요.</div>') +
+      '</div>' +
+      '<div class="ed-actions">' +
+        '<button class="btn sm" type="button" data-act="copyday">📋 카톡 문구 복사</button>' +
+        '<button class="btn sm" type="button" data-act="editday">✏️ 일정 수정</button>' +
+        '<span class="grow"></span>' +
+        '<button class="btn sm danger" type="button" data-act="delday">삭제</button>' +
+      '</div>' +
+      '<div class="editform" data-form hidden>' +
+        '<div class="grid3">' +
+          '<div><label>국기</label><input class="field" data-ef="flag" maxlength="4" value="' + esc(d.flag) + '"></div>' +
+          '<div><label>도시·장소</label><input class="field" data-ef="city" maxlength="60" value="' + esc(d.city) + '"></div>' +
+          '<div><label>나라</label><input class="field" data-ef="country" maxlength="24" value="' + esc(d.country) + '"></div>' +
+        '</div>' +
+        '<div><label>일정 제목</label><input class="field" data-ef="title" maxlength="120" value="' + esc(d.title) + '"></div>' +
+        '<div><label>상세 코스</label><textarea class="field" data-ef="note" style="min-height:64px">' + esc(d.note) + '</textarea></div>' +
+        '<div class="grid2">' +
+          '<div><label>시차 (한국 기준)</label><select class="field" data-ef="tz">' + tzOptions(d.tz) + '</select></div>' +
+          '<div><label>고도·배지 (예: 3,500m)</label><input class="field" data-ef="alt" maxlength="24" value="' + esc(d.alt) + '"></div>' +
+        '</div>' +
+        '<div><label>메모 (카드에 작게 표시)</label><input class="field" data-ef="memo" maxlength="90" value="' + esc(d.memo || '') + '" placeholder="예: 입장 09:20 예약"></div>' +
+        '<div class="ck"><input type="checkbox" data-ef="star"' + (d.star ? ' checked' : '') + ' id="ck-' + d.id + '"><label for="ck-' + d.id + '" style="margin:0">⭐ 하이라이트로 표시</label></div>' +
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px">' +
+          '<button class="btn sm" type="button" data-act="cancelledit">취소</button>' +
+          '<button class="btn sm primary" type="button" data-act="saveday">이 날짜 저장</button>' +
+          '<span class="grow"></span>' +
+          '<button class="btn sm" type="button" data-act="addafter">＋ 이 뒤에 날짜</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function renderWeekChips(){
+  var ws = {};
+  days.forEach(function(d, i){ ws[weekOf(d, i)] = 1; });
+  var keys = Object.keys(ws).map(Number).sort(function(a, b){ return a - b; });
+  var html = '<button class="chip' + (weekFilter === 'all' ? ' on' : '') + '" data-week="all" type="button">전체 ' + days.length + '일</button>';
+  keys.forEach(function(w){
+    html += '<button class="chip' + (String(weekFilter) === String(w) ? ' on' : '') + '" data-week="' + w + '" type="button">' + esc(weekLabel(w)) + '</button>';
+  });
+  $('#weekChips').innerHTML = html;
+}
+function renderDays(keepScroll){
+  var sy = window.scrollY;
+  var tIdx = todayIdx();
+  var list = [];
+  days.forEach(function(d, i){
+    if(weekFilter !== 'all' && weekOf(d, i) !== Number(weekFilter)) return;
+    var e = entryOf(d.id);
+    var ph = photos[d.id] || [];
+    var written = hasContent(e, ph.length);
+    if(statusFilter === 'written' && !written) return;
+    if(statusFilter === 'blank' && written) return;
+    if(statusFilter === 'star' && !d.star) return;
+    if(query){
+      var hay = [d.city, d.country, d.title, d.note, d.memo, d.flag].join(' ').toLowerCase();
+      if(hay.indexOf(query) < 0) return;
+    }
+    list.push({d:d, i:i});
+  });
+  if(!list.length){
+    $('#dayList').innerHTML = '<div class="empty"><b>' + (days.length ? '해당하는 날짜가 없어요' : '아직 일정이 없어요') + '</b>' +
+      (days.length ? '검색어나 필터를 바꿔 보세요.' : '아래 ＋ 일정 추가로 첫날을 만들어 보세요.') + '</div>';
+  } else {
+    $('#dayList').innerHTML = list.map(function(o){ return dayCard(o.d, o.i, o.i === tIdx); }).join('');
+  }
+  autoGrowAll();
+  $('#schedCount').textContent = days.length ? (days.length + '일 중 ' + list.length + '일') : '일정 없음';
+  if(keepScroll) window.scrollTo(0, sy);
+}
+function autoGrowAll(){
+  $$('#dayList textarea[data-f="diary"]').forEach(function(ta){
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(ta.scrollHeight, 132) + 'px';
+  });
+}
+
+/* ══════════════════ render: map / countries / ribbon ══════════════════ */
+function renderMap(){
+  var present = MAP_STOPS.filter(function(s){
+    return days.some(function(d){ return d.id === s.id; });
+  });
+  var svg = $('#mapCard');
+  if(present.length >= 2){
+    svg.hidden = false;
+    $('#mapCount').textContent = present.length + '개 지점';
+    var g = '';
+    present.forEach(function(s, k){
+      var idx = -1;
+      days.forEach(function(d, i){ if(d.id === s.id) idx = i; });
+      g += '<g class="stop' + (s.star ? ' star' : '') + '" data-jump="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.label) + ' 일차로 이동">' +
+        '<circle class="dot" cx="' + s.x + '" cy="' + s.y + '" r="9"></circle>' +
+        '<text class="idx" x="' + s.x + '" y="' + (s.y + 3.2) + '" text-anchor="middle">' + (idx + 1) + '</text>' +
+        '<text class="lbl" x="' + (s.x + s.dx) + '" y="' + (s.y + s.dy) + '" text-anchor="' + s.ha + '">' + esc(s.label) + '</text>' +
+        '</g>';
+    });
+    $('#stops').innerHTML = g;
+    $('#landPath').setAttribute('d', LAND);
+    $('#landHatch').setAttribute('d', LAND);
+    $('#tierraPath').setAttribute('d', TIERRA);
+    $('#routePath').setAttribute('d', ROUTE);
+  } else {
+    svg.hidden = true;
+    $('#mapCount').textContent = days.length + '일 여정';
+  }
+
+  /* countries */
+  var byC = {};
+  days.forEach(function(d){
+    var key = d.country || '기타';
+    var o = byC[key] || (byC[key] = {n:0, flag:d.flag || '', w:0});
+    o.n++;
+    o.flag = o.flag || d.flag || '';
+    var e = entries[d.id];
+    if(e && ((e.diary && e.diary.trim()) || (e.best && e.best.trim()) || e.mood || e.rating)) o.w++;
+  });
+  $('#ctryGrid').innerHTML = Object.keys(byC).map(function(k){
+    var o = byC[k];
+    return '<div class="ctry"><small>' + esc(o.flag) + ' ' + esc(k) + '</small><b>' + o.n + '일</b><em>기록 ' + o.w + '일</em></div>';
+  }).join('') || '<div class="ctry"><small>아직</small><b>-</b><em>일정 없음</em></div>';
+
+  /* ribbon */
+  $('#ribbon').innerHTML = days.map(function(d, i){
+    return '<button class="rib' + (d.star ? ' star' : '') + '" type="button" data-jump="' + d.id + '">' +
+      '<span class="dot">' + (i + 1) + '</span>' +
+      '<span class="txt"><span class="t1">' + esc(d.flag || '') + ' ' + esc(d.city || d.title || '여정') + '</span>' +
+      '<span class="t2">' + mdOf(i) + ' (' + wdOf(i) + ') · ' + esc(d.title || '') + '</span></span></button>';
+  }).join('') || '<p class="store-note">일정이 없어요.</p>';
+}
+
+/* ══════════════════ render: journal ══════════════════ */
+function renderJournal(){
+  var written = 0, done = 0, rated = 0, sum = 0, phTotal = 0;
+  var moodCount = {};
+  var list = [];
+  days.forEach(function(d, i){
+    var e = entries[d.id] || {};
+    var ph = photos[d.id] || [];
+    phTotal += ph.length;
+    if(e.done) done++;
+    if(e.rating){ rated++; sum += e.rating; }
+    if(e.mood){ moodCount[e.mood] = (moodCount[e.mood] || 0) + 1; }
+    var hasDiary = !!(e.diary && e.diary.trim());
+    if(hasDiary) written++;
+    if(hasContent(e, ph.length)) list.push({d:d, i:i, e:e, ph:ph});
+  });
+  var topMood = '', topN = 0;
+  Object.keys(moodCount).forEach(function(k){ if(moodCount[k] > topN){ topN = moodCount[k]; topMood = k; } });
+  var avg = rated ? (sum / rated).toFixed(1) : '-';
+
+  $('#statGrid').innerHTML = [
+    statCard(written + '일', '기록한 날'),
+    statCard(done + '일', '다녀온 날'),
+    statCard(avg, '평균 별점'),
+    statCard(phTotal + '장', '모은 사진'),
+    statCard(topMood ? moodEmoji(topMood) : '-', '자주 쓴 기분'),
+    statCard(days.length + '일', '여행 길이')
+  ].join('');
+
+  if(!list.length){
+    $('#journalList').innerHTML = '<div class="empty"><b>아직 일기가 비어 있어요</b>' +
+      '일정 탭에서 날짜를 눌러 오늘의 기분·별점·일기·사진을 남겨 보세요.</div>';
+    return;
+  }
+  $('#journalList').innerHTML = '<div class="tl">' + list.map(function(o){
+    var e = o.e, d = o.d, ph = o.ph;
+    var stars = e.rating ? new Array(e.rating + 1).join('★') : '';
+    var photosHtml = ph.length ? '<div class="entry-photos">' + ph.slice(0, 9).map(function(p){
+      return '<button type="button" data-jump-photo="' + d.id + '" data-pid="' + p.id + '"><img src="' + p.url + '" alt="여행 사진" loading="lazy"></button>';
+    }).join('') + '</div>' : '';
+    return '<div class="tl-item' + (e.done ? ' teal' : '') + '">' +
+      '<div class="entry">' +
+        '<div class="entry-top">' +
+          '<span class="entry-when">' + (o.i + 1) + '일차 · ' + mdOf(o.i) + ' (' + wdOf(o.i) + ')</span>' +
+          '<span class="entry-city">' + esc(d.flag || '') + ' ' + esc(d.city || d.title || '') + '</span>' +
+          (stars ? '<span class="entry-stars">' + stars + '</span>' : '') +
+        '</div>' +
+        (e.mood ? '<p class="entry-best">' + moodEmoji(e.mood) + ' ' + moodLabel(e.mood) + (e.best ? ' — ' + esc(e.best) : '') + '</p>' :
+         (e.best ? '<p class="entry-best">⭐ ' + esc(e.best) + '</p>' : '')) +
+        (e.diary ? '<p class="entry-text">' + esc(e.diary) + '</p>' : '') +
+        photosHtml +
+        '<div class="entry-edit"><button class="btn sm" type="button" data-jump="' + d.id + '">✍️ 이어 쓰기</button></div>' +
+      '</div>' +
+    '</div>';
+  }).join('') + '</div>';
+}
+function statCard(big, small){
+  return '<div class="stat"><b>' + esc(big) + '</b><small>' + esc(small) + '</small></div>';
+}
+
+/* ══════════════════ render: tips checklist ══════════════════ */
+function renderChecklist(){
+  $('#checklist').innerHTML = CHECK_ITEMS.map(function(t, i){
+    return '<label class="check"><input type="checkbox" data-check="' + i + '"' + (checks[i] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+  }).join('');
+}
+
+/* ══════════════════ views ══════════════════ */
+function setView(name, skipScroll){
+  currentView = name;
+  $$('#tabBar .tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === name); });
+  $$('.nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === name); });
+  $$('section.view').forEach(function(s){ s.classList.toggle('on', s.id === 'view-' + name); });
+  if(name === 'journal') renderJournal();
+  if(name === 'map') renderMap();
+  if(!skipScroll){
+    var bar = $('#tabBar');
+    var y = bar.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }
+}
+function scrollToDay(id){
+  openIds[id] = true;
+  setView('schedule', true);
+  renderDays();
+  var card = document.querySelector('.day[data-id="' + id + '"]');
+  if(!card) return;
+  card.scrollIntoView({behavior: 'smooth', block: 'center'});
+  setTimeout(function(){
+    var ta = card.querySelector('textarea[data-f="diary"]');
+    if(ta){ ta.focus({preventScroll:true}); }
+  }, 420);
+}
+
+/* ══════════════════ copy / share text ══════════════════ */
+function dayShareText(d, i){
+  var e = entryOf(d.id);
+  var ph = photos[d.id] || [];
+  var df = diffFromIndex(i);
+  var lines = [];
+  lines.push('🌎 ' + (trip.title || '여행일기') + (df ? ' — D+' + df : ''));
+  lines.push(dottedOf(i) + ' (' + wdOf(i) + ') · ' + (d.flag || '') + ' ' + (d.city || ''));
+  if(d.title) lines.push(d.title);
+  if(e.best) lines.push('⭐ 오늘의 베스트: ' + e.best);
+  var meta = [];
+  if(e.mood) meta.push(moodEmoji(e.mood) + ' ' + moodLabel(e.mood));
+  if(e.rating) meta.push(new Array(e.rating + 1).join('★'));
+  if(e.done) meta.push('✓ 다녀옴');
+  if(meta.length) lines.push(meta.join(' · '));
+  if(e.diary && e.diary.trim()){
+    var txt = e.diary.trim();
+    lines.push(txt.length > 500 ? txt.slice(0, 500) + ' …' : txt);
+  }
+  if(ph.length) lines.push('📷 사진 ' + ph.length + '장');
+  return lines.join('\n');
+}
+function diffFromIndex(i){
+  var df = diffFromStart();
+  if(df === null) return null;
+  return i - df + 1;
+}
+function allShareText(){
+  var out = [];
+  out.push('🌎 ' + (trip.title || '여행일기') + (profile.name ? ' · ' + profile.name : ''));
+  out.push(rangeText() + ' · ' + days.length + '일');
+  if(trip.subtitle) out.push(trip.subtitle);
+  out.push('');
+  var any = false;
+  days.forEach(function(d, i){
+    var e = entryOf(d.id);
+    var ph = photos[d.id] || [];
+    if(!hasContent(e, ph.length)) return;
+    any = true;
+    out.push('── ' + (i + 1) + '일차 · ' + mdOf(i) + '(' + wdOf(i) + ') ' + (d.flag || '') + ' ' + (d.city || ''));
+    if(d.title) out.push(d.title);
+    if(e.mood) out.push('기분 ' + moodEmoji(e.mood) + ' ' + moodLabel(e.mood));
+    if(e.rating) out.push('별점 ' + new Array(e.rating + 1).join('★'));
+    if(e.best) out.push('⭐ 베스트: ' + e.best);
+    if(e.diary && e.diary.trim()) out.push(e.diary.trim());
+    if(ph.length) out.push('📷 사진 ' + ph.length + '장');
+    out.push('');
+  });
+  if(!any) out.push('(아직 기록한 날이 없어요)');
+  return out.join('\n');
+}
+
+/* ══════════════════ day actions ══════════════════ */
+function toggleDay(id){
+  if(openIds[id]) delete openIds[id];
+  else openIds[id] = true;
+  renderDays(true);
+}
+function updateEntry(id, patch){
+  var e = entries[id] || (entries[id] = {});
+  Object.keys(patch).forEach(function(k){ e[k] = patch[k]; });
+  e.at = Date.now();
+  scheduleSave();
+}
+function markSaved(card){
+  var s = card.querySelector('[data-saved]');
+  if(!s) return;
+  s.textContent = '저장됨 ✓';
+  s.classList.add('on');
+  clearTimeout(s._t);
+  s._t = setTimeout(function(){ s.classList.remove('on'); }, 1500);
+}
+function readDayForm(card, d){
+  function val(n){ var el = card.querySelector('[data-ef="' + n + '"]'); return el ? el.value : ''; }
+  d.flag = trimStr(val('flag'), 4);
+  d.country = trimStr(val('country'), 24);
+  d.city = trimStr(val('city'), 60);
+  d.title = trimStr(val('title'), 120);
+  d.note = trimStr(val('note'), 400);
+  d.memo = trimStr(val('memo'), 90);
+  d.alt = trimStr(val('alt'), 24);
+  var tz = val('tz');
+  d.tz = tz === '' ? null : Number(tz);
+  var ck = card.querySelector('[data-ef="star"]');
+  d.star = !!(ck && ck.checked);
+}
+async function addPhotos(dayId, files){
+  if(!photosOK){ toast('이 브라우저에서는 사진 저장이 막혀 있어요'); return; }
+  var arr = Array.prototype.slice.call(files).filter(function(f){ return /^image\//.test(f.type); });
+  if(!arr.length){ toast('사진 파일이 아니에요'); return; }
+  if(arr.length > 30){ arr = arr.slice(0, 30); toast('한 번에 30장까지 담을 수 있어요'); }
+  toast('사진 담는 중… (' + arr.length + '장)');
+  var ok = 0;
+  for(var i = 0; i < arr.length; i++){
+    var f = arr[i];
+    try{
+      var c = await compress(f);
+      await idbAdd({dayId: dayId, thumb: c.thumb, full: c.full, w: c.w, h: c.h, at: Date.now(), name: (f.name || '').slice(0, 80)});
+      ok++;
+    }catch(err){
+      if(window.console) console.warn('photo fail', err);
+    }
+  }
+  await loadPhotos();
+  renderDays(true);
+  if(currentView === 'journal') renderJournal();
+  toast(ok ? '사진 ' + ok + '장을 담았어요' : '사진을 담지 못했어요');
+}
+
+/* ══════════════════ lightbox ══════════════════ */
+var lb = {dayId:null, idx:0, url:null};
+async function openLightbox(dayId, pid){
+  var list = photos[dayId] || [];
+  var idx = 0;
+  for(var i = 0; i < list.length; i++){ if(String(list[i].id) === String(pid)) idx = i; }
+  if(!list.length) return;
+  lb.dayId = dayId; lb.idx = idx;
+  await showLbPhoto();
+  $('#lightbox').classList.add('on');
+}
+async function showLbPhoto(){
+  var list = photos[lb.dayId] || [];
+  if(!list.length){ closeLightbox(); return; }
+  if(lb.idx < 0) lb.idx = 0;
+  if(lb.idx >= list.length) lb.idx = list.length - 1;
+  var p = list[lb.idx];
+  if(lb.url){ try{ URL.revokeObjectURL(lb.url); }catch(e){} lb.url = null; }
+  try{
+    var rec = await idbGet(p.id);
+    var blob = rec && (rec.full || rec.thumb);
+    if(!blob) throw new Error('missing');
+    lb.url = URL.createObjectURL(blob);
+    $('#lbImg').src = lb.url;
+  }catch(e){
+    $('#lbImg').src = p.url;
+  }
+  $('#lbCount').textContent = (lb.idx + 1) + ' / ' + list.length;
+}
+function closeLightbox(){
+  $('#lightbox').classList.remove('on');
+  $('#lbImg').removeAttribute('src');
+  if(lb.url){ try{ URL.revokeObjectURL(lb.url); }catch(e){} lb.url = null; }
+  lb.dayId = null;
+}
+async function deletePhoto(dayId, pid){
+  var ok = await askConfirm('사진 지우기', '이 사진을 일기에서 지울까요? 되돌릴 수 없어요.', '지우기');
+  if(!ok) return;
+  try{ await idbDel(Number(pid) || pid); }catch(e){ toast('지우지 못했어요'); return; }
+  await loadPhotos();
+  closeLightbox();
+  renderDays(true);
+  if(currentView === 'journal') renderJournal();
+  toast('사진을 지웠어요');
+}
+
+/* ══════════════════ trip management ══════════════════ */
+function blankDay(){
+  return saneDay({id: uid(), flag:'📍', country:'', city:'', title:'', note:'', memo:'', tz:null, alt:'', star:false, week:null});
+}
+function addDayAfter(idx){
+  var d = blankDay();
+  var at = typeof idx === 'number' ? idx + 1 : days.length;
+  days.splice(at, 0, d);
+  persist('days');
+  openIds[d.id] = true;
+  renderAll();
+  var card = document.querySelector('.day[data-id="' + d.id + '"]');
+  if(card){
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    var form = card.querySelector('[data-form]');
+    if(form) form.hidden = false;
+  }
+  toast('날짜를 추가했어요. 내용을 적어 주세요.');
+}
+function renumberWeeks(){
+  days.forEach(function(d, i){ if(d.week !== null && d.week !== undefined){ d.week = Math.floor(i / 7) + 1; } });
+}
+function renderAll(){
+  renderHero();
+  renderToday();
+  renderWeekChips();
+  renderDays();
+  renderMap();
+  renderJournal();
+  tick();
+}
+
+/* ══════════════════ events ══════════════════ */
+function bind(){
+  /* tabs */
+  $$('#tabBar .tab').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+  $$('.nav button').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+
+  /* hero buttons */
+  $('#todayWriteBtn').addEventListener('click', function(){
+    var i = todayIdx();
+    if(i < 0){
+      if(!days.length){ setView('schedule'); toast('먼저 일정을 만들어 주세요'); return; }
+      i = diffFromStart() !== null && diffFromStart() < 0 ? 0 : days.length - 1;
+    }
+    scrollToDay(days[i].id);
+  });
+  $('#mapJumpBtn').addEventListener('click', function(){ setView('map'); });
+
+  /* filters */
+  $('#weekChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-week]');
+    if(!b) return;
+    weekFilter = b.getAttribute('data-week');
+    renderWeekChips();
+    renderDays();
+  });
+  $('#statusChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-status]');
+    if(!b) return;
+    statusFilter = b.getAttribute('data-status');
+    $$('#statusChips .chip').forEach(function(c){ c.classList.toggle('on', c === b); });
+    renderDays();
+  });
+  var searchTimer = null;
+  $('#searchInput').addEventListener('input', function(ev){
+    var v = ev.target.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ query = v; renderDays(); }, 160);
+  });
+
+  /* day list: click */
+  $('#dayList').addEventListener('click', function(ev){
+    var actEl = ev.target.closest('[data-act]');
+    if(!actEl) return;
+    var card = actEl.closest('.day');
+    if(!card) return;
+    var id = card.getAttribute('data-id');
+    var d = null, idx = -1;
+    days.forEach(function(x, i){ if(x.id === id){ d = x; idx = i; } });
+    if(!d) return;
+    var act = actEl.getAttribute('data-act');
+
+    if(act === 'toggle'){ toggleDay(id); return; }
+    if(act === 'zoom'){ openLightbox(id, actEl.getAttribute('data-pid')); return; }
+    if(act === 'delphoto'){ ev.stopPropagation(); deletePhoto(id, actEl.getAttribute('data-pid')); return; }
+    if(act === 'addphoto'){
+      var fi = card.querySelector('[data-file]');
+      if(fi) fi.click();
+      return;
+    }
+    if(act === 'mood'){
+      ev.stopPropagation();
+      var v = actEl.getAttribute('data-v');
+      var cur = entryOf(id).mood;
+      updateEntry(id, {mood: cur === v ? '' : v});
+      card.querySelectorAll('.mood').forEach(function(b){ b.classList.toggle('on', b === actEl && cur !== v); });
+      markSaved(card);
+      return;
+    }
+    if(act === 'rate'){
+      ev.stopPropagation();
+      var r = Number(actEl.getAttribute('data-v'));
+      var curR = entryOf(id).rating || 0;
+      var nv = curR === r ? 0 : r;
+      updateEntry(id, {rating: nv});
+      card.querySelectorAll('.star').forEach(function(b, k){ b.classList.toggle('on', (k + 1) <= nv); });
+      markSaved(card);
+      return;
+    }
+    if(act === 'done'){
+      ev.stopPropagation();
+      var dv = !entryOf(id).done;
+      updateEntry(id, {done: dv});
+      actEl.classList.toggle('on', dv);
+      actEl.textContent = dv ? '✓ 다녀옴' : '다녀옴 표시';
+      card.classList.toggle('done', dv);
+      markSaved(card);
+      return;
+    }
+    if(act === 'copyday'){
+      ev.stopPropagation();
+      var txt = dayShareText(d, idx);
+      copyText(txt).then(function(ok){
+        if(ok) toast('카톡에 붙여넣을 문구를 복사했어요');
+        else showTextSheet('공유 문구', txt);
+      });
+      return;
+    }
+    if(act === 'editday'){
+      ev.stopPropagation();
+      var f = card.querySelector('[data-form]');
+      if(f) f.hidden = !f.hidden;
+      return;
+    }
+    if(act === 'cancelledit'){
+      ev.stopPropagation();
+      var f2 = card.querySelector('[data-form]');
+      if(f2) f2.hidden = true;
+      return;
+    }
+    if(act === 'saveday'){
+      ev.stopPropagation();
+      readDayForm(card, d);
+      persist('days');
+      renderAll();
+      toast('일정을 저장했어요');
+      return;
+    }
+    if(act === 'addafter'){
+      ev.stopPropagation();
+      readDayForm(card, d);
+      persist('days');
+      addDayAfter(idx);
+      return;
+    }
+    if(act === 'delday'){
+      ev.stopPropagation();
+      (async function(){
+        var ok = await askConfirm('이 날짜를 지울까요?',
+          (idx + 1) + '일차 ' + (d.city || d.title || '') + ' 일정과 이 날의 일기·사진이 함께 지워져요.',
+          '지우기');
+        if(!ok) return;
+        try{
+          var list = photos[id] || [];
+          for(var p = 0; p < list.length; p++){ try{ await idbDel(Number(list[p].id) || list[p].id); }catch(e){} }
+        }catch(e){}
+        delete entries[id];
+        days.splice(idx, 1);
+        renumberWeeks();
+        persist('days');
+        persist('entries');
+        await loadPhotos();
+        renderAll();
+        toast('날짜를 지웠어요');
+      })();
+      return;
+    }
+  });
+
+  /* day list: keyboard on head */
+  $('#dayList').addEventListener('keydown', function(ev){
+    if(ev.key !== 'Enter' && ev.key !== ' ') return;
+    var head = ev.target.closest('.day-head');
+    if(!head) return;
+    ev.preventDefault();
+    toggleDay(head.closest('.day').getAttribute('data-id'));
+  });
+
+  /* day list: typing */
+  $('#dayList').addEventListener('input', function(ev){
+    var el = ev.target;
+    var card = el.closest('.day');
+    if(!card) return;
+    var id = card.getAttribute('data-id');
+    if(el.hasAttribute('data-f')){
+      var field = el.getAttribute('data-f');
+      var patch = {};
+      patch[field] = el.value;
+      updateEntry(id, patch);
+      if(field === 'diary'){
+        var cnt = card.querySelector('[data-count]');
+        if(cnt) cnt.textContent = el.value.length;
+        el.style.height = 'auto';
+        el.style.height = Math.max(el.scrollHeight, 132) + 'px';
+      }
+      clearTimeout(el._t);
+      el._t = setTimeout(function(){ markSaved(card); }, 260);
+    }
+  });
+
+  /* day list: file picker */
+  $('#dayList').addEventListener('change', function(ev){
+    var el = ev.target;
+    if(!el.hasAttribute('data-file')) return;
+    var card = el.closest('.day');
+    if(!card) return;
+    var files = el.files;
+    if(files && files.length) addPhotos(card.getAttribute('data-id'), files);
+    el.value = '';
+  });
+
+  /* map stops + ribbon jump */
+  $('#stops').addEventListener('click', function(ev){
+    var g = ev.target.closest('[data-jump]');
+    if(g) scrollToDay(g.getAttribute('data-jump'));
+  });
+  $('#stops').addEventListener('keydown', function(ev){
+    if(ev.key !== 'Enter' && ev.key !== ' ') return;
+    var g = ev.target.closest('[data-jump]');
+    if(!g) return;
+    ev.preventDefault();
+    scrollToDay(g.getAttribute('data-jump'));
+  });
+  $('#ribbon').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-jump]');
+    if(b) scrollToDay(b.getAttribute('data-jump'));
+  });
+
+  /* journal */
+  $('#journalList').addEventListener('click', function(ev){
+    var ph = ev.target.closest('[data-jump-photo]');
+    if(ph){ openLightbox(ph.getAttribute('data-jump-photo'), ph.getAttribute('data-pid')); return; }
+    var b = ev.target.closest('[data-jump]');
+    if(b) scrollToDay(b.getAttribute('data-jump'));
+  });
+  $('#copyAllBtn').addEventListener('click', function(){
+    var txt = allShareText();
+    copyText(txt).then(function(ok){
+      if(ok) toast('일기 전체를 복사했어요');
+      else showTextSheet('내 일기 전체', txt);
+    });
+  });
+  $('#exportBtn').addEventListener('click', exportJSON);
+  $('#importBtn').addEventListener('click', function(){ $('#importFile').click(); });
+  $('#importFile').addEventListener('change', importJSON);
+
+  /* tips checklist */
+  $('#checklist').addEventListener('change', function(ev){
+    var el = ev.target;
+    if(!el.hasAttribute('data-check')) return;
+    checks[el.getAttribute('data-check')] = el.checked;
+    lsSet('tips', checks);
+  });
+
+  /* header buttons */
+  $('#nameBtn').addEventListener('click', function(){
+    $('#nameInput').value = profile.name || '';
+    $('#nameModal').classList.add('on');
+    setTimeout(function(){ $('#nameInput').focus(); }, 60);
+  });
+  $('#nameSave').addEventListener('click', function(){
+    profile.name = trimStr($('#nameInput').value, 18);
+    lsSet('profile', profile);
+    $('#nameModal').classList.remove('on');
+    renderHero();
+    toast(profile.name ? profile.name + '님의 일기로 저장했어요' : '이름을 비웠어요');
+  });
+  $('#nameCancel').addEventListener('click', function(){ $('#nameModal').classList.remove('on'); });
+  $('#nameInput').addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ $('#nameSave').click(); } });
+
+  $('#tripBtn').addEventListener('click', openTripModal);
+  $('#tripCancel').addEventListener('click', function(){ $('#tripModal').classList.remove('on'); });
+  $('#tripSave').addEventListener('click', saveTripSettings);
+  $('#tripNew').addEventListener('click', newTrip);
+  $('#tripSample').addEventListener('click', restoreSample);
+
+  $('#installBtn').addEventListener('click', function(){ $('#installModal').classList.add('on'); });
+  $('#installClose').addEventListener('click', function(){ $('#installModal').classList.remove('on'); lsSet('seenInstall', 1); });
+  $('#kakaoClose').addEventListener('click', function(){ $('#kakaoBanner').hidden = true; });
+
+  $('#addDayBtn').addEventListener('click', function(){ addDayAfter(); });
+
+  /* confirm modal */
+  $('#confirmYes').addEventListener('click', function(){ closeConfirm(true); });
+  $('#confirmNo').addEventListener('click', function(){ closeConfirm(false); });
+  $('#confirmModal').addEventListener('click', function(ev){ if(ev.target === $('#confirmModal')) closeConfirm(false); });
+
+  /* modals close on backdrop */
+  ['nameModal', 'tripModal', 'installModal'].forEach(function(id){
+    var m = document.getElementById(id);
+    m.addEventListener('click', function(ev){ if(ev.target === m) m.classList.remove('on'); });
+  });
+
+  /* lightbox */
+  $('#lbClose').addEventListener('click', closeLightbox);
+  $('#lbPrev').addEventListener('click', function(){ lb.idx--; showLbPhoto(); });
+  $('#lbNext').addEventListener('click', function(){ lb.idx++; showLbPhoto(); });
+  $('#lbDel').addEventListener('click', function(){ if(lb.dayId) deletePhoto(lb.dayId, (photos[lb.dayId] || [])[lb.idx].id); });
+  document.addEventListener('keydown', function(ev){
+    if(!$('#lightbox').classList.contains('on')) return;
+    if(ev.key === 'Escape') closeLightbox();
+    if(ev.key === 'ArrowLeft'){ lb.idx--; showLbPhoto(); }
+    if(ev.key === 'ArrowRight'){ lb.idx++; showLbPhoto(); }
+  });
+
+  /* save on leave */
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden') persistNow();
+  });
+  window.addEventListener('pagehide', persistNow);
+}
+
+/* ══════════════════ trip modal ══════════════════ */
+function openTripModal(){
+  $('#tripTitleInput').value = trip.title || '';
+  $('#tripSubInput').value = trip.subtitle || '';
+  $('#tripStartInput').value = trip.start || '';
+  $('#tripLenNote').textContent = '현재 ' + days.length + '일 일정 · ' + rangeText();
+  $('#tripModal').classList.add('on');
+}
+function saveTripSettings(){
+  var t = trimStr($('#tripTitleInput').value, 30) || '나의 여행일기';
+  var sub = trimStr($('#tripSubInput').value, 60);
+  var st = $('#tripStartInput').value;
+  if(!parseISO(st)){ toast('출발일을 정확히 골라 주세요'); return; }
+  trip.title = t;
+  trip.subtitle = sub;
+  trip.start = st;
+  trip.sample = false;
+  persist('trip');
+  $('#tripModal').classList.remove('on');
+  renderAll();
+  toast('여행 설정을 저장했어요');
+}
+async function newTrip(){
+  var ok = await askConfirm('새 여행 만들기',
+    '빈 일정표로 새로 시작할게요. 지금까지 쓴 일기와 사진은 지워지지 않고 보관되지만 이 화면에는 보이지 않아요. (남미 샘플로 복원하면 다시 나타나요)',
+    '새로 시작');
+  if(!ok) return;
+  var w = kstToday();
+  var today = isoFromUTC(Date.UTC(w.y, w.m - 1, w.d));
+  trip = {title:'나의 여행일기', subtitle:'', start:today, sample:false, weeks:{}};
+  days = [saneDay({id: uid(), flag:'📍', country:'', city:'', title:'첫날', note:'', memo:'', tz:null, alt:'', star:false, week:1})];
+  persist('trip'); persist('days');
+  openIds = {};
+  openIds[days[0].id] = true;
+  $('#tripModal').classList.remove('on');
+  renderAll();
+  toast('빈 일정표를 만들었어요. 날짜를 눌러 내용을 적어 보세요.');
+}
+async function restoreSample(){
+  var ok = await askConfirm('남미 28일 샘플로 복원',
+    '일정이 2026.12.28 ~ 2027.01.24 남미 28일 원래 표로 돌아갑니다. 이 일정에 쓴 일기와 사진은 그대로 다시 나타나요.',
+    '복원');
+  if(!ok) return;
+  trip = clone(SAMPLE_TRIP);
+  days = clone(SAMPLE_DAYS).map(saneDay);
+  persist('trip'); persist('days');
+  $('#tripModal').classList.remove('on');
+  renderAll();
+  toast('남미 28일 일정으로 돌아왔어요');
+}
+
+/* ══════════════════ backup ══════════════════ */
+function exportJSON(){
+  var data = {app:'travel-diary', version:1, exportedAt:new Date().toISOString(), title:trip.title, trip:trip, days:days, entries:entries};
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var w = kstToday();
+  a.href = url;
+  a.download = '여행일기-백업-' + w.y + pad(w.m) + pad(w.d) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast('백업 파일을 내려받았어요');
+}
+function importJSON(ev){
+  var file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try{ data = JSON.parse(String(reader.result)); }catch(e){ toast('백업 파일을 읽을 수 없어요'); return; }
+    if(!data || !Array.isArray(data.days)){ toast('여행일기 백업 파일이 아니에요'); return; }
+    (async function(){
+      var n = Object.keys(data.entries || {}).length;
+      var ok = await askConfirm('백업 불러오기',
+        '이 백업에는 ' + data.days.length + '일 일정과 ' + n + '일치 기록이 있어요. 지금 화면의 일정과 기록을 이 내용으로 바꿉니다. (사진은 기기에 그대로 남아요)',
+        '불러오기');
+      if(!ok) return;
+      if(data.trip && typeof data.trip === 'object') trip = data.trip;
+      if(!trip.start) trip.start = '2026-12-28';
+      days = data.days.map(saneDay);
+      entries = data.entries || {};
+      persist('trip'); persist('days'); persist('entries');
+      renderAll();
+      toast('백업을 불러왔어요');
+    })();
+  };
+  reader.readAsText(file);
+}
+
+/* ══════════════════ init ══════════════════ */
+function detectInApp(){
+  var ua = navigator.userAgent || '';
+  if(/KAKAOTALK/i.test(ua)){ $('#kakaoBanner').hidden = false; }
+}
+function init(){
+  renderHero();
+  renderToday();
+  renderWeekChips();
+  renderDays();
+  renderMap();
+  renderJournal();
+  renderChecklist();
+  bind();
+  tick();
+  setInterval(tick, 1000);
+  var lastDiff = diffFromStart();
+  setInterval(function(){
+    var d = diffFromStart();
+    if(d !== lastDiff){ lastDiff = d; renderHero(); renderToday(); renderDays(true); }
+  }, 60000);
+
+  detectInApp();
+  loadPhotos().then(function(){
+    renderDays(true);
+    if(currentView === 'journal') renderJournal();
+    renderMap();
+  });
+
+  if(!lsGet('seenInstall', 0)){
+    setTimeout(function(){ if(!$('#installModal').classList.contains('on')) $('#installModal').classList.add('on'); }, 2600);
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
