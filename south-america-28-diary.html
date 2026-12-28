@@ -143,7 +143,7 @@
     border:1px solid transparent; white-space: nowrap;
   }
   .badge.alt{ background: var(--gold-soft); color: var(--gold-deep); border-color: rgba(217,164,65,.42); }
-  .badge.star{ background: var(--terra-soft); color: var(--terra-deep); border-color: rgba(217,93,57,.3); }
+  .badge.hl{ background: var(--terra-soft); color: var(--terra-deep); border-color: rgba(217,93,57,.3); }
   .badge.plain{ background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }
   .badge.teal{ background: var(--teal-soft); color: var(--teal-deep); border-color: rgba(31,110,108,.22); }
 
@@ -158,6 +158,13 @@
   .track{ height: 8px; border-radius: 99px; background: rgba(43,35,32,.09); overflow:hidden; }
   .fill{ height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg, var(--terra), var(--gold)); transition: width .6s ease; }
   .hero-cta{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
+  .hintbar{
+    display:flex; align-items:center; gap:8px; margin-top: 10px; padding: 8px 10px;
+    border-radius: 11px; background: rgba(255,255,255,.7); border:1px dashed rgba(31,110,108,.35);
+    font-size: 11.5px; color: var(--teal-deep); line-height:1.45;
+  }
+  .hintbar .grow{ flex:1; }
+  .hintbar button{ border:0; background:none; color: var(--teal-deep); font-size: 11.5px; font-weight:700; padding: 2px 4px; text-decoration: underline; }
 
   /* ── buttons ── */
   .btn{
@@ -418,7 +425,7 @@
   .nav button.on em{ filter:none; transform: translateY(-1px); }
 
   /* ── modal / toast ── */
-  .modal{ position:fixed; inset:0; z-index:70; background: rgba(40,26,18,.44); display:none; align-items:center; justify-content:center; padding: 18px; }
+  .modal{ position:fixed; inset:0; z-index:100; background: rgba(40,26,18,.44); display:none; align-items:center; justify-content:center; padding: 18px; }
   .modal.on{ display:flex; animation: fade .18s ease; }
   .sheet{
     width:100%; max-width: 420px; background: var(--card); border-radius: 20px; padding: 18px;
@@ -427,7 +434,15 @@
   .sheet h3{ margin: 0 0 6px; font-family: var(--serif); font-size: 18px; color:#34231B; }
   .sheet p{ margin: 0 0 11px; font-size: 13px; color: var(--ink-2); line-height:1.68; }
   .sheet .os{ background: var(--field); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-2); line-height:1.6; }
-  .sheet .os b{ display:block; font-size: 12px; color: var(--teal-deep); margin-bottom: 2px; }
+  .sheet .os b{ color: var(--teal-deep); }
+  .sheet .os .hd{ display:block; font-size: 12.5px; font-weight:700; color: var(--teal-deep); margin-bottom: 3px; }
+  #guideModal .sheet{ max-width: 440px; padding: 22px 20px; max-height: 88vh; }
+  #guideModal .sheet h3{ font-size: 23px; margin-bottom: 8px; line-height:1.3; }
+  #guideModal .sheet p{ font-size: 16px; line-height: 1.65; margin-bottom: 13px; }
+  #guideModal .os{ font-size: 15.5px; line-height: 1.68; padding: 13px 15px; margin-bottom: 10px; border-radius: 14px; }
+  #guideModal .os .hd{ display: block; font-size: 16.5px; margin-bottom: 4px; }
+  #guideModal .row .btn{ font-size: 16px; padding: 13px 12px; font-weight: 700; }
+  #guideModal .store-note{ font-size: 14px; line-height: 1.55; }
   .sheet .row{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
   .sheet .row .btn{ flex:1; }
   .sheet label{ display:block; font-size: 10.5px; font-weight:700; color: var(--ink-3); margin: 0 0 3px; letter-spacing:.03em; }
@@ -436,7 +451,7 @@
   .toast{
     position: fixed; left:50%; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
     background: rgba(43,32,26,.94); color:#FFF8EF; padding: 9px 15px; border-radius: 999px;
-    font-size: 12.5px; font-weight:700; opacity:0; pointer-events:none; transition: .22s; z-index: 95; max-width: 88vw; text-align:center;
+    font-size: 12.5px; font-weight:700; opacity:0; pointer-events:none; transition: .22s; z-index: 120; max-width: 88vw; text-align:center;
   }
   .toast.on{ opacity:1; transform: translate(-50%, 0); }
 
@@ -450,6 +465,9 @@
   .lb-img img{ max-width:100%; max-height:100%; object-fit: contain; border-radius: 6px; }
   .lb-bot{ display:flex; gap:10px; justify-content:center; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
 
+  @media (max-width: 430px){
+    .tb-brand span{ display:none; }
+  }
   @media (min-width: 720px){
     body{ font-size: 15.5px; }
     .hero{ margin: 16px 20px 0; padding: 26px 24px 22px; }
@@ -478,6 +496,7 @@
   <div class="topbar">
     <div class="tb-brand"><i>🌎</i><span>TRAVEL DIARY</span></div>
     <div class="tb-spacer"></div>
+    <button class="tb-btn" id="guideBtn" type="button" aria-label="사용법 보기">❓ 사용법</button>
     <button class="tb-btn" id="nameBtn" type="button" aria-label="여행자 이름 정하기">✎ <span id="nameLabel">이름</span></button>
     <button class="tb-btn" id="tripBtn" type="button" aria-label="여행 설정">⚙️ 설정</button>
     <button class="tb-btn" id="installBtn" type="button" aria-label="홈 화면에 추가하는 방법">📲 추가</button>
@@ -724,13 +743,30 @@
     </div>
   </div>
 
+  <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="sheet">
+      <h3 id="guideTitle">이렇게 쓰면 돼요 🌎</h3>
+      <p>여행하는 28일 동안 하루에 한 칸씩 채워 가는 일기장이에요. 로그인도, 가입도 없어요.</p>
+      <div class="os"><span class="hd">1️⃣ 📅 여행 일정 — 날짜를 콕 누르면 열려요</span>오늘의 기분·별점·베스트 한 줄·일기·사진을 남기면 돼요. <b>✓ 다녀옴</b>으로 하루를 마무리!</div>
+      <div class="os"><span class="hd">2️⃣ ✍️ 일기는 길게, 사진은 여러 장</span>글자수 제한 없이 편하게 쓰세요. 사진은 <b>📷 사진 추가</b>로 여러 장 한 번에 — 자동으로 줄여서 이 기기에만 저장해요.</div>
+      <div class="os"><span class="hd">3️⃣ 🗺️ 한붓 지도 · 📖 내 일기장</span>지도 지점을 누르면 그날로 이동하고, 일기장에는 쓴 날이 시간순으로 모여요. <b>📋 카톡 문구 복사</b>로 가족에게 바로 보낼 수 있어요.</div>
+      <div class="os"><span class="hd">4️⃣ ⚙️ 설정 · ✏️ 일정 수정</span>여행 제목·출발일을 바꾸거나, 날짜를 직접 고치고 <b>＋ 일정 추가</b>로 여행을 더 길게 만들 수 있어요.</div>
+      <div class="os"><span class="hd">5️⃣ 📲 홈 화면에 추가</span>앱처럼 바로 열려요. 방법은 위쪽 <b>📲 추가</b> 버튼에 있어요.</div>
+      <div class="row">
+        <button class="btn" id="guideAgain" type="button">다시 보지 않기</button>
+        <button class="btn primary" id="guideClose" type="button">알겠어요</button>
+      </div>
+      <p class="store-note" style="margin-top:9px">이 안내는 위쪽 <b>❓ 사용법</b> 버튼으로 언제든 다시 볼 수 있어요.</p>
+    </div>
+  </div>
+
   <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
     <div class="sheet">
       <h3 id="installTitle">홈 화면에 추가하기</h3>
       <p>한 번 추가해 두면 앱처럼 바로 열려요. 여행 중에 링크를 다시 찾을 필요가 없어요.</p>
-      <div class="os"><b>📱 안드로이드 (Chrome)</b>오른쪽 위 ⋮ 메뉴 → <b>홈 화면에 추가</b> → 추가</div>
-      <div class="os"><b>🍎 아이폰 (Safari)</b>아래쪽 공유 버튼(□↑) → <b>홈 화면에 추가</b> → 추가</div>
-      <div class="os"><b>💻 컴퓨터</b>주소창 오른쪽 설치 아이콘을 누르거나 즐겨찾기에 저장해 두세요.</div>
+      <div class="os"><span class="hd">📱 안드로이드 (Chrome)</span>오른쪽 위 ⋮ 메뉴 → <b>홈 화면에 추가</b> → 추가</div>
+      <div class="os"><span class="hd">🍎 아이폰 (Safari)</span>아래쪽 공유 버튼(□↑) → <b>홈 화면에 추가</b> → 추가</div>
+      <div class="os"><span class="hd">💻 컴퓨터</span>주소창 오른쪽 설치 아이콘을 누르거나 즐겨찾기에 저장해 두세요.</div>
       <div class="row"><button class="btn primary" id="installClose" type="button">알겠어요</button></div>
     </div>
   </div>
@@ -832,15 +868,15 @@ var LAND = 'M 98.4,74.2 L 117.8,61.8 L 130.4,49.5 L 161.1,33.8 L 180.5,41.7 L 20
 var TIERRA = 'M 178.2,767.4 L 198.8,760.7 L 226.1,770.8 L 239.8,785.4 L 221.6,791.0 L 198.8,794.3 L 173.7,786.5 L 153.2,776.4 L 139.5,769.7 L 157.7,764.1 Z';
 var ROUTE = 'M 102.5,306.6 Q 117.5,329.4 143.0,331.4 Q 168.5,333.5 158.5,324.5 Q 148.5,315.5 176.3,335.9 Q 204.2,356.4 211.6,378.6 Q 218.9,400.8 197.2,473.5 Q 175.4,546.2 159.4,646.4 Q 143.5,746.5 153.0,737.5 Q 162.5,728.5 182.3,757.0 Q 202.2,785.4 258.8,672.2 Q 315.3,559.1 337.0,508.2 Q 358.6,457.4 423.6,442.8 L 488.7,428.2';
 var MAP_STOPS = [
-  {id:'sa01', x:102.5, y:306.6, label:'리마',      ha:'end',   dx:-12, dy:8,  star:false},
+  {id:'sa01', x:102.5, y:306.6, label:'리마',      ha:'end',   dx:-14, dy:8,  star:false},
   {id:'sa03', x:117.5, y:329.4, label:'와카치나',  ha:'end',   dx:-12, dy:17, star:false},
   {id:'sa05', x:168.5, y:333.5, label:'쿠스코',    ha:'start', dx:12,  dy:4,  star:false},
-  {id:'sa06', x:148.5, y:315.5, label:'마추픽추',  ha:'end',   dx:-12, dy:-8, star:true},
+  {id:'sa06', x:148.5, y:315.5, label:'마추픽추',  ha:'start', dx:13,  dy:-11, star:true},
   {id:'sa08', x:204.2, y:356.4, label:'라파즈',    ha:'start', dx:12,  dy:4,  star:false},
   {id:'sa10', x:218.9, y:400.8, label:'우유니',    ha:'start', dx:12,  dy:4,  star:true},
   {id:'sa13', x:175.4, y:546.2, label:'산티아고',  ha:'end',   dx:-12, dy:4,  star:false},
-  {id:'sa16', x:143.5, y:746.5, label:'토레스델파이네', ha:'end', dx:-10, dy:4, star:true},
-  {id:'sa18', x:162.5, y:728.5, label:'모레노빙하', ha:'end',  dx:-10, dy:-7, star:true},
+  {id:'sa16', x:143.5, y:746.5, label:'토레스델파이네', ha:'end', dx:-11, dy:12, star:true},
+  {id:'sa18', x:162.5, y:728.5, label:'모레노빙하', ha:'start', dx:12, dy:-2, star:true},
   {id:'sa19', x:202.2, y:785.4, label:'우수아이아', ha:'start', dx:12, dy:6, star:false},
   {id:'sa21', x:315.3, y:559.1, label:'부에노스',  ha:'start', dx:12,  dy:4,  star:true},
   {id:'sa23', x:358.6, y:457.4, label:'이과수',    ha:'start', dx:12,  dy:4,  star:true},
@@ -1237,13 +1273,13 @@ function renderToday(){
     cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '🌎') + '</span> ' + esc(cur.city || '여행지');
     noteEl.textContent = '출발 전이에요. ' + (cur.title || '') + (cur.note ? ' · ' + cur.note : '');
     if(cur.alt) badges.push('<span class="badge alt">⚠️ ' + esc(cur.alt) + '</span>');
-    if(cur.star) badges.push('<span class="badge star">⭐ 하이라이트</span>');
+    if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
   } else if(df < len){
     numEl.textContent = 'D+' + (df + 1); tagEl.textContent = 'TODAY';
     whenEl.textContent = mdOf(df) + ' (' + wdOf(df) + ') · ' + (df + 1) + '일차';
     cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '📍') + '</span> ' + esc(cur.city || '오늘의 여행지');
     noteEl.textContent = (cur.title ? cur.title : '') + (cur.note ? ' — ' + cur.note : '');
-    if(cur.star) badges.push('<span class="badge star">⭐ 하이라이트</span>');
+    if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
     if(cur.alt) badges.push('<span class="badge alt">⚠️ 고산 ' + esc(cur.alt) + '</span>');
     if(cur.country) badges.push('<span class="badge teal">' + esc(cur.country) + '</span>');
     if(cur.tz !== null && cur.tz !== undefined) badges.push('<span class="badge plain">시차 ' + (cur.tz > 0 ? '+' : '') + cur.tz + 'h</span>');
@@ -1252,7 +1288,7 @@ function renderToday(){
     whenEl.textContent = '여행 완주 🎉';
     cityEl.innerHTML = '<span class="fl">🏁</span> ' + len + '일을 다녀왔어요';
     noteEl.textContent = '기록한 날 ' + writtenCount() + '일 · 사진 ' + photoCount() + '장 · 별점 평균 ' + avgRating() + '점';
-    badges.push('<span class="badge star">🎉 28일 완주</span>');
+    badges.push('<span class="badge hl">🎉 28일 완주</span>');
   }
 
   $('#todayBadges').innerHTML = badges.join('');
@@ -1317,7 +1353,7 @@ function dayCard(d, i, isToday){
   var open = !!openIds[d.id];
   var dateLabel = mdOf(i) + ' (' + wdOf(i) + ')';
   var foot = [];
-  if(d.star) foot.push('<span class="badge star">⭐ 하이라이트</span>');
+  if(d.star) foot.push('<span class="badge hl">⭐ 하이라이트</span>');
   if(d.alt) foot.push('<span class="badge alt">⚠️ ' + esc(d.alt) + '</span>');
   if(e.done) foot.push('<span class="mini on">✓ 다녀옴</span>');
   if(e.diary && e.diary.trim()) foot.push('<span class="mini on">📝 ' + e.diary.trim().length + '자</span>');
@@ -1477,7 +1513,7 @@ function renderMap(){
   /* countries */
   var byC = {};
   days.forEach(function(d){
-    var key = d.country || '기타';
+    var key = (d.country || '기타').split('→')[0].trim() || '기타';
     var o = byC[key] || (byC[key] = {n:0, flag:d.flag || '', w:0});
     o.n++;
     o.flag = o.flag || d.flag || '';
@@ -2038,6 +2074,9 @@ function bind(){
   $('#tripNew').addEventListener('click', newTrip);
   $('#tripSample').addEventListener('click', restoreSample);
 
+  $('#guideClose').addEventListener('click', function(){ closeGuide(false); });
+  $('#guideAgain').addEventListener('click', function(){ closeGuide(true); });
+  $('#guideModal').addEventListener('click', function(ev){ if(ev.target === $('#guideModal')) closeGuide(false); });
   $('#installBtn').addEventListener('click', function(){ $('#installModal').classList.add('on'); });
   $('#installClose').addEventListener('click', function(){ $('#installModal').classList.remove('on'); lsSet('seenInstall', 1); });
   $('#kakaoClose').addEventListener('click', function(){ $('#kakaoBanner').hidden = true; });
@@ -2168,6 +2207,14 @@ function importJSON(ev){
 }
 
 /* ══════════════════ init ══════════════════ */
+var guideResolve = null;
+function openGuide(){
+  $('#guideModal').classList.add('on');
+}
+function closeGuide(seen){
+  $('#guideModal').classList.remove('on');
+  if(seen) lsSet('seenGuide', 1);
+}
 function detectInApp(){
   var ua = navigator.userAgent || '';
   if(/KAKAOTALK/i.test(ua)){ $('#kakaoBanner').hidden = false; }
@@ -2196,8 +2243,11 @@ function init(){
     renderMap();
   });
 
-  if(!lsGet('seenInstall', 0)){
-    setTimeout(function(){ if(!$('#installModal').classList.contains('on')) $('#installModal').classList.add('on'); }, 2600);
+  $('#guideBtn').addEventListener('click', openGuide);
+  if(!lsGet('seenGuide', 0)){
+    setTimeout(function(){
+      if(!$('#guideModal').classList.contains('on') && !$('#lightbox').classList.contains('on')) openGuide();
+    }, 400);
   }
 }
 init();
