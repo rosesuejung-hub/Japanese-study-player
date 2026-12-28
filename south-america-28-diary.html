@@ -593,7 +593,7 @@
   }
   /* ── tall desktop-mode phone / portrait tablet (Chrome 'PC버전' at ~980px): big bold type, full-screen popup ── */
   @media (min-width: 720px) and (max-width: 1199px) and (orientation: portrait){
-    :root{ --k: 2; --nav-h: 106px; }
+    :root{ --k: 2.3; --nav-h: 116px; }
     /* 팝업(사용법 안내 등)은 직전 1.6배 크기 그대로 고정 */
     .modal{ --k: 1.6; }
     html{ overflow-x: hidden; }
@@ -602,9 +602,11 @@
     .tb-btn{ padding: 9px 14px; font-size: calc(13.5px * var(--k)); gap: 6px; }
     .hero{ margin: 14px 16px 0; padding: 28px 26px 24px; border-radius: 28px; }
     .pad{ padding-left: 16px; padding-right: 16px; }
-    .tabs{ padding: 18px 16px 6px; gap: 8px; }
-    .tab{ padding: 10px 18px; }
-    .chip{ padding: 8px 15px; }
+    /* 상단 탭 4개는 화면 너비를 꽉 채워 4등분 (오른쪽 빈칸 없이 시원하게) */
+    .tabs{ display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 16px 6px; gap: 8px; overflow: visible; }
+    .tab{ justify-content: center; padding: 10px 4px; gap: 4px; min-width: 0; font-size: min(calc(14.5px * var(--k)), 4.2vw); }
+    .chip{ padding: 8px 9px; }
+    .chips{ gap: 4px; }
     .chips.small .chip{ padding: 6px 13px; }
     .gmaps-row{ padding: 13px 18px 16px; }
     a.gchip{ padding: 8px 15px; }
@@ -614,7 +616,9 @@
     .today{ padding: 18px 16px 16px; }
     .dday{ min-width: 86px; padding: 10px 12px; }
     .gmap-dayrow{ gap: 10px; margin-top: 10px; }
-    .daynav{ padding: 6px; gap: 8px; border-radius: 18px; flex-basis: 240px; }
+    /* 구글 지도 버튼과 일자 선택 줄은 각각 한 줄을 꽉 채워 위아래로 시원하게 */
+    .gmap-dayrow .btn.gmap{ flex: 1 1 100%; }
+    .daynav{ padding: 6px; gap: 8px; border-radius: 18px; flex: 1 1 100%; }
     .daynav-btn{ width: 52px; height: 52px; border-radius: 14px; }
     .daynav-selwrap{ flex-basis: 380px; }
     .daynav-sel{ height: 52px; padding: 0 42px 0 14px; border-radius: 14px; }
@@ -648,7 +652,7 @@
     .country-lbl{ font-size: 19.2px; } .country-lbl.sm{ font-size: 16px; } .ocean-lbl{ font-size: 14.3px; }
     .ctry-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .ctry{ padding: 12px 14px; }
-    .stats{ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .stats{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .stat{ padding: 14px 10px; }
     .entry-photos{ gap: 6px; }
     .modal{ padding: 14px; }
@@ -669,7 +673,7 @@
     #guideModal .row .btn{ font-size: min(calc(19px * var(--k)), 3.1vw); padding: 16px 14px; min-height: 68px; border-radius: 16px; }
     #guideModal .sheet p.store-note{ font-size: min(calc(15px * var(--k)), 2.45vw); margin-top: 12px; }
     /* 큰 글씨에서도 단어 중간이 잘리지 않게 띄어쓰기 자리에서만 줄바꿈 */
-    .today-note, .tipcard p, .tipcard li, .store-note, .check, .photo-empty, .hintbar, .warn{ word-break: keep-all; }
+    .today-note, .tipcard p, .tipcard li, .store-note, .check, .photo-empty, .hintbar, .warn, .stat small{ word-break: keep-all; }
   }
   @media (min-width: 1200px){
     :root{ --k: 1.18; }
