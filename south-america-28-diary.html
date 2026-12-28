@@ -311,9 +311,22 @@
     background: rgba(28,18,12,.62); color:#fff; font-size: calc(13px * var(--k)); line-height:1; display:grid; place-items:center;
   }
   .photo-empty{
-    border:1px dashed var(--line-2); border-radius: 11px; padding: 12px; text-align:center;
-    font-size: calc(13.5px * var(--k)); color: var(--ink-3); line-height:1.6;
+    border:1px dashed var(--line-2); border-radius: 11px; padding: 7px 10px; text-align:center;
+    font-size: calc(12.5px * var(--k)); color: var(--ink-3); line-height:1.45;
   }
+  [data-act="addphoto"]{ min-height: 44px; padding: 9px 14px; }
+  /* ── day spot pins (expanded day card only) ── */
+  .spotrow{ margin: 0 0 12px; padding: 9px 11px 10px; border-radius: 13px; background: var(--field); border: 1px dashed rgba(31,110,108,.34); }
+  .spot-hd{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-size: calc(12.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 6px; line-height:1.4; }
+  .spot-hd small{ font-size: calc(11.5px * var(--k)); font-weight:400; color: var(--ink-3); }
+  .spot-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  a.spot{
+    display:inline-flex; align-items:center; gap:2px; text-decoration:none; white-space:nowrap; line-height:1.35;
+    background:#fff; border:1px solid rgba(31,110,108,.26); color: var(--teal-deep);
+    border-radius: 999px; padding: 4px 11px; font-size: calc(13px * var(--k)); font-weight:700; transition:.15s;
+  }
+  a.spot:hover{ background: var(--teal-soft); border-color: var(--teal); }
+  a.spot:active{ transform: scale(.96); background: var(--teal-soft); }
   .store-note{ font-size: calc(12.5px * var(--k)); color: var(--ink-3); line-height:1.6; margin: 6px 0 0; }
   .store-note b{ color: var(--teal-deep); }
   .warn{ background: #FFF6E0; border:1px solid rgba(217,164,65,.45); color:#6B4708; border-radius:10px; padding: 8px 10px; font-size: calc(13px * var(--k)); line-height:1.55; margin-top:6px; }
@@ -367,10 +380,17 @@
   .btn.gmap{ background: var(--teal-soft); border-color: rgba(31,110,108,.30); color: var(--teal-deep); }
   .btn.gmap:hover{ background:#D6EBE7; border-color: var(--teal); }
   .ctry-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(94px,1fr)); gap: 7px; margin-top: 2px; }
-  .ctry{ background: var(--card); border:1px solid var(--line); border-radius: 13px; padding: 9px 10px; box-shadow: var(--shadow-sm); }
-  .ctry small{ display:block; font-size: calc(12.5px * var(--k)); color: var(--ink-3); font-weight:700; }
-  .ctry b{ display:block; font-family: var(--serif); font-size: calc(19.5px * var(--k)); color:#34231B; line-height:1.35; }
-  .ctry em{ font-style:normal; font-size: calc(12.5px * var(--k)); color: var(--teal-deep); font-weight:700; }
+  .ctry{ min-width:0; background: var(--card); border:1px solid var(--line); border-radius: 13px; padding: 9px 10px; box-shadow: var(--shadow-sm); }
+  .ctry small{ display:block; font-size: calc(12.5px * var(--k)); color: var(--ink-3); font-weight:700; white-space: nowrap; }
+  .ctry b{ display:block; font-family: var(--serif); font-size: calc(19.5px * var(--k)); color:#34231B; line-height:1.35; white-space: nowrap; }
+  .ctry em{ font-style:normal; font-size: calc(12.5px * var(--k)); color: var(--teal-deep); font-weight:700; white-space: nowrap; }
+  /* 나라별 수채화 색 포인트 (지도 틴트와 같은 색) */
+  .ctry[data-c="pe"]{ border-color: rgba(244,162,97,.55); border-top: 5px solid #F4A261; background: linear-gradient(180deg, rgba(244,162,97,.20) 0%, rgba(255,253,249,.96) 66%); }
+  .ctry[data-c="bo"]{ border-color: rgba(72,169,166,.55); border-top: 5px solid #48A9A6; background: linear-gradient(180deg, rgba(72,169,166,.18) 0%, rgba(255,253,249,.96) 66%); }
+  .ctry[data-c="cl"]{ border-color: rgba(231,111,81,.55); border-top: 5px solid #E76F51; background: linear-gradient(180deg, rgba(231,111,81,.16) 0%, rgba(255,253,249,.96) 66%); }
+  .ctry[data-c="ar"]{ border-color: rgba(96,150,210,.55); border-top: 5px solid #6096D2; background: linear-gradient(180deg, rgba(96,150,210,.17) 0%, rgba(255,253,249,.96) 66%); }
+  .ctry[data-c="br"]{ border-color: rgba(116,185,118,.55); border-top: 5px solid #74B976; background: linear-gradient(180deg, rgba(116,185,118,.20) 0%, rgba(255,253,249,.96) 66%); }
+  .ctry[data-c="x"]{ border-top: 5px solid #CFC5B6; }
 
   /* ── route ribbon ── */
   .ribbon{ background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 6px 13px; box-shadow: var(--shadow-sm); }
@@ -466,13 +486,13 @@
   .sheet .os b{ color: var(--teal-deep); }
   .sheet .os .hd{ display:block; font-size: calc(14.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 3px; word-break: keep-all; }
   #guideModal{ padding: 8px; }
-  #guideModal .sheet{ max-width: calc(480px * var(--k)); padding: 16px 16px 12px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 24px; }
+  #guideModal .sheet{ max-width: calc(480px * var(--k)); padding: 12px 14px 10px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 24px; }
   #guideModal .sheet h3{ font-size: calc(23px * var(--k)); margin-bottom: 4px; line-height:1.25; }
-  #guideModal .sheet p{ font-size: calc(15px * var(--k)); line-height: 1.5; margin-bottom: 8px; }
-  #guideModal .os{ font-size: calc(15.5px * var(--k)); line-height: 1.5; padding: 9px 13px; margin-bottom: 7px; border-radius: 14px; }
+  #guideModal .sheet p{ font-size: calc(15px * var(--k)); line-height: 1.5; margin-bottom: 6px; }
+  #guideModal .os{ font-size: calc(15.5px * var(--k)); line-height: 1.5; padding: 7px 12px; margin-bottom: 6px; border-radius: 14px; }
   #guideModal .os .hd{ display: block; font-size: calc(17px * var(--k)); margin-bottom: 2px; line-height:1.35; }
-  #guideModal .row{ margin-top: 10px; }
-  #guideModal .savebox{ background: var(--teal-soft); border: 1px solid rgba(31,110,108,.24); color: var(--teal-deep); border-radius: 13px; padding: 8px 11px; margin: 0 0 8px; font-size: calc(13.5px * var(--k)); line-height: 1.45; }
+  #guideModal .row{ margin-top: 8px; }
+  #guideModal .savebox{ background: var(--teal-soft); border: 1px solid rgba(31,110,108,.24); color: var(--teal-deep); border-radius: 13px; padding: 7px 10px; margin: 0 0 6px; font-size: calc(13.5px * var(--k)); line-height: 1.45; }
   #guideModal .savebox div{ padding-left: 10px; text-indent: -10px; }
   #guideModal .savebox b{ color: #0E3F3D; font-weight: 700; }
   #guideModal .row .btn{ font-size: calc(16.5px * var(--k)); padding: 12px 10px; font-weight: 700; min-height: 48px; }
@@ -499,6 +519,9 @@
   .lb-img img{ max-width:100%; max-height:100%; object-fit: contain; border-radius: 6px; }
   .lb-bot{ display:flex; gap:10px; justify-content:center; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
 
+  @media (max-width: 479px){
+    .ctry-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 430px){
     .tb-brand span{ display:none; }
     .topbar{ gap: 4px; padding: 12px 10px 2px; }
@@ -559,13 +582,16 @@
     .editform .ck input{ width: 22px; height: 22px; }
     .day-topline{ gap: 9px; }
     .tchip{ font-size: calc(12.5px * var(--k)); padding: 4px 12px; }
+    .photo-empty{ padding: 8px 12px; line-height:1.4; }
+    a.spot{ padding: 5px 13px; }
     .tpresets{ gap: 8px; margin-top: 8px; }
     .tpresets .chip.tp{ padding: 7px 14px; font-size: calc(13px * var(--k)); }
     .check input{ flex: 0 0 26px; width: 26px; height: 26px; margin-top: 3px; }
     .rib .dot{ flex: 0 0 32px; width: 32px; height: 32px; }
     .stop .lbl{ font-size: 18.6px; } .stop .idx{ font-size: 13.6px; }
     .country-lbl{ font-size: 19.2px; } .ocean-lbl{ font-size: 14.3px; }
-    .ctry-grid{ grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .ctry-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ctry{ padding: 12px 14px; }
     .stats{ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     .stat{ padding: 14px 10px; }
     .entry-photos{ gap: 6px; }
@@ -592,6 +618,26 @@
   @media (min-width: 1200px){
     :root{ --k: 1.18; }
   }
+  /* ── transport quick picker (tapping a .tchip / today badge) ── */
+  button.tchip{ -webkit-appearance:none; appearance:none; cursor:pointer; transition: transform .1s, background .15s, border-color .15s; }
+  button.tchip:active, button.badge.tr:active{ transform: scale(.95); background: #D6EBE7; }
+  button.badge.tr{ font-family: var(--sans); cursor:pointer; -webkit-appearance:none; appearance:none; transition: transform .1s, background .15s; }
+  #tpModal .sheet{ max-width: calc(440px * var(--k)); }
+  #tpModal .tp-sub{ margin: 0 0 10px; font-size: calc(14px * var(--k)); color: var(--ink-3); font-weight: 700; line-height: 1.45; }
+  #tpModal .tp-quick{ display:flex; flex-wrap:wrap; gap: calc(6px * var(--k)); margin: 0 0 calc(12px * var(--k)); }
+  #tpModal .chip.tp{ font-size: calc(14px * var(--k)); padding: calc(5px * var(--k)) calc(11px * var(--k)); background: #fff; white-space: nowrap; }
+  #tpModal .chip.tp.on{ background: var(--teal-soft); border-color: rgba(31,110,108,.4); color: var(--teal-deep); }
+  #tpModal .chip.tp.clr{ color: var(--ink-3); }
+  #tpModal .chip.tp.clr.on{ background: var(--terra-soft); border-color: rgba(217,93,57,.4); color: var(--terra-deep); }
+  #tpModal .sheet p.store-note{ margin-top: 10px; }
+
+  /* ── Korean word wrap: break only at spaces (never mid-word) on every screen ── */
+  .today-note, .today-city, .today-when, .hero-sub, .tipcard h3, .tipcard p, .tipcard li, table.tz th, table.tz td,
+  .ph b, .ph em, .ph span, .store-note, .check, .check span, .photo-empty, .hintbar, .warn, .empty, .toast, .banner,
+  .day-note, .day-title, .entry-text, .entry-best, .rib .t1, .rib .t2, .gmaps-hd, .gmaps-hd small, .map-tip, .map-legend,
+  .sheet p, .sheet .os, .sheet .savebox, .sheet .savebox div, .sheet label, .sec-head small, .ctry small, .field, .searchwrap input,
+  .spot-hd, .spot-hd small{ word-break: keep-all; }
+
   /* ── swipeable horizontal bars (narrow phones) ── */
   .topbar{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; }
   .topbar::-webkit-scrollbar{ display: none; }
@@ -700,7 +746,7 @@
     <section class="view" id="view-map" aria-label="한붓 지도">
       <div class="sec-head"><h2>한붓그리기 지도</h2><small id="mapCount">13개 도시</small></div>
       <div class="mapcard" id="mapCard">
-        <svg viewBox="24 6 528 812" role="img" aria-label="여행 경로 지도">
+        <svg viewBox="-18 18 618 792" role="img" aria-label="여행 경로 지도">
           <defs>
             <linearGradient id="landG" x1="0" y1="0" x2="0.4" y2="1">
               <stop offset="0%" stop-color="#E9E0CC"/>
@@ -713,24 +759,74 @@
             <pattern id="hatch" width="7" height="7" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
               <line x1="0" y1="0" x2="0" y2="7" stroke="#1F6E6C" stroke-width="1" opacity="0.07"/>
             </pattern>
+            <clipPath id="landClip">
+              <path id="landClipPath" d=""/>
+              <path id="tierraClipPath" d=""/>
+            </clipPath>
+            <!-- 나라별 수채화 틴트 (대륙 안쪽에만 부드럽게 번지게) -->
+            <radialGradient id="tintPE" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F4A261" stop-opacity=".30"/>
+              <stop offset="62%" stop-color="#F4A261" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#F4A261" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="tintBO" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#48A9A6" stop-opacity=".27"/>
+              <stop offset="62%" stop-color="#48A9A6" stop-opacity=".20"/>
+              <stop offset="100%" stop-color="#48A9A6" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="tintCL" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E76F51" stop-opacity=".23"/>
+              <stop offset="62%" stop-color="#E76F51" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#E76F51" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="tintAR" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6096D2" stop-opacity=".25"/>
+              <stop offset="62%" stop-color="#6096D2" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#6096D2" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="tintBR" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#74B976" stop-opacity=".27"/>
+              <stop offset="62%" stop-color="#74B976" stop-opacity=".20"/>
+              <stop offset="100%" stop-color="#74B976" stop-opacity="0"/>
+            </radialGradient>
           </defs>
           <g filter="url(#soft)">
             <path id="landPath" d="" fill="url(#landG)" stroke="#B9AE96" stroke-width="1.1" stroke-linejoin="round"/>
             <path id="landHatch" d="" fill="url(#hatch)" stroke="none"/>
             <path id="tierraPath" d="" fill="url(#landG)" stroke="#B9AE96" stroke-width="1.1" stroke-linejoin="round"/>
           </g>
+          <g id="countryTints" clip-path="url(#landClip)" aria-hidden="true">
+            <!-- 브라질 · 연한 세이지 -->
+            <ellipse cx="438" cy="292" rx="152" ry="158" fill="url(#tintBR)"/>
+            <ellipse cx="362" cy="186" rx="92" ry="74" fill="url(#tintBR)"/>
+            <!-- 페루 · 연한 살구 -->
+            <ellipse cx="152" cy="168" rx="98" ry="112" fill="url(#tintPE)"/>
+            <ellipse cx="186" cy="258" rx="82" ry="72" fill="url(#tintPE)"/>
+            <ellipse cx="176" cy="322" rx="66" ry="42" fill="url(#tintPE)"/>
+            <!-- 볼리비아 · 연한 청록 -->
+            <ellipse cx="254" cy="416" rx="64" ry="56" fill="url(#tintBO)"/>
+            <!-- 칠레 · 연한 로즈 -->
+            <ellipse cx="184" cy="536" rx="36" ry="56" fill="url(#tintCL)"/>
+            <ellipse cx="158" cy="640" rx="32" ry="80" fill="url(#tintCL)"/>
+            <ellipse cx="158" cy="730" rx="36" ry="56" fill="url(#tintCL)"/>
+            <!-- 아르헨티나 · 연한 콘플라워 -->
+            <ellipse cx="336" cy="520" rx="70" ry="58" fill="url(#tintAR)"/>
+            <ellipse cx="304" cy="612" rx="76" ry="102" fill="url(#tintAR)"/>
+            <ellipse cx="262" cy="728" rx="50" ry="55" fill="url(#tintAR)"/>
+            <ellipse cx="220" cy="768" rx="44" ry="32" fill="url(#tintAR)"/>
+          </g>
           <path d="M 84,150 C 70,260 66,380 84,470" fill="none" stroke="#1F6E6C" stroke-width="1" opacity=".18" stroke-dasharray="2 6"/>
-          <text class="ocean-lbl" x="44" y="352">태평양</text>
+          <text class="ocean-lbl" x="36" y="398">태평양</text>
           <text class="ocean-lbl" x="414" y="614">대서양</text>
           <text class="country-lbl" x="196" y="252">페루</text>
-          <text class="country-lbl" x="236" y="388" font-size="12">볼리비아</text>
+          <text class="country-lbl" x="262" y="440" font-size="12">볼리비아</text>
           <text class="country-lbl" x="118" y="628" font-size="12">칠레</text>
           <text class="country-lbl" x="316" y="670">아르헨티나</text>
           <text class="country-lbl" x="424" y="332">브라질</text>
           <path id="routePath" d="" fill="none" stroke="#D95D39" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 6" opacity=".92"/>
           <g id="stops"></g>
           <g aria-hidden="true">
-            <g transform="translate(492,84)">
+            <g transform="translate(566,84)">
               <circle r="17" fill="#FFFDF9" stroke="#DDD2BE" stroke-width="1"/>
               <path d="M0 -10 L3.6 -1.4 L12 0 L3.6 2.2 L0 11 L-3.6 2.2 L-12 0 L-3.6 -1.4 Z" fill="#D95D39" opacity=".85"/>
               <text x="0" y="-12.5" text-anchor="middle" font-size="8" font-weight="700" fill="#93857A">N</text>
@@ -772,7 +868,7 @@
       <div class="tipcard">
         <h3><i>🔒</i> 일기와 사진은 어디에 저장되나요?</h3>
         <p>일기 글과 사진은 <b>이 기기의 이 브라우저에만</b> 비공개로 저장돼요. 로그인도, 서버 전송도 없어요.</p>
-        <p>사진은 넣을 때 자동으로 줄여서(긴 변 1080px, 장당 100~250KB) 저장해요. 그래서 <b>수십~수백 장</b>도 넉넉히 들어가요.</p>
+        <p>사진은 넣을 때 자동으로 줄여서 (긴 변 1080px, 장당 100~250KB) 저장해요. 그래서 <b>수십~수백 장</b>도 넉넉히 들어가요.</p>
         <p>글은 <b>JSON 백업</b>으로 파일로 받아 둘 수 있어요. 사진 원본은 폰 앨범에도 그대로 남겨 두시는 걸 권해요.</p>
         <p class="store-note">※ 브라우저의 '사이트 데이터 삭제'를 하면 일기도 함께 지워져요. 폰을 바꾸기 전에는 백업을 꼭!</p>
       </div>
@@ -780,11 +876,26 @@
       <div class="tipcard">
         <h3><i>⛰️</i> 고산지대, 이렇게 버텨요</h3>
         <ul>
-          <li>5일차 쿠스코(3,400m)부터 12일차 간헐천(4,300m)까지가 고비예요. <b>첫날은 일부러 천천히</b> 걷기.</li>
+          <li>5일차 쿠스코 (3,400m), 12일차 간헐천 (4,300m) 구간이 고비예요. <b>첫날은 일부러 천천히</b> 걷기.</li>
           <li>물은 하루 2L 이상, 식사는 <b>가볍게</b>. 술은 고산 적응이 끝난 뒤에.</li>
-          <li>두통·메스꺼움이 오면 <b>코카 잎차</b>가 현지 상비약이에요. 심하면 바로 낮은 곳으로.</li>
+          <li>두통 · 메스꺼움이 오면 <b>코카 잎차</b>가 현지 상비약이에요. 심하면 바로 낮은 곳으로.</li>
           <li>밤에 숨이 차면 옆으로 누워 자고, 다음 날 일정은 무리하지 않기.</li>
-          <li>우유니(3,500m)·라파즈(3,600m)에서 <b>계단은 천천히</b>, 짐은 호텔에 맡기기.</li>
+          <li>우유니 (3,500m) · 라파즈 (3,600m) 같은 고산 도시에선 <b>계단은 천천히</b>, 짐은 호텔에 맡기기.</li>
+        </ul>
+      </div>
+
+      <div class="tipcard">
+        <h3><i>🌟</i> 실제 후기 핵심 꿀팁 8가지</h3>
+        <p class="store-note" style="margin:-2px 0 8px">2026년 최신 기준으로 정리했어요. 출국 전에 한 번 더 확인하면 좋아요.</p>
+        <ul>
+          <li><b>💵 달러 신권 $100 & 나라별 현금 전략</b> — 아르헨티나는 이제 비자 · 마스터 해외 카드 결제 시 우대 환율(MEP) 자동 적용! 여행용 카드를 주력으로 쓰고, 팁 · 노점용 소액만 현금으로 — $100 신권 소량 또는 현지 인출! 볼리비아는 2026년 6월 유연환율이 도입돼 예전 공식 환율과 달라요 → 현지 환율을 확인하고 환전하세요. 칠레는 카드가 편하니 남은 칠레 페소는 출국 전에 다 쓰기!</li>
+          <li><b>💧 우유니 · 라파즈 초건조 대비</b> — 립밤 · 바세린 · 마스크팩 · 선글라스 · 자외선차단제는 필수! 라파즈 (3,650m), 쿠스코 (3,400m) 같은 초건조 고산에선 현지에서 파는 미니 산소통도 유용해요.</li>
+          <li><b>🌦️ 12~2월 계절 반전 옷차림</b> — 남반구라 여름이지만 페루 · 볼리비아는 우기라 우비 · 방수가 필수이고, 고산과 파타고니아는 추워요. 경량패딩 + 얇은 내의 여러 겹, 이 레이어링이 최고!</li>
+          <li><b>💳 카드 2종 & 호텔 세금 면제</b> — 비자 · 마스터를 각 1장씩 챙기고, 카드 복제를 막으려고 결제는 꼭 눈앞에서! 외국인 카드로 결제하면 페루 호텔 18% · 아르헨티나 21% 세금이 면제돼요 (현금 결제는 제외).</li>
+          <li><b>🗣️ 기초 스페인어 메모</b> — 관광지 밖에서는 영어가 거의 안 통해요. 인사 · 숫자 · '얼마예요?' (¿Cuánto cuesta?) · '화장실' (¿Baño?) — 이 정도만 알아도 훨씬 수월해요!</li>
+          <li><b>🎒 치안 & 돌길 대비</b> — 특히 부에노스아이레스 · 리마에서는 가방을 항상 앞으로, 앞으로 메는 보조가방이 필수! 쿠스코 등은 돌길 · 좁은 인도가 많아 튼튼한 바퀴 캐리어나 배낭이 좋아요.</li>
+          <li><b>🍜 한국 음식 소량 & 📶 인터넷 · 로밍 · 와이파이 (2026)</b> — 현지 마트에 한국 식료품이 거의 없어 컵라면 · 소포장 김치 · 참치가 구원템! 28일 다국가 이동은 30일 정액 로밍 (한국 번호 · 은행 인증문자 유지 · 설정 간편) 또는 남미 통합 eSIM을 추천해요 (볼리비아 포함 여부는 꼭 확인!). 우유니 사막 내부 · 파타고니아 외곽은 신호가 끊기니 오프라인 지도 · 숙소 주소 · 바우처를 미리 저장하세요. 🔒 공공 와이파이 — 공항 · 카페에서는 은행 로그인 · 중요 결제는 피하기!<br><b>🗺️ 출발 전 무적 세트</b> — ① 크롬 <b>⋮ → 홈 화면에 추가</b>로 여행일기를 앱처럼 저장하면 인터넷이 꺼져도 일기 · 사진 · 한붓 지도가 100% 작동해요! ② 구글 지도 앱 <b>프로필 → 오프라인 지도 → 내 지도 선택</b>에서 쿠스코 · 우유니 · 파타고니아를 미리 다운로드하세요!</li>
+          <li><b>🛂 서류 미리 체크 (2026 최신)</b> — 한국 일반여권으로 페루 · 볼리비아 · 칠레 · 아르헨티나 · 브라질 5개국 모두 무비자! 볼리비아는 2025년 12월 2일부터 무사증 90일이라 숙소 주소를 준비하고 육로 입국 도장을 꼭 받으세요. 브라질 90일, 여권 잔여 기간 6개월 이상 필수! 라파즈 · 우유니는 황열병 예방접종이 필수가 아니고 볼리비아 동부 정글만 요구할 수 있어요. 미국 경유 ESTA, 캐나다 경유 eTA는 단순 환승에도 필수!</li>
         </ul>
       </div>
 
@@ -826,7 +937,7 @@
           <li>일정·일기·사진 모두 <b>이 브라우저 안에만</b> 저장돼요.</li>
           <li>폰을 바꾸기 전엔 <b>JSON 백업</b>으로 글을 받아 두세요. (사진은 기기에 남아요)</li>
           <li>홈 화면에 추가하면 앱처럼 열려요. (위쪽 📲 버튼)</li>
-          <li>여행 제목·출발일·일정은 <b>⚙️ 설정</b>과 각 날짜의 <b>✏️ 일정 수정</b>에서 바꿀 수 있어요.</li>
+          <li>여행 제목 · 출발일 · 일정은 <b>⚙️ 설정</b>과 각 날짜의 <b>✏️ 일정 수정</b>에서 바꿀 수 있어요.</li>
         </ul>
       </div>
     </section>
@@ -907,6 +1018,20 @@
     </div>
   </div>
 
+  <div class="modal" id="tpModal" role="dialog" aria-modal="true" aria-labelledby="tpModalTitle">
+    <div class="sheet">
+      <h3 id="tpModalTitle">이동수단 바꾸기</h3>
+      <p class="tp-sub" id="tpWho"></p>
+      <div class="tp-quick" id="tpQuick"></div>
+      <div class="fld"><label for="tpInput">직접 입력 (여러 개는 · 로 이어서)</label><input class="field" id="tpInput" type="text" maxlength="60" placeholder="예: ✈️ 항공 · 🚌 버스" autocomplete="off"></div>
+      <div class="row">
+        <button class="btn" id="tpCancel" type="button">취소</button>
+        <button class="btn primary" id="tpSave" type="button">저장</button>
+      </div>
+      <p class="store-note">저장하면 이 날의 이동수단만 바뀌고, 일기와 사진은 그대로 남아요.</p>
+    </div>
+  </div>
+
   <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="sheet">
       <h3 id="confirmTitle">확인</h3>
@@ -949,18 +1074,53 @@ var MOODS = [
   {k:'cold', e:'🥶', label:'추움'}
 ];
 var TRANSPORT_PRESETS = ['✈️ 항공', '🚌 버스', '🚄 기차', '🚙 4WD', '🚤 보트', '🚶 도보', '🚕 택시·우버'];
+/* 하루 일정의 세부 명소(구글 지도 핀) — 펼친 날짜 카드 안에서만 보여요.
+   검색어 = 명소 + 도시 + 나라 라서 핀이 정확한 자리에 떨어져요. */
+var DAY_SPOTS = {
+  sa01: ['리마 국제공항'],
+  sa02: ['아르마스 광장', '산프란시스코 성당', '미라플로레스', '사랑의 공원'],
+  sa03: ['와카치나 오아시스', '이카 사막'],
+  sa04: ['바예스타 섬', '파라카스'],
+  sa05: ['12각돌', '아르마스 광장'],
+  sa06: ['마추픽추'],
+  sa07: ['오얀따이탐보', '모라이', '살리네라스', '삭사이와망'],
+  sa08: ['마녀시장', '킬리킬리 전망대'],
+  sa09: ['달의계곡', '티티카카 호수'],
+  sa10: ['기차무덤', '염전마을', '만국기 광장', '우유니 소금사막'],
+  sa11: ['알티플라노 사막', '플라밍고 호수'],
+  sa12: ['라구나 콜로라다', '솔 데 마냐나 간헐천', '폴케스 온천'],
+  sa13: ['벨라비스타', '스카이 코스타네라 전망대'],
+  sa14: ['발파라이소 항구', '베라몬테', '카사블랑카 와이너리'],
+  sa15: ['푼타아레나스'],
+  sa16: ['토레스 델 파이네', '페오에 호수', '그레이 호수'],
+  sa17: ['피츠로이', '카프리 호수'],
+  sa18: ['페리토 모레노 빙하'],
+  sa19: ['빨간 등대', '브리지드섬'],
+  sa20: ['티에라 델 푸에고 국립공원', '땅끝 열차'],
+  sa21: ['엘 아테네오', '라 보카', '카미니토'],
+  sa22: ['티그레', '국립미술관', '토르토니'],
+  sa23: ['악마의 목구멍', '이과수 폭포'],
+  sa24: ['마꾸꼬 보트투어', '라파인쇼 슈하스코'],
+  sa25: ['코파카바나 해변', '이파네마 해변'],
+  sa26: ['코르코바도 예수상', '빵지아수까르 케이블카'],
+  sa27: [],
+  sa28: ['인천국제공항']
+};
+var SPOT_CITY_FIX = { sa18: '엘 칼라파테', sa23: '푸에르토 이과수' };
+var CTRY_TINT = { '페루':'pe', '볼리비아':'bo', '칠레':'cl', '아르헨티나':'ar', '브라질':'br' };
+var SPOT_SKIP = /(비행|도착|출발|숙박|시차|주의|준비|적응|귀환|이동|자유|완주|마무리|휴관|저녁|새벽|여권|해발|\d|\+)/;
 var CHECK_ITEMS = [
   '여권 (유효기간 6개월 이상) · 여권 사본 1장',
-  '해외여행자보험 증서 (고산·트레킹 보장 확인)',
-  '상비약: 고산병약·지사제·멀미약·소염진통제',
+  '해외여행자보험 증서 (고산 · 트레킹 보장 확인)',
+  '상비약: 고산병약 · 지사제 · 멀미약 · 소염진통제',
   '선크림 SPF50 · 선글라스 · 모자 (우유니 자외선 강해요)',
   '방수 바람막이 · 플리스 · 트레킹화',
   '보조배터리 · 멀티 어댑터 (A/C 타입)',
-  '현금(달러) 소액권 · 카드 2장 따로 보관',
-  '휴대폰 잠금·분실 대비 (사진 백업 켜 두기)',
+  '현금 (달러) 소액권 · 카드 2장 따로 보관',
+  '휴대폰 잠금 · 분실 대비 (사진 백업 켜 두기)',
   '소매치기 대비: 가방 앞으로, 폰은 주머니에 넣지 않기',
-  '모기기피제 (이과수·리우)',
-  '멀미약 (바예스타 섬·비글해협 보트)',
+  '모기기피제 (이과수 · 리우)',
+  '멀미약 (바예스타 섬 · 비글해협 보트)',
   '여행 일정표 사본 (이 페이지 홈 화면 추가!)'
 ];
 var SAMPLE_TRIP = {
@@ -980,21 +1140,21 @@ var SAMPLE_DAYS = [
   {id:'sa07', flag:'🇵🇪', country:'페루', city:'성스러운 계곡 → 쿠스코', title:'성스러운 계곡', note:'오얀따이탐보 · 모라이 · 살리네라스 · 삭사이와망', tz:-14, alt:'3,700m', transport:'🚌 버스', star:false, week:1},
   {id:'sa08', flag:'🇧🇴', country:'볼리비아', city:'라파즈', title:'쿠스코 → 라파즈', note:'케이블카 · 마녀시장 · 킬리킬리 전망대 / 고산 주의', tz:-13, alt:'3,600m', transport:'✈️ 항공', star:false, week:2},
   {id:'sa09', flag:'🇧🇴', country:'볼리비아', city:'라파즈 · 티티카카', title:'달의계곡 + 티티카카 호수', note:'토토라 배 · 해발 3,812m / 고산 주의', tz:-13, alt:'3,812m', transport:'🚌 버스 · 🚤 보트', star:false, week:2},
-  {id:'sa10', flag:'🇧🇴', country:'볼리비아', city:'우유니', title:'우유니 소금사막 1일차', note:'기차무덤 · 염전마을 · 만국기 광장 · 선셋+와인', tz:-13, alt:'3,500m', transport:'🚙 4WD', star:true, week:2},
+  {id:'sa10', flag:'🇧🇴', country:'볼리비아', city:'우유니', title:'우유니 소금사막 1일차', note:'기차무덤 · 염전마을 · 만국기 광장 · 선셋 + 와인', tz:-13, alt:'3,500m', transport:'🚙 4WD', star:true, week:2},
   {id:'sa11', flag:'🇧🇴', country:'볼리비아', city:'우유니 · 알티플라노', title:'우유니 2일차 · 로드트립', note:'플라밍고 · 사막 · 호수지대 / 고산 주의', tz:-13, alt:'4,000m', transport:'🚙 4WD', star:false, week:2},
   {id:'sa12', flag:'🇧🇴', country:'볼리비아 → 칠레', city:'우유니 → 깔라마', title:'우유니 3일차 → 칠레 국경', note:'라구나 콜로라다 · 간헐천 · 천연온천 → 깔라마', tz:-12, alt:'4,300m', transport:'🚙 4WD · 🚌 버스', star:false, week:2},
   {id:'sa13', flag:'🇨🇱', country:'칠레', city:'산티아고', title:'깔라마 → 산티아고 시티투어', note:'벨라비스타 · 스카이 코스타네라 전망대', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:false, week:2},
-  {id:'sa14', flag:'🇨🇱', country:'칠레', city:'발파라이소', title:'발파라이소 + 베라몬테', note:'알록달록 항구마을 · 와이너리 투어·시음', tz:-12, alt:'', transport:'🚌 버스', star:false, week:2},
+  {id:'sa14', flag:'🇨🇱', country:'칠레', city:'발파라이소', title:'발파라이소 + 베라몬테', note:'알록달록 항구마을 · 와이너리 투어 · 시음', tz:-12, alt:'', transport:'🚌 버스', star:false, week:2},
   {id:'sa15', flag:'🇨🇱', country:'칠레', city:'푸에르토 나탈레스', title:'산티아고 → 푸에르토 나탈레스', note:'푼타아레나스 경유 · 자유시간 / 파타고니아 바람 대비', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:false, week:3},
   {id:'sa16', flag:'🇨🇱', country:'칠레', city:'토레스 델 파이네', title:'토레스 델 파이네 1일 투어', note:'페오에 · 그레이 호수 → 아르헨티나 칼라파테', tz:-12, alt:'', transport:'🚌 버스 · 🚶 도보', star:true, week:3},
-  {id:'sa17', flag:'🇦🇷', country:'아르헨티나', city:'엘 찰텐', title:'피츠로이 트레킹', note:'4시간 · 카프리 호수 / 트레킹화·방수 준비', tz:-12, alt:'', transport:'🚶 도보', star:false, week:3},
+  {id:'sa17', flag:'🇦🇷', country:'아르헨티나', city:'엘 찰텐', title:'피츠로이 트레킹', note:'4시간 · 카프리 호수 / 트레킹화 · 방수 준비', tz:-12, alt:'', transport:'🚶 도보', star:false, week:3},
   {id:'sa18', flag:'🇦🇷', country:'아르헨티나', city:'모레노 빙하', title:'페리토 모레노 빙하 크루즈', note:'빙하 앞에서 듣는 우레 소리 → 우수아이아', tz:-12, alt:'', transport:'🚌 버스 · 🚤 보트', star:true, week:3},
   {id:'sa19', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아', title:'우수아이아 비글해협 투어', note:'빨간 등대 · 브리지드섬 / 세상 끝의 바람', tz:-12, alt:'', transport:'🚤 보트', star:false, week:3},
   {id:'sa20', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아 → 부에노스', title:'땅끝마을 기차 + 국립공원', note:'티에라 델 푸에고 산책 → 부에노스아이레스', tz:-12, alt:'', transport:'🚄 기차 · ✈️ 항공', star:false, week:3},
   {id:'sa21', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'부에노스 + 탱고 디너쇼', note:'엘 아테네오 · 라 보카 / 밤은 탱고', tz:-12, alt:'', transport:'🚶 도보 · 🚕 택시·우버', star:true, week:3},
   {id:'sa22', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'티그레 유람선 + 국립미술관', note:'월요일 휴관이면 토르토니 커피샵 / 저녁은 아사도', tz:-12, alt:'', transport:'🚤 보트 · 🚌 버스', star:false, week:4},
   {id:'sa23', flag:'🇦🇷', country:'아르헨티나', city:'이과수', title:'아르헨티나 이과수 폭포', note:'악마의 목구멍 → 브라질 이과수로 이동', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:true, week:4},
-  {id:'sa24', flag:'🇧🇷', country:'브라질', city:'이과수', title:'브라질 이과수 폭포', note:'마꾸꼬 보트투어 · 헬기(선택) + 라파인쇼 슈하스코', tz:-12, alt:'', transport:'🚤 보트 · 🚌 버스', star:true, week:4},
+  {id:'sa24', flag:'🇧🇷', country:'브라질', city:'이과수', title:'브라질 이과수 폭포', note:'마꾸꼬 보트투어 · 헬기 (선택) + 라파인쇼 슈하스코', tz:-12, alt:'', transport:'🚤 보트 · 🚌 버스', star:true, week:4},
   {id:'sa25', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'이과수 → 리우 도착', note:'이동일 · 자유일정 / 해변 산책', tz:-12, alt:'', transport:'✈️ 항공 · 🚶 도보', star:false, week:4},
   {id:'sa26', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'리우 시티투어 → 경유지 출발', note:'코르코바도 예수상 · 빵지아수까르 케이블카', tz:-12, alt:'', transport:'🚌 버스 · ✈️ 항공', star:true, week:4},
   {id:'sa27', flag:'✈️', country:'이동', city:'경유지', title:'경유지 → 인천 이동', note:'기내에서 일기 마무리하기 좋은 날', tz:null, alt:'', transport:'✈️ 항공', star:false, week:4},
@@ -1175,7 +1335,7 @@ function transportTokens(s){
 }
 function transportBadgeHtml(d){
   var tr = transportText(d);
-  return tr ? '<span class="badge tr" title="이동수단" aria-label="이동수단 ' + esc(tr) + '">' + esc(tr) + '</span>' : '';
+  return tr ? '<button class="badge tr" type="button" data-tpday="' + esc(d.id) + '" title="눌러서 이동수단 바꾸기" aria-label="이동수단 ' + esc(tr) + ', 눌러서 바꾸기">' + esc(tr) + '</button>' : '';
 }
 function transportPresetsHtml(v){
   var toks = transportTokens(v);
@@ -1608,7 +1768,7 @@ function tzOptions(sel){
 }
 function photoStrip(list){
   if(!list || !list.length){
-    return '<div class="photo-empty">아직 사진이 없어요.<br>아래 <b>📷 사진 추가</b>로 오늘의 사진을 담아 보세요.</div>';
+    return '<div class="photo-empty">아직 사진이 없어요 · 아래 <b>📷 사진 추가</b>로 담아 보세요</div>';
   }
   return list.map(function(p){
     return '<div class="thumb">' +
@@ -1616,6 +1776,28 @@ function photoStrip(list){
       '<button class="x" type="button" data-act="delphoto" data-pid="' + p.id + '" aria-label="사진 삭제">✕</button>' +
       '</div>';
   }).join('');
+}
+function daySpotsOf(d){
+  var id = d && d.id;
+  if(id && Object.prototype.hasOwnProperty.call(DAY_SPOTS, id)) return DAY_SPOTS[id];
+  /* 직접 추가한 날짜는 적어 둔 코스 앞부분을 명소로 삼아 봐요 */
+  var head = String((d && d.note) || '').split(' / ')[0];
+  return head.split(' · ').map(function(s){ return s.trim(); }).filter(function(s){ return s && s.length <= 24 && !SPOT_SKIP.test(s); });
+}
+function daySpotUrl(d, name){
+  var city = SPOT_CITY_FIX[d.id] || String(d.city || '').split('→')[0].split('·')[0].trim();
+  var country = String(d.country || '').split('→')[0].split('·')[0].trim();
+  var q = [name, city, country].filter(Boolean).join(' ').trim();
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+function daySpotsHtml(d){
+  var list = daySpotsOf(d);
+  if(!list.length) return '';
+  return '<div class="spotrow">' +
+    '<div class="spot-hd">📍 오늘의 지도 핀 <small>누르면 구글 지도에서 열려요</small></div>' +
+    '<div class="spot-chips">' + list.map(function(n){
+      return '<a class="spot" href="' + esc(daySpotUrl(d, n)) + '" target="_blank" rel="noopener">📍 ' + esc(n) + '</a>';
+    }).join('') + '</div></div>';
 }
 function dayCard(d, i, isToday){
   var e = entryOf(d.id);
@@ -1650,7 +1832,7 @@ function dayCard(d, i, isToday){
           '<span class="day-date">' + dateLabel + '</span>' +
           (d.flag ? '<span class="day-fl">' + esc(d.flag) + '</span>' : '') +
           '<span class="day-country">' + esc(d.country || '') + '</span>' +
-          (tr ? '<span class="tchip" title="이동수단">' + esc(tr) + '</span>' : '') +
+          (tr ? '<button class="tchip" type="button" data-act="tpquick" title="눌러서 이동수단 바꾸기" aria-label="이동수단 ' + esc(tr) + ', 눌러서 바꾸기">' + esc(tr) + '</button>' : '') +
         '</div>' +
         '<h3 class="day-title">' + esc(d.title || d.city || '일정을 적어 보세요') + '</h3>' +
         (d.note ? '<p class="day-note">' + esc(d.note) + '</p>' : '') +
@@ -1659,6 +1841,7 @@ function dayCard(d, i, isToday){
       '<span class="caret">▼</span>' +
     '</div>' +
     '<div class="editor">' +
+      daySpotsHtml(d) +
       '<div class="ed-row"><div class="ed-label"><span>오늘의 기분</span></div><div class="moods">' + moods + '</div></div>' +
       '<div class="ed-row row2">' +
         '<div><div class="ed-label"><span>오늘의 별점</span></div><div class="stars">' + stars + '</div></div>' +
@@ -1781,6 +1964,8 @@ function renderMap(){
     $('#landPath').setAttribute('d', LAND);
     $('#landHatch').setAttribute('d', LAND);
     $('#tierraPath').setAttribute('d', TIERRA);
+    $('#landClipPath').setAttribute('d', LAND);
+    $('#tierraClipPath').setAttribute('d', TIERRA);
     $('#routePath').setAttribute('d', ROUTE);
   } else {
     svg.hidden = true;
@@ -1813,8 +1998,9 @@ function renderMap(){
   });
   $('#ctryGrid').innerHTML = Object.keys(byC).map(function(k){
     var o = byC[k];
-    return '<div class="ctry"><small>' + esc(o.flag) + ' ' + esc(k) + '</small><b>' + o.n + '일</b><em>기록 ' + o.w + '일</em></div>';
-  }).join('') || '<div class="ctry"><small>아직</small><b>-</b><em>일정 없음</em></div>';
+    var cc = CTRY_TINT[k] || 'x';
+    return '<div class="ctry" data-c="' + cc + '"><small>' + esc(o.flag) + ' ' + esc(k) + '</small><b>' + o.n + '일</b><em>기록 ' + o.w + '일</em></div>';
+  }).join('') || '<div class="ctry" data-c="x"><small>아직</small><b>-</b><em>일정 없음</em></div>';
 
   /* ribbon */
   $('#ribbon').innerHTML = days.map(function(d, i){
@@ -1856,7 +2042,7 @@ function renderJournal(){
 
   if(!list.length){
     $('#journalList').innerHTML = '<div class="empty"><b>아직 일기가 비어 있어요</b>' +
-      '일정 탭에서 날짜를 눌러 오늘의 기분·별점·일기·사진을 남겨 보세요.</div>';
+      '일정 탭에서 날짜를 눌러 오늘의 기분 · 별점 · 일기 · 사진을 남겨 보세요.</div>';
     return;
   }
   $('#journalList').innerHTML = '<div class="tl">' + list.map(function(o){
@@ -2165,6 +2351,7 @@ function bind(){
     var act = actEl.getAttribute('data-act');
 
     if(act === 'toggle'){ toggleDay(id); return; }
+    if(act === 'tpquick'){ ev.stopPropagation(); openTpModal(id); return; }
     if(act === 'zoom'){ openLightbox(id, actEl.getAttribute('data-pid')); return; }
     if(act === 'delphoto'){ ev.stopPropagation(); deletePhoto(id, actEl.getAttribute('data-pid')); return; }
     if(act === 'addphoto'){
@@ -2393,6 +2580,31 @@ function bind(){
   $('#installClose').addEventListener('click', function(){ $('#installModal').classList.remove('on'); lsSet('seenInstall', 1); });
   $('#kakaoClose').addEventListener('click', function(){ $('#kakaoBanner').hidden = true; });
 
+  /* transport quick picker (tapping a transport badge) */
+  $('#todayBadges').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-tpday]');
+    if(!b) return;
+    ev.stopPropagation();
+    openTpModal(b.getAttribute('data-tpday'));
+  });
+  $('#tpQuick').addEventListener('click', function(ev){
+    var b = ev.target.closest('.tp');
+    if(!b) return;
+    var tp = b.getAttribute('data-tp') || '';
+    var inp = $('#tpInput');
+    var toks = transportTokens(inp.value);
+    if(!tp){ toks = []; }
+    else { var k = toks.indexOf(tp); if(k >= 0) toks.splice(k, 1); else toks.push(tp); }
+    inp.value = toks.join(' · ');
+    syncTpChips();
+  });
+  $('#tpInput').addEventListener('input', syncTpChips);
+  $('#tpInput').addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); saveTpModal(); } });
+  $('#tpCancel').addEventListener('click', closeTpModal);
+  $('#tpSave').addEventListener('click', saveTpModal);
+  $('#tpModal').addEventListener('click', function(ev){ if(ev.target === $('#tpModal')) closeTpModal(); });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && $('#tpModal').classList.contains('on')) closeTpModal(); });
+
   $('#addDayBtn').addEventListener('click', function(){ addDayAfter(); });
 
   /* confirm modal */
@@ -2423,6 +2635,53 @@ function bind(){
     if(document.visibilityState === 'hidden') persistNow();
   });
   window.addEventListener('pagehide', persistNow);
+}
+
+/* ══════════════════ transport quick picker ══════════════════ */
+var tpId = null;
+function tpChipsHtml(v){
+  var toks = transportTokens(v);
+  var html = '';
+  TRANSPORT_PRESETS.forEach(function(p){
+    html += '<button class="chip tp' + (toks.indexOf(p) >= 0 ? ' on' : '') + '" type="button" data-tp="' + esc(p) + '">' + esc(p) + '</button>';
+  });
+  html += '<button class="chip tp clr' + (toks.length ? '' : ' on') + '" type="button" data-tp="">없음</button>';
+  return html;
+}
+function syncTpChips(){
+  var inp = $('#tpInput');
+  if(!inp) return;
+  var toks = transportTokens(inp.value);
+  $$('#tpQuick .tp').forEach(function(b){
+    var tp = b.getAttribute('data-tp') || '';
+    if(tp) b.classList.toggle('on', toks.indexOf(tp) >= 0);
+    else b.classList.toggle('on', toks.length === 0);
+  });
+}
+function openTpModal(id){
+  var o = null, idx = -1;
+  days.forEach(function(x, i){ if(x.id === id){ o = x; idx = i; } });
+  if(!o) return;
+  tpId = id;
+  $('#tpWho').textContent = (idx + 1) + '일차 · ' + mdOf(idx) + ' (' + wdOf(idx) + ') · ' + (o.city || o.title || '이동수단');
+  $('#tpInput').value = transportText(o);
+  $('#tpQuick').innerHTML = tpChipsHtml($('#tpInput').value);
+  $('#tpModal').classList.add('on');
+}
+function closeTpModal(){
+  $('#tpModal').classList.remove('on');
+  tpId = null;
+}
+function saveTpModal(){
+  var o = null;
+  days.forEach(function(x){ if(x.id === tpId) o = x; });
+  if(!o){ closeTpModal(); return; }
+  var nv = trimStr($('#tpInput').value, 60);
+  o.transport = nv;
+  persist('days');
+  closeTpModal();
+  renderAll();
+  toast(nv ? '이동수단을 저장했어요' : '이동수단을 비웠어요');
 }
 
 /* ══════════════════ trip modal ══════════════════ */
