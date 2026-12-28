@@ -338,6 +338,20 @@
   .ocean-lbl{ font-family: var(--sans); font-size: calc(11.5px * var(--k)); fill: rgba(31,110,108,.42); letter-spacing: .28em; font-weight:700; }
   .map-tip{ padding: 0 14px 12px; font-size: calc(13.5px * var(--k)); color: var(--ink-3); }
   .map-tip b{ color: var(--terra-deep); }
+  .gmaps-row{ border-top: 1px dashed var(--line-2); padding: 10px 14px 13px; }
+  .gmaps-hd{ display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-size: calc(13.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 7px; word-break: keep-all; }
+  .gmaps-hd small{ font-size: calc(12.5px * var(--k)); font-weight:400; color: var(--ink-3); }
+  .gchips{ display:flex; gap:6px; flex-wrap:wrap; }
+  a.gchip{
+    display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+    border:1px solid rgba(31,110,108,.26); background: rgba(255,253,249,.9); color: var(--teal-deep);
+    border-radius: 999px; padding: 5px 11px; font-size: calc(13.5px * var(--k)); font-weight:700; line-height:1.35; transition:.15s;
+  }
+  a.gchip:hover{ background: var(--teal-soft); border-color: var(--teal); }
+  a.gchip.star{ background: var(--gold-soft); color: var(--gold-deep); border-color: rgba(217,164,65,.42); }
+  a.btn{ text-decoration:none; }
+  .btn.gmap{ background: var(--teal-soft); border-color: rgba(31,110,108,.30); color: var(--teal-deep); }
+  .btn.gmap:hover{ background:#D6EBE7; border-color: var(--teal); }
   .ctry-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(94px,1fr)); gap: 7px; margin-top: 2px; }
   .ctry{ background: var(--card); border:1px solid var(--line); border-radius: 13px; padding: 9px 10px; box-shadow: var(--shadow-sm); }
   .ctry small{ display:block; font-size: calc(12.5px * var(--k)); color: var(--ink-3); font-weight:700; }
@@ -436,7 +450,7 @@
   .sheet p{ margin: 0 0 11px; font-size: calc(15px * var(--k)); color: var(--ink-2); line-height:1.68; }
   .sheet .os{ background: var(--field); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: calc(14.5px * var(--k)); color: var(--ink-2); line-height:1.6; }
   .sheet .os b{ color: var(--teal-deep); }
-  .sheet .os .hd{ display:block; font-size: calc(14.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 3px; }
+  .sheet .os .hd{ display:block; font-size: calc(14.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 3px; word-break: keep-all; }
   #guideModal{ padding: 8px; }
   #guideModal .sheet{ max-width: calc(480px * var(--k)); padding: 16px 16px 12px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 24px; }
   #guideModal .sheet h3{ font-size: calc(23px * var(--k)); margin-bottom: 4px; line-height:1.25; }
@@ -506,6 +520,9 @@
     .tab{ padding: 10px 18px; }
     .chip{ padding: 8px 15px; }
     .chips.small .chip{ padding: 6px 13px; }
+    .gmaps-row{ padding: 13px 18px 16px; }
+    a.gchip{ padding: 8px 15px; }
+    .btn.gmap{ padding: 10px 16px; }
     .clocks{ max-width: 100%; gap: 12px; }
     .clock{ padding: 12px 14px; }
     .today{ padding: 18px 16px 16px; }
@@ -631,6 +648,7 @@
         <div class="hero-cta">
           <button class="btn primary" id="todayWriteBtn" type="button">✍️ 오늘 일기 쓰기</button>
           <button class="btn teal" id="mapJumpBtn" type="button">🗺️ 한붓 지도 보기</button>
+          <a class="btn gmap" id="todayMapBtn" href="#" target="_blank" rel="noopener">📍 오늘 일정 구글 지도</a>
         </div>
       </div>
     </div>
@@ -707,6 +725,10 @@
           <span><i style="background:#D95D39"></i>한붓그리기 경로</span>
         </div>
         <p class="map-tip">지점을 <b>콕 눌러</b>면 그날의 일기 카드로 바로 이동해요.</p>
+        <div class="gmaps-row" id="gmapsRow">
+          <div class="gmaps-hd">📍 구글 지도로 보기 <small>누르면 구글 지도 앱·웹에서 열려요</small></div>
+          <div class="gchips" id="gmapsChips"></div>
+        </div>
       </div>
       <div class="sec-head"><h2>나라별</h2><small>이번 여행</small></div>
       <div class="ctry-grid" id="ctryGrid"></div>
@@ -840,7 +862,7 @@
       <p>로그인 없이 한 칸씩 채우는 여행 일기장이에요.</p>
       <div class="os"><span class="hd">1️⃣ 📅 날짜를 콕 누르면 열려요</span>기분·별점·베스트 한 줄·일기·사진을 남기고 <b>✓ 다녀옴</b>으로 마무리!</div>
       <div class="os"><span class="hd">2️⃣ ✍️ 일기는 길게, 사진은 여러 장</span>글자수 제한 없이 쓰세요. <b>저장 버튼 없이 자동 저장 · 이 기기에만 비공개 보관</b>!</div>
-      <div class="os"><span class="hd">3️⃣ 🗺️ 한붓 지도 · 📖 내 일기장</span>지도 지점을 누르면 그날로 이동! <b>📋 카톡 문구 복사</b>로 가족에게 바로 보내요.</div>
+      <div class="os"><span class="hd">3️⃣ 🗺️ 한붓 지도 · 📍 구글 지도 · 📖 내 일기장</span>지도 지점을 누르면 그날로 이동! <b>📍 구글 지도</b>에서 <b>저장(즐겨찾기)</b>하면 내 구글 계정에만 남아요. 일기장에선 <b>✓ 다녀옴</b>·<b>⭐ 하이라이트</b>로 모아 봐요!</div>
       <div class="os"><span class="hd">4️⃣ ⚙️ 설정 · ✏️ 일정 수정</span>제목·출발일을 바꾸고, 날짜를 고치거나 <b>＋ 일정 추가</b>로 여행을 더 길게!</div>
       <div class="os"><span class="hd">5️⃣ 📲 홈 화면에 추가</span>앱처럼 바로 열려요. 방법은 위쪽 <b>📲 추가</b> 버튼에 있어요.</div>
       <div class="savebox">
@@ -963,6 +985,96 @@ var SAMPLE_DAYS = [
 var LAND = 'M 98.4,74.2 L 117.8,61.8 L 130.4,49.5 L 161.1,33.8 L 180.5,41.7 L 202.2,50.6 L 245.5,51.8 L 274.0,52.9 L 290.0,75.3 L 319.6,97.7 L 353.8,105.5 L 388.0,120.1 L 410.8,152.6 L 426.8,173.8 L 454.1,183.9 L 484.9,198.5 L 519.1,204.1 L 545.3,214.2 L 575.0,234.3 L 585.2,254.5 L 580.7,276.9 L 556.7,299.3 L 538.5,326.2 L 533.9,364.2 L 520.2,400.1 L 506.6,424.7 L 483.8,431.4 L 465.5,439.3 L 433.6,461.7 L 425.6,489.7 L 406.2,512.1 L 383.4,540.1 L 360.6,560.2 L 332.1,563.6 L 321.9,579.3 L 326.4,601.7 L 274.0,619.6 L 255.8,637.5 L 239.8,654.3 L 229.5,675.6 L 212.4,692.4 L 217.0,708.1 L 199.9,735.0 L 191.9,757.4 L 201.0,771.9 L 169.1,779.8 L 141.8,771.9 L 125.8,742.8 L 124.7,709.2 L 130.4,681.2 L 131.5,653.2 L 141.8,630.8 L 145.2,602.8 L 155.4,573.7 L 164.6,546.8 L 165.7,507.6 L 171.4,474.0 L 177.1,444.9 L 178.2,418.0 L 179.4,384.4 L 171.4,366.5 L 148.6,355.3 L 123.5,339.6 L 107.6,323.9 L 95.0,304.9 L 77.9,281.4 L 62.0,259.0 L 55.1,238.8 L 56.3,220.9 L 68.8,204.1 L 62.0,189.5 L 68.8,176.1 L 77.9,162.6 L 84.8,155.9 L 97.3,142.5 L 98.4,119.0 L 97.3,93.2 Z';
 var TIERRA = 'M 178.2,767.4 L 198.8,760.7 L 226.1,770.8 L 239.8,785.4 L 221.6,791.0 L 198.8,794.3 L 173.7,786.5 L 153.2,776.4 L 139.5,769.7 L 157.7,764.1 Z';
 var ROUTE = 'M 102.5,306.6 Q 117.5,329.4 143.0,331.4 Q 168.5,333.5 158.5,324.5 Q 148.5,315.5 176.3,335.9 Q 204.2,356.4 211.6,378.6 Q 218.9,400.8 197.2,473.5 Q 175.4,546.2 159.4,646.4 Q 143.5,746.5 153.0,737.5 Q 162.5,728.5 182.3,757.0 Q 202.2,785.4 258.8,672.2 Q 315.3,559.1 337.0,508.2 Q 358.6,457.4 423.6,442.8 L 488.7,428.2';
+/* ══════════════════ google maps links (API key 없이 열리는 공식 검색 URL) ══════════════════ */
+var GMAPS_QUERIES = {
+  sa01: 'Lima Peru',
+  sa02: 'Plaza Mayor Lima Peru',
+  sa03: 'Huacachina Oasis Peru',
+  sa04: 'Islas Ballestas Paracas Peru',
+  sa05: 'Plaza de Armas Cusco Peru',
+  sa06: 'Machu Picchu Peru',
+  sa07: 'Sacred Valley Cusco Peru',
+  sa08: 'La Paz Bolivia',
+  sa09: 'Valle de la Luna La Paz Bolivia',
+  sa10: 'Salar de Uyuni Bolivia',
+  sa11: 'Laguna Hedionda Bolivia',
+  sa12: 'Laguna Colorada Bolivia',
+  sa13: 'Santiago Chile',
+  sa14: 'Valparaiso Chile',
+  sa15: 'Puerto Natales Chile',
+  sa16: 'Torres del Paine Chile',
+  sa17: 'El Chalten Argentina',
+  sa18: 'Perito Moreno Glacier Argentina',
+  sa19: 'Ushuaia Argentina',
+  sa20: 'Tren del Fin del Mundo Ushuaia Argentina',
+  sa21: 'Buenos Aires Argentina',
+  sa22: 'Tigre Buenos Aires Argentina',
+  sa23: 'Iguazu Falls Argentina',
+  sa24: 'Iguazu Falls Brazil',
+  sa25: 'Rio de Janeiro Brazil',
+  sa26: 'Christ the Redeemer Rio de Janeiro',
+  sa27: 'Incheon South Korea',
+  sa28: 'Incheon South Korea'
+};
+var GMAPS_PLACE_EN = {
+  '리마':'Lima', '와카치나':'Huacachina', '이카':'Ica', '파라카스':'Paracas', '쿠스코':'Cusco',
+  '우루밤바':'Urubamba', '마추픽추':'Machu Picchu', '성스러운 계곡':'Sacred Valley', '라파즈':'La Paz',
+  '티티카카':'Lake Titicaca', '우유니':'Salar de Uyuni', '알티플라노':'Altiplano', '깔라마':'Calama',
+  '산티아고':'Santiago', '발파라이소':'Valparaiso', '베라몬테':'Vina del Mar',
+  '푸에르토 나탈레스':'Puerto Natales', '푸에르토나탈레스':'Puerto Natales',
+  '토레스 델 파이네':'Torres del Paine', '토레스델파이네':'Torres del Paine',
+  '엘 찰텐':'El Chalten', '엘찰텐':'El Chalten', '모레노 빙하':'Perito Moreno Glacier', '모레노빙하':'Perito Moreno Glacier',
+  '우수아이아':'Ushuaia', '부에노스아이레스':'Buenos Aires', '부에노스':'Buenos Aires',
+  '티그레':'Tigre', '이과수':'Iguazu Falls', '리우데자네이루':'Rio de Janeiro', '리우':'Rio de Janeiro', '인천':'Incheon'
+};
+var GMAPS_COUNTRY_EN = {
+  '페루':'Peru', '볼리비아':'Bolivia', '칠레':'Chile', '아르헨티나':'Argentina', '브라질':'Brazil', '한국':'South Korea'
+};
+function gmapsSampleDay(id){
+  for(var i = 0; i < SAMPLE_DAYS.length; i++){ if(SAMPLE_DAYS[i].id === id) return SAMPLE_DAYS[i]; }
+  return null;
+}
+function gmapsToken(s){
+  var t = String(s || '').trim();
+  if(!t) return '';
+  if(t.indexOf('→') >= 0){
+    var a = t.split('→').map(function(x){ return x.trim(); }).filter(Boolean);
+    if(a.length) t = a[a.length - 1];
+  }
+  if(t.indexOf('·') >= 0){
+    var b = t.split('·').map(function(x){ return x.trim(); }).filter(Boolean);
+    if(b.length) t = b[0];
+  }
+  var cleaned = t.replace(/\s*(도착|출발|시티투어|투어)$/, '').trim();
+  if(cleaned) t = cleaned;
+  return GMAPS_PLACE_EN[t] || t;
+}
+function gmapsCountry(s){
+  var t = String(s || '').trim();
+  if(!t) return '';
+  if(t.indexOf('→') >= 0){
+    var a = t.split('→').map(function(x){ return x.trim(); }).filter(Boolean);
+    if(a.length) t = a[a.length - 1];
+  }
+  return GMAPS_COUNTRY_EN[t] || t;
+}
+function googleMapsQuery(day){
+  if(!day) return '';
+  var country = gmapsCountry(day.country || '');
+  if(day.place) return [day.place, country].filter(Boolean).join(' ').trim();
+  var smp = gmapsSampleDay(day.id);
+  if(smp && GMAPS_QUERIES[day.id] && day.city === smp.city && day.country === smp.country){
+    return GMAPS_QUERIES[day.id];
+  }
+  var q = [gmapsToken(day.city || day.title || ''), country].filter(Boolean).join(' ').trim();
+  return q || String(day.title || '').trim() || 'South America';
+}
+function googleMapsUrl(day){
+  var q = googleMapsQuery(day);
+  if(!q) return '';
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+
 var MAP_STOPS = [
   {id:'sa01', x:102.5, y:306.6, label:'리마',      ha:'end',   dx:-14, dy:8,  star:false},
   {id:'sa03', x:117.5, y:329.4, label:'와카치나',  ha:'end',   dx:-12, dy:17, star:false},
@@ -1346,6 +1458,13 @@ function renderToday(){
   var whenEl = $('#todayWhen'), cityEl = $('#todayCity'), noteEl = $('#todayNote');
   var badges = [];
 
+  var tmap = $('#todayMapBtn');
+  if(tmap){
+    var tgurl = cur ? googleMapsUrl(cur) : '';
+    if(tgurl){ tmap.href = tgurl; tmap.hidden = false; }
+    else { tmap.removeAttribute('href'); tmap.hidden = true; }
+  }
+
   if(!len){
     numEl.textContent = 'D-0'; tagEl.textContent = 'EMPTY';
     whenEl.textContent = '아직 일정이 없어요';
@@ -1445,6 +1564,7 @@ function photoStrip(list){
 }
 function dayCard(d, i, isToday){
   var e = entryOf(d.id);
+  var gurl = googleMapsUrl(d);
   var ph = photos[d.id] || [];
   var open = !!openIds[d.id];
   var dateLabel = mdOf(i) + ' (' + wdOf(i) + ')';
@@ -1504,6 +1624,7 @@ function dayCard(d, i, isToday){
       '</div>' +
       '<div class="ed-actions">' +
         '<button class="btn sm" type="button" data-act="copyday">📋 카톡 문구 복사</button>' +
+        (gurl ? '<a class="btn sm gmap" href="' + esc(gurl) + '" target="_blank" rel="noopener">📍 구글 지도</a>' : '') +
         '<button class="btn sm" type="button" data-act="editday">✏️ 일정 수정</button>' +
         '<span class="grow"></span>' +
         '<button class="btn sm danger" type="button" data-act="delday">삭제</button>' +
@@ -1605,6 +1726,20 @@ function renderMap(){
     svg.hidden = true;
     $('#mapCount').textContent = days.length + '일 여정';
   }
+
+  /* google maps chips for the major stops */
+  var gchips = present.map(function(s){
+    var day = null;
+    days.forEach(function(d){ if(d.id === s.id) day = d; });
+    if(!day) return '';
+    var url = googleMapsUrl(day);
+    if(!url) return '';
+    return '<a class="gchip' + (s.star ? ' star' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener">📍 ' + esc(s.label) + '</a>';
+  }).join('');
+  var grow = $('#gmapsRow');
+  if(grow) grow.hidden = !gchips;
+  var gch = $('#gmapsChips');
+  if(gch) gch.innerHTML = gchips;
 
   /* countries */
   var byC = {};
