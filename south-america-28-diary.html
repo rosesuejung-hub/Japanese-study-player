@@ -147,6 +147,15 @@
   .badge.hl{ background: var(--terra-soft); color: var(--terra-deep); border-color: rgba(217,93,57,.3); }
   .badge.plain{ background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }
   .badge.teal{ background: var(--teal-soft); color: var(--teal-deep); border-color: rgba(31,110,108,.22); }
+  .badge.tr{ background: #FFFFFF; color: var(--teal-deep); border-color: rgba(31,110,108,.42); }
+
+  /* ── transport chip (이동수단) ── */
+  .tchip{
+    display:inline-flex; align-items:center; gap:3px; max-width:100%;
+    font-size: calc(12.5px * var(--k)); font-weight:700; line-height:1.35;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap; word-break: keep-all;
+    background: var(--teal-soft); color: var(--teal-deep); border:1px solid rgba(31,110,108,.28);
+  }
 
   .clocks{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .clock{ padding: 9px 10px; border-radius: 12px; background: var(--field); border: 1px solid var(--line); }
@@ -317,6 +326,11 @@
   .editform .field{ background:#fff; }
   .editform .ck{ display:flex; align-items:center; gap:6px; font-size: calc(14px * var(--k)); color: var(--ink-2); font-weight:700; }
   .editform .ck input{ width:16px; height:16px; accent-color: var(--terra); }
+  .tpresets{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .tpresets .chip.tp{ font-size: calc(13px * var(--k)); padding: 4px 10px; background:#fff; }
+  .tpresets .chip.tp.on{ background: var(--teal-soft); border-color: rgba(31,110,108,.4); color: var(--teal-deep); }
+  .tpresets .chip.tp.clr{ color: var(--ink-3); }
+  .tpresets .chip.tp.clr.on{ background: var(--terra-soft); border-color: rgba(217,93,57,.4); color: var(--terra-deep); }
 
   /* ── map ── */
   .mapcard{
@@ -543,6 +557,10 @@
     .thumb .x{ width: 28px; height: 28px; top: 4px; right: 4px; }
     .editform .grid3{ grid-template-columns: 104px 1fr 170px; gap: 10px; }
     .editform .ck input{ width: 22px; height: 22px; }
+    .day-topline{ gap: 9px; }
+    .tchip{ font-size: calc(12.5px * var(--k)); padding: 4px 12px; }
+    .tpresets{ gap: 8px; margin-top: 8px; }
+    .tpresets .chip.tp{ padding: 7px 14px; font-size: calc(13px * var(--k)); }
     .check input{ flex: 0 0 26px; width: 26px; height: 26px; margin-top: 3px; }
     .rib .dot{ flex: 0 0 32px; width: 32px; height: 32px; }
     .stop .lbl{ font-size: 18.6px; } .stop .idx{ font-size: 13.6px; }
@@ -930,6 +948,7 @@ var MOODS = [
   {k:'wine', e:'🍷', label:'여유'},
   {k:'cold', e:'🥶', label:'추움'}
 ];
+var TRANSPORT_PRESETS = ['✈️ 항공', '🚌 버스', '🚄 기차', '🚙 4WD', '🚤 보트', '🚶 도보', '🚕 택시·우버'];
 var CHECK_ITEMS = [
   '여권 (유효기간 6개월 이상) · 여권 사본 1장',
   '해외여행자보험 증서 (고산·트레킹 보장 확인)',
@@ -952,34 +971,34 @@ var SAMPLE_TRIP = {
   weeks: {1:'1주 페루', 2:'2주 볼·칠', 3:'3주 파타고니아', 4:'4주 이과수·리우'}
 };
 var SAMPLE_DAYS = [
-  {id:'sa01', flag:'🇵🇪', country:'페루', city:'리마', title:'인천 → 경유지 → 리마 도착', note:'긴 비행 끝. 도착하면 짐 풀고 푹 쉬기 · 시차 -14시간', tz:-14, alt:'', star:false, week:1},
-  {id:'sa02', flag:'🇵🇪', country:'페루', city:'리마', title:'리마 시티투어', note:'아르마스 광장 · 산프란시스코 성당 · 미라플로레스 · 사랑의 공원 / 소매치기 주의', tz:-14, alt:'', star:false, week:1},
-  {id:'sa03', flag:'🇵🇪', country:'페루', city:'와카치나', title:'와카치나 사막 오아시스', note:'버기카 · 샌드보딩 · 석양 / 이카 숙박', tz:-14, alt:'', star:false, week:1},
-  {id:'sa04', flag:'🇵🇪', country:'페루', city:'파라카스 → 리마', title:'바예스타 섬 보트투어', note:'펭귄 · 바다사자 보고 리마로 귀환 / 배 멀미약 미리', tz:-14, alt:'', star:false, week:1},
-  {id:'sa05', flag:'🇵🇪', country:'페루', city:'쿠스코 → 우루밤바', title:'리마 → 쿠스코 시티투어', note:'12각돌 · 아르마스 광장 / 고산 적응 시작, 물 많이', tz:-14, alt:'3,400m', star:false, week:1},
-  {id:'sa06', flag:'🇵🇪', country:'페루', city:'마추픽추', title:'마추픽추 1일 투어', note:'해발 2,430m · 파노라마 열차 / 새벽 출발, 여권 챙기기', tz:-14, alt:'2,430m', star:true, week:1},
-  {id:'sa07', flag:'🇵🇪', country:'페루', city:'성스러운 계곡 → 쿠스코', title:'성스러운 계곡', note:'오얀따이탐보 · 모라이 · 살리네라스 · 삭사이와망', tz:-14, alt:'3,700m', star:false, week:1},
-  {id:'sa08', flag:'🇧🇴', country:'볼리비아', city:'라파즈', title:'쿠스코 → 라파즈', note:'케이블카 · 마녀시장 · 킬리킬리 전망대 / 고산 주의', tz:-13, alt:'3,600m', star:false, week:2},
-  {id:'sa09', flag:'🇧🇴', country:'볼리비아', city:'라파즈 · 티티카카', title:'달의계곡 + 티티카카 호수', note:'토토라 배 · 해발 3,812m / 고산 주의', tz:-13, alt:'3,812m', star:false, week:2},
-  {id:'sa10', flag:'🇧🇴', country:'볼리비아', city:'우유니', title:'우유니 소금사막 1일차', note:'기차무덤 · 염전마을 · 만국기 광장 · 선셋+와인', tz:-13, alt:'3,500m', star:true, week:2},
-  {id:'sa11', flag:'🇧🇴', country:'볼리비아', city:'우유니 · 알티플라노', title:'우유니 2일차 · 로드트립', note:'플라밍고 · 사막 · 호수지대 / 고산 주의', tz:-13, alt:'4,000m', star:false, week:2},
-  {id:'sa12', flag:'🇧🇴', country:'볼리비아 → 칠레', city:'우유니 → 깔라마', title:'우유니 3일차 → 칠레 국경', note:'라구나 콜로라다 · 간헐천 · 천연온천 → 깔라마', tz:-12, alt:'4,300m', star:false, week:2},
-  {id:'sa13', flag:'🇨🇱', country:'칠레', city:'산티아고', title:'깔라마 → 산티아고 시티투어', note:'벨라비스타 · 스카이 코스타네라 전망대', tz:-12, alt:'', star:false, week:2},
-  {id:'sa14', flag:'🇨🇱', country:'칠레', city:'발파라이소', title:'발파라이소 + 베라몬테', note:'알록달록 항구마을 · 와이너리 투어·시음', tz:-12, alt:'', star:false, week:2},
-  {id:'sa15', flag:'🇨🇱', country:'칠레', city:'푸에르토 나탈레스', title:'산티아고 → 푸에르토 나탈레스', note:'푼타아레나스 경유 · 자유시간 / 파타고니아 바람 대비', tz:-12, alt:'', star:false, week:3},
-  {id:'sa16', flag:'🇨🇱', country:'칠레', city:'토레스 델 파이네', title:'토레스 델 파이네 1일 투어', note:'페오에 · 그레이 호수 → 아르헨티나 칼라파테', tz:-12, alt:'', star:true, week:3},
-  {id:'sa17', flag:'🇦🇷', country:'아르헨티나', city:'엘 찰텐', title:'피츠로이 트레킹', note:'4시간 · 카프리 호수 / 트레킹화·방수 준비', tz:-12, alt:'', star:false, week:3},
-  {id:'sa18', flag:'🇦🇷', country:'아르헨티나', city:'모레노 빙하', title:'페리토 모레노 빙하 크루즈', note:'빙하 앞에서 듣는 우레 소리 → 우수아이아', tz:-12, alt:'', star:true, week:3},
-  {id:'sa19', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아', title:'우수아이아 비글해협 투어', note:'빨간 등대 · 브리지드섬 / 세상 끝의 바람', tz:-12, alt:'', star:false, week:3},
-  {id:'sa20', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아 → 부에노스', title:'땅끝마을 기차 + 국립공원', note:'티에라 델 푸에고 산책 → 부에노스아이레스', tz:-12, alt:'', star:false, week:3},
-  {id:'sa21', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'부에노스 + 탱고 디너쇼', note:'엘 아테네오 · 라 보카 / 밤은 탱고', tz:-12, alt:'', star:true, week:3},
-  {id:'sa22', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'티그레 유람선 + 국립미술관', note:'월요일 휴관이면 토르토니 커피샵 / 저녁은 아사도', tz:-12, alt:'', star:false, week:4},
-  {id:'sa23', flag:'🇦🇷', country:'아르헨티나', city:'이과수', title:'아르헨티나 이과수 폭포', note:'악마의 목구멍 → 브라질 이과수로 이동', tz:-12, alt:'', star:true, week:4},
-  {id:'sa24', flag:'🇧🇷', country:'브라질', city:'이과수', title:'브라질 이과수 폭포', note:'마꾸꼬 보트투어 · 헬기(선택) + 라파인쇼 슈하스코', tz:-12, alt:'', star:true, week:4},
-  {id:'sa25', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'이과수 → 리우 도착', note:'이동일 · 자유일정 / 해변 산책', tz:-12, alt:'', star:false, week:4},
-  {id:'sa26', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'리우 시티투어 → 경유지 출발', note:'코르코바도 예수상 · 빵지아수까르 케이블카', tz:-12, alt:'', star:true, week:4},
-  {id:'sa27', flag:'✈️', country:'이동', city:'경유지', title:'경유지 → 인천 이동', note:'기내에서 일기 마무리하기 좋은 날', tz:null, alt:'', star:false, week:4},
-  {id:'sa28', flag:'🇰🇷', country:'한국', city:'인천', title:'인천 도착 · 28일 완주', note:'수고했어요, 28일 완주! 🎉', tz:0, alt:'', star:false, week:4}
+  {id:'sa01', flag:'🇵🇪', country:'페루', city:'리마', title:'인천 → 경유지 → 리마 도착', note:'긴 비행 끝. 도착하면 짐 풀고 푹 쉬기 · 시차 -14시간', tz:-14, alt:'', transport:'✈️ 항공', star:false, week:1},
+  {id:'sa02', flag:'🇵🇪', country:'페루', city:'리마', title:'리마 시티투어', note:'아르마스 광장 · 산프란시스코 성당 · 미라플로레스 · 사랑의 공원 / 소매치기 주의', tz:-14, alt:'', transport:'🚌 버스', star:false, week:1},
+  {id:'sa03', flag:'🇵🇪', country:'페루', city:'와카치나', title:'와카치나 사막 오아시스', note:'버기카 · 샌드보딩 · 석양 / 이카 숙박', tz:-14, alt:'', transport:'🚌 버스', star:false, week:1},
+  {id:'sa04', flag:'🇵🇪', country:'페루', city:'파라카스 → 리마', title:'바예스타 섬 보트투어', note:'펭귄 · 바다사자 보고 리마로 귀환 / 배 멀미약 미리', tz:-14, alt:'', transport:'🚤 보트 · 🚌 버스', star:false, week:1},
+  {id:'sa05', flag:'🇵🇪', country:'페루', city:'쿠스코 → 우루밤바', title:'리마 → 쿠스코 시티투어', note:'12각돌 · 아르마스 광장 / 고산 적응 시작, 물 많이', tz:-14, alt:'3,400m', transport:'✈️ 항공 · 🚌 버스', star:false, week:1},
+  {id:'sa06', flag:'🇵🇪', country:'페루', city:'마추픽추', title:'마추픽추 1일 투어', note:'해발 2,430m · 파노라마 열차 / 새벽 출발, 여권 챙기기', tz:-14, alt:'2,430m', transport:'🚄 기차 · 🚌 버스', star:true, week:1},
+  {id:'sa07', flag:'🇵🇪', country:'페루', city:'성스러운 계곡 → 쿠스코', title:'성스러운 계곡', note:'오얀따이탐보 · 모라이 · 살리네라스 · 삭사이와망', tz:-14, alt:'3,700m', transport:'🚌 버스', star:false, week:1},
+  {id:'sa08', flag:'🇧🇴', country:'볼리비아', city:'라파즈', title:'쿠스코 → 라파즈', note:'케이블카 · 마녀시장 · 킬리킬리 전망대 / 고산 주의', tz:-13, alt:'3,600m', transport:'✈️ 항공', star:false, week:2},
+  {id:'sa09', flag:'🇧🇴', country:'볼리비아', city:'라파즈 · 티티카카', title:'달의계곡 + 티티카카 호수', note:'토토라 배 · 해발 3,812m / 고산 주의', tz:-13, alt:'3,812m', transport:'🚌 버스 · 🚤 보트', star:false, week:2},
+  {id:'sa10', flag:'🇧🇴', country:'볼리비아', city:'우유니', title:'우유니 소금사막 1일차', note:'기차무덤 · 염전마을 · 만국기 광장 · 선셋+와인', tz:-13, alt:'3,500m', transport:'🚙 4WD', star:true, week:2},
+  {id:'sa11', flag:'🇧🇴', country:'볼리비아', city:'우유니 · 알티플라노', title:'우유니 2일차 · 로드트립', note:'플라밍고 · 사막 · 호수지대 / 고산 주의', tz:-13, alt:'4,000m', transport:'🚙 4WD', star:false, week:2},
+  {id:'sa12', flag:'🇧🇴', country:'볼리비아 → 칠레', city:'우유니 → 깔라마', title:'우유니 3일차 → 칠레 국경', note:'라구나 콜로라다 · 간헐천 · 천연온천 → 깔라마', tz:-12, alt:'4,300m', transport:'🚙 4WD · 🚌 버스', star:false, week:2},
+  {id:'sa13', flag:'🇨🇱', country:'칠레', city:'산티아고', title:'깔라마 → 산티아고 시티투어', note:'벨라비스타 · 스카이 코스타네라 전망대', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:false, week:2},
+  {id:'sa14', flag:'🇨🇱', country:'칠레', city:'발파라이소', title:'발파라이소 + 베라몬테', note:'알록달록 항구마을 · 와이너리 투어·시음', tz:-12, alt:'', transport:'🚌 버스', star:false, week:2},
+  {id:'sa15', flag:'🇨🇱', country:'칠레', city:'푸에르토 나탈레스', title:'산티아고 → 푸에르토 나탈레스', note:'푼타아레나스 경유 · 자유시간 / 파타고니아 바람 대비', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:false, week:3},
+  {id:'sa16', flag:'🇨🇱', country:'칠레', city:'토레스 델 파이네', title:'토레스 델 파이네 1일 투어', note:'페오에 · 그레이 호수 → 아르헨티나 칼라파테', tz:-12, alt:'', transport:'🚌 버스 · 🚶 도보', star:true, week:3},
+  {id:'sa17', flag:'🇦🇷', country:'아르헨티나', city:'엘 찰텐', title:'피츠로이 트레킹', note:'4시간 · 카프리 호수 / 트레킹화·방수 준비', tz:-12, alt:'', transport:'🚶 도보', star:false, week:3},
+  {id:'sa18', flag:'🇦🇷', country:'아르헨티나', city:'모레노 빙하', title:'페리토 모레노 빙하 크루즈', note:'빙하 앞에서 듣는 우레 소리 → 우수아이아', tz:-12, alt:'', transport:'🚌 버스 · 🚤 보트', star:true, week:3},
+  {id:'sa19', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아', title:'우수아이아 비글해협 투어', note:'빨간 등대 · 브리지드섬 / 세상 끝의 바람', tz:-12, alt:'', transport:'🚤 보트', star:false, week:3},
+  {id:'sa20', flag:'🇦🇷', country:'아르헨티나', city:'우수아이아 → 부에노스', title:'땅끝마을 기차 + 국립공원', note:'티에라 델 푸에고 산책 → 부에노스아이레스', tz:-12, alt:'', transport:'🚄 기차 · ✈️ 항공', star:false, week:3},
+  {id:'sa21', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'부에노스 + 탱고 디너쇼', note:'엘 아테네오 · 라 보카 / 밤은 탱고', tz:-12, alt:'', transport:'🚶 도보 · 🚕 택시·우버', star:true, week:3},
+  {id:'sa22', flag:'🇦🇷', country:'아르헨티나', city:'부에노스아이레스', title:'티그레 유람선 + 국립미술관', note:'월요일 휴관이면 토르토니 커피샵 / 저녁은 아사도', tz:-12, alt:'', transport:'🚤 보트 · 🚌 버스', star:false, week:4},
+  {id:'sa23', flag:'🇦🇷', country:'아르헨티나', city:'이과수', title:'아르헨티나 이과수 폭포', note:'악마의 목구멍 → 브라질 이과수로 이동', tz:-12, alt:'', transport:'✈️ 항공 · 🚌 버스', star:true, week:4},
+  {id:'sa24', flag:'🇧🇷', country:'브라질', city:'이과수', title:'브라질 이과수 폭포', note:'마꾸꼬 보트투어 · 헬기(선택) + 라파인쇼 슈하스코', tz:-12, alt:'', transport:'🚤 보트 · 🚌 버스', star:true, week:4},
+  {id:'sa25', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'이과수 → 리우 도착', note:'이동일 · 자유일정 / 해변 산책', tz:-12, alt:'', transport:'✈️ 항공 · 🚶 도보', star:false, week:4},
+  {id:'sa26', flag:'🇧🇷', country:'브라질', city:'리우데자네이루', title:'리우 시티투어 → 경유지 출발', note:'코르코바도 예수상 · 빵지아수까르 케이블카', tz:-12, alt:'', transport:'🚌 버스 · ✈️ 항공', star:true, week:4},
+  {id:'sa27', flag:'✈️', country:'이동', city:'경유지', title:'경유지 → 인천 이동', note:'기내에서 일기 마무리하기 좋은 날', tz:null, alt:'', transport:'✈️ 항공', star:false, week:4},
+  {id:'sa28', flag:'🇰🇷', country:'한국', city:'인천', title:'인천 도착 · 28일 완주', note:'수고했어요, 28일 완주! 🎉', tz:0, alt:'', transport:'✈️ 항공', star:false, week:4}
 ];
 
 var LAND = 'M 98.4,74.2 L 117.8,61.8 L 130.4,49.5 L 161.1,33.8 L 180.5,41.7 L 202.2,50.6 L 245.5,51.8 L 274.0,52.9 L 290.0,75.3 L 319.6,97.7 L 353.8,105.5 L 388.0,120.1 L 410.8,152.6 L 426.8,173.8 L 454.1,183.9 L 484.9,198.5 L 519.1,204.1 L 545.3,214.2 L 575.0,234.3 L 585.2,254.5 L 580.7,276.9 L 556.7,299.3 L 538.5,326.2 L 533.9,364.2 L 520.2,400.1 L 506.6,424.7 L 483.8,431.4 L 465.5,439.3 L 433.6,461.7 L 425.6,489.7 L 406.2,512.1 L 383.4,540.1 L 360.6,560.2 L 332.1,563.6 L 321.9,579.3 L 326.4,601.7 L 274.0,619.6 L 255.8,637.5 L 239.8,654.3 L 229.5,675.6 L 212.4,692.4 L 217.0,708.1 L 199.9,735.0 L 191.9,757.4 L 201.0,771.9 L 169.1,779.8 L 141.8,771.9 L 125.8,742.8 L 124.7,709.2 L 130.4,681.2 L 131.5,653.2 L 141.8,630.8 L 145.2,602.8 L 155.4,573.7 L 164.6,546.8 L 165.7,507.6 L 171.4,474.0 L 177.1,444.9 L 178.2,418.0 L 179.4,384.4 L 171.4,366.5 L 148.6,355.3 L 123.5,339.6 L 107.6,323.9 L 95.0,304.9 L 77.9,281.4 L 62.0,259.0 L 55.1,238.8 L 56.3,220.9 L 68.8,204.1 L 62.0,189.5 L 68.8,176.1 L 77.9,162.6 L 84.8,155.9 L 97.3,142.5 L 98.4,119.0 L 97.3,93.2 Z';
@@ -1146,13 +1165,45 @@ var query = '';
 var currentView = 'schedule';
 var saveTimer = null;
 
+function sampleTransportOf(id){
+  for(var i = 0; i < SAMPLE_DAYS.length; i++){ if(SAMPLE_DAYS[i].id === id) return SAMPLE_DAYS[i].transport || ''; }
+  return '';
+}
+function transportText(d){ return d && typeof d.transport === 'string' ? d.transport.trim() : ''; }
+function transportTokens(s){
+  return String(s || '').split(/\s+·\s+/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function transportBadgeHtml(d){
+  var tr = transportText(d);
+  return tr ? '<span class="badge tr" title="이동수단" aria-label="이동수단 ' + esc(tr) + '">' + esc(tr) + '</span>' : '';
+}
+function transportPresetsHtml(v){
+  var toks = transportTokens(v);
+  var html = '';
+  TRANSPORT_PRESETS.forEach(function(p){
+    html += '<button class="chip tp' + (toks.indexOf(p) >= 0 ? ' on' : '') + '" type="button" data-act="tpreset" data-tp="' + esc(p) + '">' + esc(p) + '</button>';
+  });
+  html += '<button class="chip tp clr' + (toks.length ? '' : ' on') + '" type="button" data-act="tpreset" data-tp="">없음</button>';
+  return html;
+}
+function syncTransportPresets(card){
+  var inp = card.querySelector('[data-ef="transport"]');
+  if(!inp) return;
+  var toks = transportTokens(inp.value);
+  card.querySelectorAll('.tpresets .tp').forEach(function(b){
+    var tp = b.getAttribute('data-tp') || '';
+    if(tp) b.classList.toggle('on', toks.indexOf(tp) >= 0);
+    else b.classList.toggle('on', toks.length === 0);
+  });
+}
 function saneDay(d){
   d = d || {};
   var tz = d.tz;
   if(tz === '' || tz === undefined) tz = null;
   else if(tz !== null) tz = Number(tz);
+  var did = d.id || uid();
   return {
-    id: d.id || uid(),
+    id: did,
     flag: trimStr(d.flag, 4),
     country: trimStr(d.country, 24),
     city: trimStr(d.city, 60),
@@ -1161,6 +1212,8 @@ function saneDay(d){
     memo: trimStr(d.memo, 90),
     tz: (tz === null || isNaN(tz)) ? null : tz,
     alt: trimStr(d.alt, 24),
+    /* 이동수단: 예전에 저장된 날짜(localStorage)에 없으면 샘플 일정의 이동수단으로 채움 (일기·사진은 그대로) */
+    transport: (typeof d.transport === 'string') ? trimStr(d.transport, 60) : sampleTransportOf(did),
     star: !!d.star,
     week: d.week ? Number(d.week) : null
   };
@@ -1489,12 +1542,14 @@ function renderToday(){
     noteEl.textContent = '출발 전이에요. ' + (cur.title || '') + (cur.note ? ' · ' + cur.note : '');
     if(cur.alt) badges.push('<span class="badge alt">⚠️ ' + esc(cur.alt) + '</span>');
     if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
+    badges.push(transportBadgeHtml(cur));
   } else if(df < len){
     numEl.textContent = 'D+' + (df + 1); tagEl.textContent = 'TODAY';
     whenEl.textContent = mdOf(df) + ' (' + wdOf(df) + ') · ' + (df + 1) + '일차';
     cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '📍') + '</span> ' + esc(cur.city || '오늘의 여행지');
     noteEl.textContent = (cur.title ? cur.title : '') + (cur.note ? ' — ' + cur.note : '');
     if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
+    badges.push(transportBadgeHtml(cur));
     if(cur.alt) badges.push('<span class="badge alt">⚠️ 고산 ' + esc(cur.alt) + '</span>');
     if(cur.country) badges.push('<span class="badge teal">' + esc(cur.country) + '</span>');
     if(cur.tz !== null && cur.tz !== undefined) badges.push('<span class="badge plain">시차 ' + (cur.tz > 0 ? '+' : '') + cur.tz + 'h</span>');
@@ -1565,6 +1620,7 @@ function photoStrip(list){
 function dayCard(d, i, isToday){
   var e = entryOf(d.id);
   var gurl = googleMapsUrl(d);
+  var tr = transportText(d);
   var ph = photos[d.id] || [];
   var open = !!openIds[d.id];
   var dateLabel = mdOf(i) + ' (' + wdOf(i) + ')';
@@ -1594,6 +1650,7 @@ function dayCard(d, i, isToday){
           '<span class="day-date">' + dateLabel + '</span>' +
           (d.flag ? '<span class="day-fl">' + esc(d.flag) + '</span>' : '') +
           '<span class="day-country">' + esc(d.country || '') + '</span>' +
+          (tr ? '<span class="tchip" title="이동수단">' + esc(tr) + '</span>' : '') +
         '</div>' +
         '<h3 class="day-title">' + esc(d.title || d.city || '일정을 적어 보세요') + '</h3>' +
         (d.note ? '<p class="day-note">' + esc(d.note) + '</p>' : '') +
@@ -1641,6 +1698,9 @@ function dayCard(d, i, isToday){
           '<div><label>시차 (한국 기준)</label><select class="field" data-ef="tz">' + tzOptions(d.tz) + '</select></div>' +
           '<div><label>고도·배지 (예: 3,500m)</label><input class="field" data-ef="alt" maxlength="24" value="' + esc(d.alt) + '"></div>' +
         '</div>' +
+        '<div><label>이동수단</label>' +
+          '<input class="field" data-ef="transport" type="text" maxlength="60" value="' + esc(tr) + '" placeholder="예: ✈️ 항공 · 🚌 버스" autocomplete="off">' +
+          '<div class="tpresets" data-tpresets>' + transportPresetsHtml(tr) + '</div></div>' +
         '<div><label>메모 (카드에 작게 표시)</label><input class="field" data-ef="memo" maxlength="90" value="' + esc(d.memo || '') + '" placeholder="예: 입장 09:20 예약"></div>' +
         '<div class="ck"><input type="checkbox" data-ef="star"' + (d.star ? ' checked' : '') + ' id="ck-' + d.id + '"><label for="ck-' + d.id + '" style="margin:0">⭐ 하이라이트로 표시</label></div>' +
         '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px">' +
@@ -1676,7 +1736,7 @@ function renderDays(keepScroll){
     if(statusFilter === 'blank' && written) return;
     if(statusFilter === 'star' && !d.star) return;
     if(query){
-      var hay = [d.city, d.country, d.title, d.note, d.memo, d.flag].join(' ').toLowerCase();
+      var hay = [d.city, d.country, d.title, d.note, d.memo, d.flag, d.transport].join(' ').toLowerCase();
       if(hay.indexOf(query) < 0) return;
     }
     list.push({d:d, i:i});
@@ -1868,6 +1928,7 @@ function dayShareText(d, i){
   lines.push('🌎 ' + (trip.title || '여행일기') + (df ? ' — D+' + df : ''));
   lines.push(dottedOf(i) + ' (' + wdOf(i) + ') · ' + (d.flag || '') + ' ' + (d.city || ''));
   if(d.title) lines.push(d.title);
+  if(transportText(d)) lines.push('🚐 이동수단: ' + transportText(d));
   if(e.best) lines.push('⭐ 오늘의 베스트: ' + e.best);
   var meta = [];
   if(e.mood) meta.push(moodEmoji(e.mood) + ' ' + moodLabel(e.mood));
@@ -1900,6 +1961,7 @@ function allShareText(){
     any = true;
     out.push('── ' + (i + 1) + '일차 · ' + mdOf(i) + '(' + wdOf(i) + ') ' + (d.flag || '') + ' ' + (d.city || ''));
     if(d.title) out.push(d.title);
+    if(transportText(d)) out.push('🚐 이동수단: ' + transportText(d));
     if(e.mood) out.push('기분 ' + moodEmoji(e.mood) + ' ' + moodLabel(e.mood));
     if(e.rating) out.push('별점 ' + new Array(e.rating + 1).join('★'));
     if(e.best) out.push('⭐ 베스트: ' + e.best);
@@ -1940,6 +2002,7 @@ function readDayForm(card, d){
   d.note = trimStr(val('note'), 400);
   d.memo = trimStr(val('memo'), 90);
   d.alt = trimStr(val('alt'), 24);
+  d.transport = trimStr(val('transport'), 60);
   var tz = val('tz');
   d.tz = tz === '' ? null : Number(tz);
   var ck = card.querySelector('[data-ef="star"]');
@@ -2016,7 +2079,7 @@ async function deletePhoto(dayId, pid){
 
 /* ══════════════════ trip management ══════════════════ */
 function blankDay(){
-  return saneDay({id: uid(), flag:'📍', country:'', city:'', title:'', note:'', memo:'', tz:null, alt:'', star:false, week:null});
+  return saneDay({id: uid(), flag:'📍', country:'', city:'', title:'', note:'', memo:'', tz:null, alt:'', transport:'', star:false, week:null});
 }
 function addDayAfter(idx){
   var d = blankDay();
@@ -2174,6 +2237,21 @@ function bind(){
       addDayAfter(idx);
       return;
     }
+    if(act === 'tpreset'){
+      ev.stopPropagation();
+      var tinp = card.querySelector('[data-ef="transport"]');
+      if(!tinp) return;
+      var tp = actEl.getAttribute('data-tp') || '';
+      var toks = transportTokens(tinp.value);
+      if(!tp){ toks = []; }
+      else {
+        var ti = toks.indexOf(tp);
+        if(ti >= 0) toks.splice(ti, 1); else toks.push(tp);
+      }
+      tinp.value = toks.join(' · ');
+      syncTransportPresets(card);
+      return;
+    }
     if(act === 'delday'){
       ev.stopPropagation();
       (async function(){
@@ -2226,6 +2304,9 @@ function bind(){
       }
       clearTimeout(el._t);
       el._t = setTimeout(function(){ markSaved(card); }, 260);
+    }
+    else if(el.getAttribute('data-ef') === 'transport'){
+      syncTransportPresets(card);
     }
   });
 
@@ -2374,7 +2455,7 @@ async function newTrip(){
   var w = kstToday();
   var today = isoFromUTC(Date.UTC(w.y, w.m - 1, w.d));
   trip = {title:'나의 여행일기', subtitle:'', start:today, sample:false, weeks:{}};
-  days = [saneDay({id: uid(), flag:'📍', country:'', city:'', title:'첫날', note:'', memo:'', tz:null, alt:'', star:false, week:1})];
+  days = [saneDay({id: uid(), flag:'📍', country:'', city:'', title:'첫날', note:'', memo:'', tz:null, alt:'', transport:'', star:false, week:1})];
   persist('trip'); persist('days');
   openIds = {};
   openIds[days[0].id] = true;
