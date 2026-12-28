@@ -168,6 +168,54 @@
   .track{ height: 8px; border-radius: 99px; background: rgba(43,35,32,.09); overflow:hidden; }
   .fill{ height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg, var(--terra), var(--gold)); transition: width .6s ease; }
   .hero-cta{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
+  /* ── hero day selector (오늘 일정 구글 지도 옆/아래) ── */
+  .gmap-dayrow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; min-width:0; }
+  .gmap-dayrow .btn.gmap{ flex:0 1 auto; min-width:0; }
+  .daynav{
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px;
+    flex: 1 1 150px; min-width:0; max-width:100%;
+    padding: 4px; border-radius: 13px;
+    background: rgba(255,255,255,.8); border:1px solid rgba(31,110,108,.24);
+    box-shadow: 0 3px 10px rgba(31,110,108,.08);
+  }
+  .daynav[hidden]{ display:none; }
+  .daynav-btn{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width: 40px; height: 40px; padding:0; border-radius: 10px;
+    border:1px solid rgba(31,110,108,.28); background: var(--teal-soft); color: var(--teal-deep);
+    font-size: calc(13.5px * var(--k)); font-weight:800; line-height:1;
+    -webkit-appearance:none; appearance:none; cursor:pointer; transition: transform .1s, background .15s;
+  }
+  .daynav-btn:active{ transform: scale(.94); background:#D6EBE7; }
+  .daynav-btn:disabled{ opacity:.32; cursor:default; }
+  .daynav-selwrap{ position:relative; flex: 1 1 160px; min-width:0; display:block; }
+  .daynav-selwrap::after{
+    content:"▾"; position:absolute; right: 10px; top:50%; transform: translateY(-52%);
+    font-size: calc(13px * var(--k)); color: var(--teal-deep); pointer-events:none; font-weight:700;
+  }
+  .daynav-sel{
+    -webkit-appearance:none; appearance:none;
+    display:block; width:100%; min-width:0; height: 40px;
+    padding: 0 26px 0 10px; border-radius: 10px; margin:0;
+    border:1px solid rgba(31,110,108,.32); background: #FFFFFF; color:#2E3A38;
+    font-family: var(--sans); font-size: calc(13.5px * var(--k)); font-weight:700; line-height: 1.2;
+    white-space: nowrap; overflow:hidden; text-overflow: ellipsis;
+    cursor:pointer;
+  }
+  .daynav-sel:focus{ outline: 2px solid rgba(31,110,108,.45); outline-offset: 1px; }
+  .daynav-today{
+    flex:0 0 auto; margin-left:auto; border:1px solid rgba(217,93,57,.4); background: var(--terra-soft); color: var(--terra-deep);
+    border-radius: 999px; padding: 0 12px; height: 32px; display:inline-flex; align-items:center;
+    font-size: calc(12.5px * var(--k)); font-weight:800; white-space:nowrap;
+    -webkit-appearance:none; appearance:none; cursor:pointer; transition: transform .1s;
+  }
+  .daynav-today:active{ transform: scale(.95); }
+  .daynav-today[hidden]{ display:none; }
+  .today-tag{
+    display:inline-block; margin-left: 3px; padding: 1px 7px; border-radius:999px;
+    background: var(--terra-soft); color: var(--terra-deep); border:1px solid rgba(217,93,57,.32);
+    font-size: calc(11.5px * var(--k)); font-weight:800; letter-spacing:0; vertical-align: 1px;
+  }
   .hintbar{
     display:flex; align-items:center; gap:8px; margin-top: 10px; padding: 8px 10px;
     border-radius: 11px; background: rgba(255,255,255,.7); border:1px dashed rgba(31,110,108,.35);
@@ -487,17 +535,17 @@
   .sheet .os b{ color: var(--teal-deep); }
   .sheet .os .hd{ display:block; font-size: calc(14.5px * var(--k)); font-weight:700; color: var(--teal-deep); margin-bottom: 3px; word-break: keep-all; }
   #guideModal{ padding: 8px; }
-  #guideModal .sheet{ max-width: calc(480px * var(--k)); padding: 12px 14px 10px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 24px; }
-  #guideModal .sheet h3{ font-size: calc(23px * var(--k)); margin-bottom: 4px; line-height:1.25; }
-  #guideModal .sheet p{ font-size: calc(15px * var(--k)); line-height: 1.5; margin-bottom: 6px; }
-  #guideModal .os{ font-size: calc(15.5px * var(--k)); line-height: 1.5; padding: 7px 12px; margin-bottom: 6px; border-radius: 14px; }
+  #guideModal .sheet{ max-width: calc(480px * var(--k)); padding: 10px 14px 8px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 24px; }
+  #guideModal .sheet h3{ font-size: calc(23px * var(--k)); margin-bottom: 3px; line-height:1.25; }
+  #guideModal .sheet p{ font-size: calc(15px * var(--k)); line-height: 1.5; margin-bottom: 4px; }
+  #guideModal .os{ font-size: calc(15.5px * var(--k)); line-height: 1.5; padding: 5px 11px; margin-bottom: 4px; border-radius: 14px; }
   #guideModal .os .hd{ display: block; font-size: calc(17px * var(--k)); margin-bottom: 2px; line-height:1.35; }
-  #guideModal .row{ margin-top: 8px; }
-  #guideModal .savebox{ background: var(--teal-soft); border: 1px solid rgba(31,110,108,.24); color: var(--teal-deep); border-radius: 13px; padding: 7px 10px; margin: 0 0 6px; font-size: calc(13.5px * var(--k)); line-height: 1.45; }
+  #guideModal .row{ margin-top: 6px; }
+  #guideModal .savebox{ background: var(--teal-soft); border: 1px solid rgba(31,110,108,.24); color: var(--teal-deep); border-radius: 13px; padding: 6px 10px; margin: 0 0 4px; font-size: calc(13.5px * var(--k)); line-height: 1.45; }
   #guideModal .savebox div{ padding-left: 10px; text-indent: -10px; }
   #guideModal .savebox b{ color: #0E3F3D; font-weight: 700; }
   #guideModal .row .btn{ font-size: calc(16.5px * var(--k)); padding: 12px 10px; font-weight: 700; min-height: 48px; }
-  #guideModal .sheet p.store-note{ font-size: calc(13.5px * var(--k)); line-height: 1.45; margin-top: 7px; text-align:center; margin-bottom: 0; }
+  #guideModal .sheet p.store-note{ font-size: calc(13.5px * var(--k)); line-height: 1.45; margin-top: 5px; text-align:center; margin-bottom: 0; }
   .sheet .row{ display:flex; gap:8px; margin-top: 13px; flex-wrap: wrap; }
   .sheet .row .btn{ flex:1; }
   .sheet label{ display:block; font-size: calc(12.5px * var(--k)); font-weight:700; color: var(--ink-3); margin: 0 0 3px; letter-spacing:.03em; }
@@ -565,6 +613,13 @@
     .clock{ padding: 12px 14px; }
     .today{ padding: 18px 16px 16px; }
     .dday{ min-width: 86px; padding: 10px 12px; }
+    .gmap-dayrow{ gap: 10px; margin-top: 10px; }
+    .daynav{ padding: 6px; gap: 8px; border-radius: 18px; flex-basis: 240px; }
+    .daynav-btn{ width: 52px; height: 52px; border-radius: 14px; }
+    .daynav-selwrap{ flex-basis: 380px; }
+    .daynav-sel{ height: 52px; padding: 0 42px 0 14px; border-radius: 14px; }
+    .daynav-selwrap::after{ right: 16px; }
+    .daynav-today{ height: 44px; padding: 0 17px; }
     .badge{ padding: 5px 12px; }
     .btn{ padding: 13px 18px; border-radius: 14px; }
     .btn.sm{ padding: 9px 14px; }
@@ -637,7 +692,7 @@
   .ph b, .ph em, .ph span, .store-note, .check, .check span, .photo-empty, .hintbar, .warn, .empty, .toast, .banner,
   .day-note, .day-title, .entry-text, .entry-best, .rib .t1, .rib .t2, .gmaps-hd, .gmaps-hd small, .map-tip, .map-legend,
   .sheet p, .sheet .os, .sheet .savebox, .sheet .savebox div, .sheet label, .sec-head small, .ctry small, .field, .searchwrap input,
-  .spot-hd, .spot-hd small{ word-break: keep-all; }
+  .spot-hd, .spot-hd small, .clock small, .daynav-sel{ word-break: keep-all; }
 
   /* ── swipeable horizontal bars (narrow phones) ── */
   .topbar{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -713,7 +768,17 @@
         <div class="hero-cta">
           <button class="btn primary" id="todayWriteBtn" type="button">✍️ 오늘 일기 쓰기</button>
           <button class="btn teal" id="mapJumpBtn" type="button">🗺️ 한붓 지도 보기</button>
+        </div>
+        <div class="gmap-dayrow" id="gmapDayRow">
           <a class="btn gmap" id="todayMapBtn" href="#" target="_blank" rel="noopener">📍 오늘 일정 구글 지도</a>
+          <div class="daynav" id="dayNav" role="group" aria-label="여행 일자 선택" hidden>
+            <button class="daynav-btn" id="dayPrev" type="button" aria-label="이전 날 일차">◀</button>
+            <span class="daynav-selwrap">
+              <select class="daynav-sel" id="daySelect" aria-label="여행 일자 선택"></select>
+            </span>
+            <button class="daynav-btn" id="dayNext" type="button" aria-label="다음 날 일차">▶</button>
+            <button class="daynav-today" id="dayToday" type="button" aria-label="오늘 일차로 돌아가기" hidden>오늘로</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1004,6 +1069,7 @@
         <div>· 일기 글 쓰시는 순간 <b>사용 기기 브라우저에 자동 저장</b></div>
         <div>· 사진도 고르는 순간 <b>이 기기(IndexedDB)에 자동 저장</b> (압축해서 넉넉하게!)</div>
         <div>· 단, <b>카톡 안 브라우저</b> 말고 <b>크롬 / 사파리 + 홈 화면에 추가</b>로 여셔야 안 날아가고 오래 안전해요!</div>
+        <div>🔄 지도·기능이 새로 업데이트돼도 화면을 아래로 끌어당겨 새로고침하면 새 기능이 뜨고, 써 둔 일기·사진은 <b>100% 그대로 남아요!</b></div>
       </div>
       <div class="row">
         <button class="btn" id="guideAgain" type="button">다시 보지 않기</button>
@@ -1331,6 +1397,7 @@ var statusFilter = 'all';
 var query = '';
 var currentView = 'schedule';
 var saveTimer = null;
+var viewDayId = null;   /* hero 일차 선택탭에서 고른 날의 id (null이면 실제 오늘 일차를 따라감) */
 
 function sampleTransportOf(id){
   for(var i = 0; i < SAMPLE_DAYS.length; i++){ if(SAMPLE_DAYS[i].id === id) return SAMPLE_DAYS[i].transport || ''; }
@@ -1652,13 +1719,62 @@ function titleLines(){
   if(t === '남미 28일 여행일기') return '남미 28일\n여행일기';
   return t;
 }
-function heroDay(){
-  if(!days.length) return null;
+function defaultHeroIdx(){
+  if(!days.length) return -1;
   var df = diffFromStart();
-  if(df === null) return days[0];
-  if(df < 0) return days[0];
-  if(df < days.length) return days[df];
-  return days[days.length - 1];
+  if(df === null || df < 0) return 0;
+  if(df < days.length) return df;
+  return days.length - 1;
+}
+function selectedIdx(){
+  if(!days.length) return -1;
+  if(viewDayId !== null){
+    for(var i = 0; i < days.length; i++){ if(days[i].id === viewDayId) return i; }
+  }
+  return defaultHeroIdx();
+}
+function heroDay(){
+  var i = selectedIdx();
+  return i >= 0 ? days[i] : null;
+}
+function dayPlaceOf(d){
+  var p = String((d && (d.city || d.title)) || '').trim();
+  return p || '여행지';
+}
+function dayOptionLabel(i){
+  return (i + 1) + '일차 · ' + mdOf(i) + ' · ' + dayPlaceOf(days[i]);
+}
+function renderDayNav(){
+  var nav = $('#dayNav'), sel = $('#daySelect');
+  if(!nav || !sel) return;
+  var len = days.length;
+  nav.hidden = !len;
+  if(!len) return;
+  var cur = selectedIdx();
+  var html = '';
+  for(var i = 0; i < len; i++){
+    html += '<option value="' + i + '">' + esc(dayOptionLabel(i)) + '</option>';
+  }
+  sel.innerHTML = html;
+  sel.value = String(cur);
+  sel.title = dayOptionLabel(cur);
+  sel.disabled = len < 2;
+  var prev = $('#dayPrev'), next = $('#dayNext'), todayBtn = $('#dayToday');
+  if(prev) prev.disabled = cur <= 0;
+  if(next) next.disabled = cur >= len - 1;
+  if(todayBtn) todayBtn.hidden = !(viewDayId !== null && cur !== todayIdx());
+}
+function setViewDay(i, silent){
+  if(!days.length) return;
+  var len = days.length;
+  if(i < 0) i = 0;
+  if(i > len - 1) i = len - 1;
+  viewDayId = (i === todayIdx()) ? null : days[i].id;
+  renderToday();
+  tick();
+  if(silent) return;
+  if(viewDayId === null) toast((i + 1) + '일차 · 오늘로 돌아왔어요');
+  else toast((i + 1) + '일차 · ' + mdOf(i) + ' (' + wdOf(i) + ') · ' + dayPlaceOf(days[i]));
 }
 function renderHero(){
   $('#heroTitle').innerHTML = esc(titleLines()).replace(/\n/g, '<br>');
@@ -1673,14 +1789,19 @@ function renderHero(){
 function renderToday(){
   var df = diffFromStart();
   var len = days.length;
-  var cur = heroDay();
+  var tIdx = todayIdx();
+  var sel = selectedIdx();
+  var cur = sel >= 0 ? days[sel] : null;
   var numEl = $('#ddayNum'), tagEl = $('#ddayTag');
   var whenEl = $('#todayWhen'), cityEl = $('#todayCity'), noteEl = $('#todayNote');
+  var writeBtn = $('#todayWriteBtn');
   var badges = [];
 
+  renderDayNav();
+
   var tmap = $('#todayMapBtn');
+  var tgurl = cur ? googleMapsUrl(cur) : '';
   if(tmap){
-    var tgurl = cur ? googleMapsUrl(cur) : '';
     if(tgurl){ tmap.href = tgurl; tmap.hidden = false; }
     else { tmap.removeAttribute('href'); tmap.hidden = true; }
   }
@@ -1694,10 +1815,27 @@ function renderToday(){
     $('#progLabel').textContent = '여정 0 / 0일';
     $('#progPct').textContent = '0%';
     $('#progFill').style.width = '0%';
+    if(tmap) tmap.textContent = '📍 오늘 일정 구글 지도';
+    if(writeBtn) writeBtn.textContent = '✍️ 오늘 일기 쓰기';
     return;
   }
 
-  if(df === null){
+  var picked = viewDayId !== null && sel >= 0;   /* 사용자가 일자 선택탭에서 다른 날을 골라 보는 중 */
+  var isToday = (sel === tIdx && tIdx >= 0);
+  if(tmap && tgurl) tmap.textContent = (picked && !isToday) ? ('📍 ' + (sel + 1) + '일차 구글 지도') : '📍 오늘 일정 구글 지도';
+  if(writeBtn) writeBtn.textContent = (picked && !isToday) ? '✍️ 이 날 일기 쓰기' : '✍️ 오늘 일기 쓰기';
+
+  if(picked){
+    numEl.textContent = 'D+' + (sel + 1); tagEl.textContent = isToday ? 'TODAY' : 'DAY ' + (sel + 1);
+    whenEl.innerHTML = esc(mdOf(sel) + ' (' + wdOf(sel) + ') · ' + (sel + 1) + '일차') + (isToday ? ' <span class="today-tag">오늘</span>' : '');
+    cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '📍') + '</span> ' + esc(cur.city || '여행지');
+    noteEl.textContent = (cur.title ? cur.title : '') + (cur.note ? ' — ' + cur.note : '');
+    if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
+    badges.push(transportBadgeHtml(cur));
+    if(cur.alt) badges.push('<span class="badge alt">⚠️ 고산 ' + esc(cur.alt) + '</span>');
+    if(cur.country) badges.push('<span class="badge teal">' + esc(cur.country) + '</span>');
+    if(cur.tz !== null && cur.tz !== undefined) badges.push('<span class="badge plain">시차 ' + (cur.tz > 0 ? '+' : '') + cur.tz + 'h</span>');
+  } else if(df === null){
     numEl.textContent = 'D-?'; tagEl.textContent = 'DATE';
     whenEl.textContent = '출발일을 확인해 주세요';
     cityEl.innerHTML = '<span class="fl">📅</span> ' + esc(trip.start);
@@ -1712,7 +1850,7 @@ function renderToday(){
     badges.push(transportBadgeHtml(cur));
   } else if(df < len){
     numEl.textContent = 'D+' + (df + 1); tagEl.textContent = 'TODAY';
-    whenEl.textContent = mdOf(df) + ' (' + wdOf(df) + ') · ' + (df + 1) + '일차';
+    whenEl.innerHTML = esc(mdOf(df) + ' (' + wdOf(df) + ') · ' + (df + 1) + '일차') + ' <span class="today-tag">오늘</span>';
     cityEl.innerHTML = '<span class="fl">' + esc(cur.flag || '📍') + '</span> ' + esc(cur.city || '오늘의 여행지');
     noteEl.textContent = (cur.title ? cur.title : '') + (cur.note ? ' — ' + cur.note : '');
     if(cur.star) badges.push('<span class="badge hl">⭐ 하이라이트</span>');
@@ -1730,8 +1868,9 @@ function renderToday(){
 
   $('#todayBadges').innerHTML = badges.join('');
 
-  var pct = df === null || df < 0 ? 0 : Math.min(100, Math.round(((Math.min(df, len - 1) + 1) / len) * 100));
-  $('#progLabel').textContent = '여정 ' + (df === null || df < 0 ? 0 : Math.min(df + 1, len)) + ' / ' + len + '일';
+  var prgIdx = picked ? sel : (df === null || df < 0 ? -1 : Math.min(df, len - 1));
+  var pct = prgIdx < 0 ? 0 : Math.min(100, Math.round(((prgIdx + 1) / len) * 100));
+  $('#progLabel').textContent = '여정 ' + (prgIdx < 0 ? 0 : prgIdx + 1) + ' / ' + len + '일';
   $('#progPct').textContent = pct + '%';
   $('#progFill').style.width = pct + '%';
 }
@@ -2315,14 +2454,33 @@ function bind(){
 
   /* hero buttons */
   $('#todayWriteBtn').addEventListener('click', function(){
-    var i = todayIdx();
+    var i = selectedIdx();
     if(i < 0){
-      if(!days.length){ setView('schedule'); toast('먼저 일정을 만들어 주세요'); return; }
-      i = diffFromStart() !== null && diffFromStart() < 0 ? 0 : days.length - 1;
+      setView('schedule'); toast('먼저 일정을 만들어 주세요'); return;
     }
     scrollToDay(days[i].id);
   });
   $('#mapJumpBtn').addEventListener('click', function(){ setView('map'); });
+
+  /* hero day selector (◀ [1일차 · 12/28 · 리마 ▾] ▶ 오늘로) */
+  $('#daySelect').addEventListener('change', function(){
+    var v = parseInt($('#daySelect').value, 10);
+    if(!isNaN(v)) setViewDay(v);
+  });
+  $('#dayPrev').addEventListener('click', function(){
+    var i = selectedIdx();
+    if(i > 0) setViewDay(i - 1);
+  });
+  $('#dayNext').addEventListener('click', function(){
+    var i = selectedIdx();
+    if(i >= 0 && i < days.length - 1) setViewDay(i + 1);
+  });
+  $('#dayToday').addEventListener('click', function(){
+    viewDayId = null;
+    renderToday();
+    tick();
+    toast('오늘 일차로 돌아왔어요');
+  });
 
   /* filters */
   $('#weekChips').addEventListener('click', function(ev){
@@ -2709,6 +2867,7 @@ function saveTripSettings(){
   trip.subtitle = sub;
   trip.start = st;
   trip.sample = false;
+  viewDayId = null;
   persist('trip');
   $('#tripModal').classList.remove('on');
   renderAll();
@@ -2723,6 +2882,7 @@ async function newTrip(){
   var today = isoFromUTC(Date.UTC(w.y, w.m - 1, w.d));
   trip = {title:'나의 여행일기', subtitle:'', start:today, sample:false, weeks:{}};
   days = [saneDay({id: uid(), flag:'📍', country:'', city:'', title:'첫날', note:'', memo:'', tz:null, alt:'', transport:'', star:false, week:1})];
+  viewDayId = null;
   persist('trip'); persist('days');
   openIds = {};
   openIds[days[0].id] = true;
@@ -2737,6 +2897,7 @@ async function restoreSample(){
   if(!ok) return;
   trip = clone(SAMPLE_TRIP);
   days = clone(SAMPLE_DAYS).map(saneDay);
+  viewDayId = null;
   persist('trip'); persist('days');
   $('#tripModal').classList.remove('on');
   renderAll();
@@ -2777,6 +2938,7 @@ function importJSON(ev){
       if(!trip.start) trip.start = '2026-12-28';
       days = data.days.map(saneDay);
       entries = data.entries || {};
+      viewDayId = null;
       persist('trip'); persist('days'); persist('entries');
       renderAll();
       toast('백업을 불러왔어요');
